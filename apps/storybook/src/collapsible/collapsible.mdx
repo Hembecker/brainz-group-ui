@@ -19,7 +19,7 @@ O Collapsible usa o primitivo do Base UI (`@base-ui/react/collapsible`).
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/collapsible.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/collapsible.tsx`.
 
 ## Uso
 
@@ -30,7 +30,7 @@ O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/col
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@workspace/ui/components/collapsible"
+} from "@hembecker/brainz-group-ui/components/collapsible"
 
 <Collapsible>
   <CollapsibleTrigger>Posso usar no meu projeto?</CollapsibleTrigger>
@@ -98,7 +98,7 @@ Use Collapsibles aninhados para montar uma árvore de arquivos. Num chat, esse �
 
 ## RTL
 
-Os recuos do exemplo são lógicos (`ms-5`), então o Collapsible segue a direção de um ancestral com `dir="rtl"`. O Collapsible não tem tecla que dependa da direção, mas o exemplo traz o `DirectionProvider` (de `@workspace/ui/components/direction`) como o do preview, para os outros componentes de uma página em RTL. Num app em RTL, coloque o `dir` e o `lang` no `<html>`. Setas de direção levam `rtl:rotate-180`. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
+Os recuos do exemplo são lógicos (`ms-5`), então o Collapsible segue a direção de um ancestral com `dir="rtl"`. O Collapsible não tem tecla que dependa da direção, mas o exemplo traz o `DirectionProvider` (de `@hembecker/brainz-group-ui/components/direction`) como o do preview, para os outros componentes de uma página em RTL. Num app em RTL, coloque o `dir` e o `lang` no `<html>`. Setas de direção levam `rtl:rotate-180`. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
 
 <Canvas of={CollapsibleStories.Rtl} />
 

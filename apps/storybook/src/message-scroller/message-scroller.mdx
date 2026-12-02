@@ -45,20 +45,20 @@ Ele cuida só da área de rolagem. Não é dono das mensagens, do estado da IA, 
 
 ## Instalação
 
-O comportamento vem do pacote `@shadcn/react` (o primitivo sem estilo), que já está nas dependências do `@workspace/ui` com a versão fixa. O estilo usa também o Button e o `lucide-react`.
+O comportamento vem do pacote `@shadcn/react` (o primitivo sem estilo), que já está nas dependências do `@hembecker/brainz-group-ui` com a versão fixa. O estilo usa também o Button e o `lucide-react`.
 
 <Source language="bash" dark code="npx shadcn add message-scroller" />
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente e confira se o `package.json` não voltou a escrever `^`.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/message-scroller.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/message-scroller.tsx`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { Message } from "@workspace/ui/components/message"
+  code={`import { Message } from "@hembecker/brainz-group-ui/components/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -66,7 +66,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@workspace/ui/components/message-scroller"
+} from "@hembecker/brainz-group-ui/components/message-scroller"
 
 <MessageScrollerProvider>
   <MessageScroller>
@@ -310,7 +310,7 @@ Resultados de busca, links permanentes, itens de um índice e botões de barra d
 <Source
   language="tsx"
   dark
-  code={`import { useMessageScroller } from "@workspace/ui/components/message-scroller"
+  code={`import { useMessageScroller } from "@hembecker/brainz-group-ui/components/message-scroller"
 
 const { scrollToMessage, scrollToEnd, scrollToStart } = useMessageScroller()`}
 />
@@ -330,7 +330,7 @@ Use o `useMessageScrollerVisibility` para acompanhar a posição de quem lê na 
 <Source
   language="tsx"
   dark
-  code={`import { useMessageScrollerVisibility } from "@workspace/ui/components/message-scroller"
+  code={`import { useMessageScrollerVisibility } from "@hembecker/brainz-group-ui/components/message-scroller"
 
 const { currentAnchorId, visibleMessageIds } = useMessageScrollerVisibility()`}
 />
@@ -348,7 +348,7 @@ Use o `useMessageScrollerScrollable` quando precisar do estado de rolagem em Jav
 <Source
   language="tsx"
   dark
-  code={`import { useMessageScrollerScrollable } from "@workspace/ui/components/message-scroller"
+  code={`import { useMessageScrollerScrollable } from "@hembecker/brainz-group-ui/components/message-scroller"
 
 const { start, end } = useMessageScrollerScrollable()`}
 />

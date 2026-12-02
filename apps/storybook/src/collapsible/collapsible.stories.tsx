@@ -11,23 +11,31 @@ import {
   MinimizeIcon,
 } from "lucide-react"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@workspace/ui/components/card"
+} from "@hembecker/brainz-group-ui/components/card"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@workspace/ui/components/collapsible"
-import { DirectionProvider } from "@workspace/ui/components/direction"
-import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { Tabs, TabsList, TabsTrigger } from "@workspace/ui/components/tabs"
+} from "@hembecker/brainz-group-ui/components/collapsible"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+} from "@hembecker/brainz-group-ui/components/field"
+import { Input } from "@hembecker/brainz-group-ui/components/input"
+import {
+  Tabs,
+  TabsList,
+  TabsTrigger,
+} from "@hembecker/brainz-group-ui/components/tabs"
 
 /*
  * One story per section of collapsible.mdx, in the order of the shadcn/ui

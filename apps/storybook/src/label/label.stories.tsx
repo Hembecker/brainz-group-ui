@@ -1,9 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Checkbox } from "@workspace/ui/components/checkbox"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { Label } from "@workspace/ui/components/label"
+import { Checkbox } from "@hembecker/brainz-group-ui/components/checkbox"
+import { Field, FieldLabel } from "@hembecker/brainz-group-ui/components/field"
+import { Input } from "@hembecker/brainz-group-ui/components/input"
+import { Label } from "@hembecker/brainz-group-ui/components/label"
 
 /*
  * One story per section of label.mdx, in the order of the shadcn/ui page.

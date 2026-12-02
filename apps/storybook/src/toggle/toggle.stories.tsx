@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { BoldIcon, BookmarkIcon, ItalicIcon } from "lucide-react"
 
-import { Toggle } from "@workspace/ui/components/toggle"
+import { Toggle } from "@hembecker/brainz-group-ui/components/toggle"
 
 /*
  * One story per section of toggle.mdx, in the order of the shadcn/ui page.

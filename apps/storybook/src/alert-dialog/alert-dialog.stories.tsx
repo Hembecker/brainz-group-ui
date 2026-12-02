@@ -13,8 +13,8 @@ import {
   AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
-} from "@workspace/ui/components/alert-dialog"
-import { Button } from "@workspace/ui/components/button"
+} from "@hembecker/brainz-group-ui/components/alert-dialog"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 
 /*
  * One story per section of alert-dialog.mdx, in the order of the shadcn/ui

@@ -2,8 +2,11 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronRightIcon } from "lucide-react"
 
-import { Badge } from "@workspace/ui/components/badge"
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+import { Badge } from "@hembecker/brainz-group-ui/components/badge"
+import {
+  Button,
+  buttonVariants,
+} from "@hembecker/brainz-group-ui/components/button"
 import {
   Card,
   CardAction,
@@ -12,13 +15,17 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/ui/components/card"
-import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@hembecker/brainz-group-ui/components/card"
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+} from "@hembecker/brainz-group-ui/components/field"
+import { Input } from "@hembecker/brainz-group-ui/components/input"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@workspace/ui/components/toggle-group"
+} from "@hembecker/brainz-group-ui/components/toggle-group"
 
 /*
  * One story per section of card.mdx, in the order of the shadcn/ui page.

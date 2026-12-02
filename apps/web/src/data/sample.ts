@@ -15,13 +15,13 @@ import type {
   DashboardNavItem,
   DashboardProject,
   DashboardUser,
-} from "@workspace/ui/blocks/dashboard"
+} from "@hembecker/brainz-group-ui/blocks/dashboard"
 
 import { href } from "@/lib/use-hash-route"
 
 /*
  * Dados de exemplo do app de demonstração. Ficam só aqui: os blocos do
- * @workspace/ui não têm dados nem regras de negócio.
+ * @hembecker/brainz-group-ui não têm dados nem regras de negócio.
  */
 
 export interface DemoPage {

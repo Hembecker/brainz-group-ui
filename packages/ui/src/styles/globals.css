@@ -29,7 +29,9 @@
  */
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
+/* As variantes data-* e as animações do registro do shadcn, copiadas do
+   pacote `shadcn` (veja o topo do arquivo) para o CLI não ir junto no pacote. */
+@import "./shadcn-tailwind.css";
 /* Fonte: Inter, a do preset (PROVISÓRIO até a marca definir a fonte). */
 @import "@fontsource-variable/inter";
 

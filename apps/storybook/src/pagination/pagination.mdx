@@ -19,7 +19,7 @@ A Pagination usa o `Button` (o `buttonVariants`), o `lucide-react` e o `cn`, que
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/pagination.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/pagination.tsx`.
 
 ## Uso
 
@@ -34,7 +34,7 @@ O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/pag
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@workspace/ui/components/pagination"
+} from "@hembecker/brainz-group-ui/components/pagination"
 
 <Pagination>
   <PaginationContent>
@@ -136,7 +136,7 @@ O `PaginationLink` renderiza um `<a>`. Para usar o `Link` do Next.js (ou o do se
   dark
   code={`import Link from "next/link"
 
-import { buttonVariants } from "@workspace/ui/components/button"
+import { buttonVariants } from "@hembecker/brainz-group-ui/components/button"
 
 <Link
   href="?pagina=3"

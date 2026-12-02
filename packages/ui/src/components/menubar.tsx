@@ -19,7 +19,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
 import { CheckIcon } from "lucide-react"
 
 /*

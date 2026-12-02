@@ -30,7 +30,7 @@ Os blocos são **modelos**, e não telas de negócio. Eles não têm dados, não
           <code>sidebar-08</code>
         </td>
         <td>
-          <code>@workspace/ui/blocks/dashboard</code>
+          <code>@hembecker/brainz-group-ui/blocks/dashboard</code>
         </td>
         <td>Layout padrão de aplicação: barra lateral no início da linha e conteúdo ao lado.</td>
       </tr>
@@ -40,7 +40,7 @@ Os blocos são **modelos**, e não telas de negócio. Eles não têm dados, não
           <code>login-02</code>
         </td>
         <td>
-          <code>@workspace/ui/blocks/login</code>
+          <code>@hembecker/brainz-group-ui/blocks/login</code>
         </td>
         <td>Layout padrão de autenticação: formulário no início e marca ou imagem no fim.</td>
       </tr>
@@ -50,7 +50,7 @@ Os blocos são **modelos**, e não telas de negócio. Eles não têm dados, não
           <code>signup-02</code>
         </td>
         <td>
-          <code>@workspace/ui/blocks/signup</code>
+          <code>@hembecker/brainz-group-ui/blocks/signup</code>
         </td>
         <td>Cadastro, nos projetos que precisam dele, com o mesmo layout do Login.</td>
       </tr>
@@ -58,7 +58,7 @@ Os blocos são **modelos**, e não telas de negócio. Eles não têm dados, não
   </table>
 </ScrollTable>
 
-Login e Cadastro compartilham o `AuthLayout` (`@workspace/ui/blocks/auth-layout`), que também serve para montar outras telas de autenticação, como a de recuperar a senha.
+Login e Cadastro compartilham o `AuthLayout` (`@hembecker/brainz-group-ui/blocks/auth-layout`), que também serve para montar outras telas de autenticação, como a de recuperar a senha.
 
 ## Dashboard
 
@@ -199,7 +199,7 @@ O Dashboard renderiza `<a href>` por padrão. Para usar o roteador do projeto, p
   language="tsx"
   dark
   code={`import { Link, Outlet } from "@tanstack/react-router"
-import { DashboardLayout } from "@workspace/ui/blocks/dashboard"
+import { DashboardLayout } from "@hembecker/brainz-group-ui/blocks/dashboard"
 
 <DashboardLayout
   renderLink={({ href }) => <Link to={href} />}
@@ -219,7 +219,7 @@ Login e Cadastro validam só o preenchimento (campos obrigatórios, formato do e
 <Source
   language="tsx"
   dark
-  code={`import { LoginPage } from "@workspace/ui/blocks/login"
+  code={`import { LoginPage } from "@hembecker/brainz-group-ui/blocks/login"
 
 export function Entrar() {
   const [pending, setPending] = React.useState(false)

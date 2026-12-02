@@ -6,16 +6,17 @@ import { ScrollTable } from "./_components/token-table";
 
 # Instalação
 
-Um caminho só: criar um app Vite **dentro deste monorepo**, na pasta `apps/`, com a mesma configuração do `apps/web`.
+Há dois caminhos:
 
-O pacote `@workspace/ui` é um pacote do workspace: privado e não publicado no npm. Hoje um app só consegue usá-lo se estiver no mesmo repositório, como pasta de `apps/`. O npm workspaces liga o pacote ao app, e o Tailwind lê as classes do app e as do pacote (veja [Como o Tailwind encontra as classes](#como-o-tailwind-encontra-as-classes)). A seção [Fora do monorepo](#fora-do-monorepo) explica o que ainda falta para usar o design system em outros repositórios.
+- **Em outro projeto:** instalar o pacote `@hembecker/brainz-group-ui` do GitHub Packages, o registro npm privado do GitHub. Veja [Em outro projeto (pacote npm)](#em-outro-projeto-pacote-npm), no fim da página.
+- **Dentro deste monorepo:** criar um app Vite na pasta `apps/`, com a mesma configuração do `apps/web`. É o que os passos 1 a 8 descrevem. O npm workspaces liga o pacote ao app pelo código-fonte, sem publicar nada, e o Tailwind lê as classes do app e as do pacote (veja [Como o Tailwind encontra as classes](#como-o-tailwind-encontra-as-classes)).
 
 ## O que o app recebe
 
 O design system chega ao app em três partes, e nenhuma delas é um comando de instalação de tema:
 
-- **Componentes e blocos:** vêm do pacote `@workspace/ui`, importados pelo caminho de cada um ([Como importar](#como-importar)).
-- **Tema (os tokens):** vem inteiro num import só, o `@workspace/ui/globals.css` ([passo 5](#5-estilos-e-entrada)). Ele traz as cores, a fonte, o raio e os papéis de **todas** as marcas, no claro e no escuro. Não há `shadcn init` nem tema do shadcn para instalar, e o `shadcn apply` não deve ser usado.
+- **Componentes e blocos:** vêm do pacote `@hembecker/brainz-group-ui`, importados pelo caminho de cada um ([Como importar](#como-importar)).
+- **Tema (os tokens):** vem inteiro num import só, o `@hembecker/brainz-group-ui/globals.css` ([passo 5](#5-estilos-e-entrada)). Ele traz as cores, a fonte, o raio e os papéis de **todas** as marcas, no claro e no escuro. Não há `shadcn init` nem tema do shadcn para instalar, e o `shadcn apply` não deve ser usado.
 - **Marca e modo:** são escolhidos no `<html>` do app, pelo atributo `data-brand` e pela classe `dark` ([passo 6](#6-escolher-a-marca-e-o-modo)). Sem o atributo, vale a Brainz Group.
 
 Nesta página o app novo se chama `meu-app`. Troque o nome da pasta e o `name` do `package.json` pelo nome do seu projeto. Os comandos são do PowerShell, no Windows, e rodam na raiz do repositório.
@@ -43,7 +44,7 @@ cd brainz-group-ui
 npm.cmd ci`}
 />
 
-O `npm ci` instala tudo pelo `package-lock.json`: as dependências de todos os pacotes ficam em `node_modules/`, na raiz, e o `@workspace/ui` vira um link para `packages/ui`.
+O `npm ci` instala tudo pelo `package-lock.json`: as dependências de todos os pacotes ficam em `node_modules/`, na raiz, e o `@hembecker/brainz-group-ui` vira um link para `packages/ui`.
 
 Rode o `npm ci` **antes** de criar o app. Depois que a pasta nova existe, o `package-lock.json` ainda não a conhece, e o `npm ci` recusa um lock fora de sincronia. O passo 7 registra o app novo.
 
@@ -104,7 +105,7 @@ export default defineConfig({
 })`}
 />
 
-O Vite não precisa de um alias para `@workspace/ui`: ele chega pelo link em `node_modules`, e o campo `exports` do `packages/ui/package.json` diz qual arquivo cada caminho abre.
+O Vite não precisa de um alias para `@hembecker/brainz-group-ui`: ele chega pelo link em `node_modules`, e o campo `exports` do `packages/ui/package.json` diz qual arquivo cada caminho abre.
 
 ### TypeScript
 
@@ -122,13 +123,13 @@ O `tsconfig.json` só aponta para os outros dois e repete os aliases, para o edi
   "compilerOptions": {
     "paths": {
       "@/*": ["./src/*"],
-      "@workspace/ui/*": ["../../packages/ui/src/*"]
+      "@hembecker/brainz-group-ui/*": ["../../packages/ui/src/*"]
     }
   }
 }`}
 />
 
-O `tsconfig.app.json` checa o código de `src/`. O `paths` com `@workspace/ui/*` faz o TypeScript ler o código-fonte do pacote direto, sem build do pacote:
+O `tsconfig.app.json` checa o código de `src/`. O `paths` com `@hembecker/brainz-group-ui/*` faz o TypeScript ler o código-fonte do pacote direto, sem build do pacote:
 
 <Source
   language="json"
@@ -159,7 +160,7 @@ O `tsconfig.app.json` checa o código de `src/`. O `paths` com `@workspace/ui/*`
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@workspace/ui/*": ["../../packages/ui/src/*"]
+      "@hembecker/brainz-group-ui/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src"]
@@ -170,7 +171,7 @@ O `tsconfig.node.json` checa só o `vite.config.ts`, com os tipos do Node. Como 
 
 ## 3. package.json
 
-Crie `apps/meu-app/package.json`. As versões são as do `apps/web`, fixas, sem `^` nem `~` (o `.npmrc` da raiz tem `save-exact=true`). O `"@workspace/ui": "*"` é a referência ao pacote do workspace e fica assim.
+Crie `apps/meu-app/package.json`. As versões são as do `apps/web`, fixas, sem `^` nem `~` (o `.npmrc` da raiz tem `save-exact=true`). O `"@hembecker/brainz-group-ui": "*"` é a referência ao pacote do workspace e fica assim.
 
 <Source
   language="json"
@@ -187,7 +188,7 @@ Crie `apps/meu-app/package.json`. As versões são as do `apps/web`, fixas, sem 
     "preview": "vite preview"
   },
   "dependencies": {
-    "@workspace/ui": "*",
+    "@hembecker/brainz-group-ui": "*",
     "cn": "0.5.2",
     "lucide-react": "1.72.0",
     "react": "19.3.1",
@@ -238,7 +239,7 @@ O `src/main.tsx` importa o `globals.css` do pacote **uma vez**, antes de tudo. E
   code={`import { StrictMode } from "react"
 import { createRoot } from "react-dom/client"
 
-import "@workspace/ui/globals.css"
+import "@hembecker/brainz-group-ui/globals.css"
 import { App } from "@/App"
 import { ThemeProvider } from "@/components/theme-provider"
 
@@ -256,10 +257,10 @@ E o `src/App.tsx`, com um componente, um bloco e o hook da marca:
 <Source
   language="tsx"
   dark
-  code={`import { LoginPage } from "@workspace/ui/blocks/login"
-import { brandList } from "@workspace/ui/brand/brands"
-import { setBrand, useBrand } from "@workspace/ui/brand/use-brand"
-import { Button } from "@workspace/ui/components/button"
+  code={`import { LoginPage } from "@hembecker/brainz-group-ui/blocks/login"
+import { brandList } from "@hembecker/brainz-group-ui/brand/brands"
+import { setBrand, useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 
 export function App() {
   const brand = useBrand()
@@ -355,7 +356,7 @@ O `globals.css` já tem os tokens de todas as marcas. O app só diz qual vale, n
 <Source
   language="tsx"
   dark
-  code={`import { setBrand } from "@workspace/ui/brand/use-brand"
+  code={`import { setBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
 
 setBrand("sesi")   // ou "brainz", ou "syncflow-s1"`}
 />
@@ -411,61 +412,61 @@ O campo `exports` do `packages/ui/package.json` define os caminhos. Cada compone
     <tbody>
       <tr>
         <td>
-          <code>@workspace/ui/globals.css</code>
+          <code>@hembecker/brainz-group-ui/globals.css</code>
         </td>
         <td>Tailwind, fonte, tokens, marcas e modo escuro.</td>
         <td>
-          <code>import "@workspace/ui/globals.css"</code>
+          <code>import "@hembecker/brainz-group-ui/globals.css"</code>
         </td>
       </tr>
       <tr>
         <td>
-          <code>@workspace/ui/components/*</code>
+          <code>@hembecker/brainz-group-ui/components/*</code>
         </td>
         <td>Os 63 componentes, um arquivo por componente.</td>
         <td>
-          <code>{`import { Button } from "@workspace/ui/components/button"`}</code>
+          <code>{`import { Button } from "@hembecker/brainz-group-ui/components/button"`}</code>
         </td>
       </tr>
       <tr>
         <td>
-          <code>@workspace/ui/blocks/*</code>
+          <code>@hembecker/brainz-group-ui/blocks/*</code>
         </td>
         <td>
           Os modelos de aplicação: <code>dashboard</code>, <code>login</code>,{" "}
           <code>signup</code> e <code>auth-layout</code>.
         </td>
         <td>
-          <code>{`import { DashboardLayout } from "@workspace/ui/blocks/dashboard"`}</code>
+          <code>{`import { DashboardLayout } from "@hembecker/brainz-group-ui/blocks/dashboard"`}</code>
         </td>
       </tr>
       <tr>
         <td>
-          <code>@workspace/ui/brand/*</code>
+          <code>@hembecker/brainz-group-ui/brand/*</code>
         </td>
         <td>
           A marca ativa (<code>use-brand</code>) e o registro de marcas (<code>brands</code>).
         </td>
         <td>
-          <code>{`import { useBrand } from "@workspace/ui/brand/use-brand"`}</code>
+          <code>{`import { useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"`}</code>
         </td>
       </tr>
       <tr>
         <td>
-          <code>@workspace/ui/hooks/*</code>
+          <code>@hembecker/brainz-group-ui/hooks/*</code>
         </td>
         <td>Hooks do pacote.</td>
         <td>
-          <code>{`import { useIsMobile } from "@workspace/ui/hooks/use-mobile"`}</code>
+          <code>{`import { useIsMobile } from "@hembecker/brainz-group-ui/hooks/use-mobile"`}</code>
         </td>
       </tr>
       <tr>
         <td>
-          <code>@workspace/ui/lib/*</code>
+          <code>@hembecker/brainz-group-ui/lib/*</code>
         </td>
         <td>Utilitários.</td>
         <td>
-          <code>{`import { cn } from "@workspace/ui/lib/utils"`}</code>
+          <code>{`import { cn } from "@hembecker/brainz-group-ui/lib/utils"`}</code>
         </td>
       </tr>
     </tbody>
@@ -478,7 +479,7 @@ O [catálogo de componentes](?path=/docs/componentes-visão-geral--docs) mostra 
 
 O modo escuro é a classe `dark` num ancestral, em geral o `<html>`. Todos os papéis têm um valor no claro e outro no escuro, e a variante `dark:` do Tailwind usa a mesma classe.
 
-O `ThemeProvider` copiado do `apps/web` cuida disso: ele põe `light` ou `dark` no `<html>`, segue o sistema operacional por padrão, guarda a escolha no `localStorage` (se ele estiver bloqueado, usa o `defaultTheme`) e alterna com o atalho **Alt+Shift+D** (Option+Shift+D no Mac), que não dispara dentro de campos de texto. Ele fica no app, e não no `@workspace/ui`. Para trocar o modo por um botão, use o hook dele:
+O `ThemeProvider` copiado do `apps/web` cuida disso: ele põe `light` ou `dark` no `<html>`, segue o sistema operacional por padrão, guarda a escolha no `localStorage` (se ele estiver bloqueado, usa o `defaultTheme`) e alterna com o atalho **Alt+Shift+D** (Option+Shift+D no Mac), que não dispara dentro de campos de texto. Ele fica no app, e não no `@hembecker/brainz-group-ui`. Para trocar o modo por um botão, use o hook dele:
 
 <Source
   language="tsx"
@@ -498,7 +499,7 @@ A marca ativa é o atributo `data-brand` no `<html>`: `brainz` (a Brainz Group, 
 <Source
   language="tsx"
   dark
-  code={`import { setBrand, useBrand } from "@workspace/ui/brand/use-brand"
+  code={`import { setBrand, useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
 
 const brand = useBrand() // { id, name, description, illustrative, Logo, Mark, headerLogo }
 setBrand("sesi")         // grava data-brand="sesi" no <html>
@@ -510,7 +511,7 @@ Um projeto de uma marca só pode fixar o atributo direto no HTML: `<html lang="p
 
 ## CLI do shadcn
 
-O `components.json` copiado é o mesmo do `apps/web`: estilo `base-rhea`, Base UI, lucide, RTL ligado, o CSS em `../../packages/ui/src/styles/globals.css` e o alias `ui` em `@workspace/ui/components`. Com ele, o CLI e os editores sabem onde ficam os componentes do monorepo.
+O `components.json` copiado é o mesmo do `apps/web`: estilo `base-rhea`, Base UI, lucide, RTL ligado, o CSS em `../../packages/ui/src/styles/globals.css` e o alias `ui` em `@hembecker/brainz-group-ui/components`. Com ele, o CLI e os editores sabem onde ficam os componentes do monorepo.
 
 - **Componentes novos entram no pacote.** Rode `npx.cmd shadcn add <nome>` dentro de `packages/ui`, onde fica o CLI na versão fixa. Assim o componente fica disponível para todos os apps.
 - **O `shadcn add` sobrescreve.** Ele escreve por cima dos componentes já ajustados (cores, foco, textos em português) e dos blocos. Revise o diff e reaplique as decisões registradas no comentário do topo de cada arquivo.
@@ -529,8 +530,104 @@ O `components.json` copiado é o mesmo do `apps/web`: estilo `base-rhea`, Base U
 - `npm.cmd run build -w meu-app` gera `apps/meu-app/dist`.
 - No `npm.cmd run dev -w meu-app`, o botão "Trocar a marca" muda as cores e o logo do Login, e o atalho **Alt+Shift+D** troca o modo.
 
-## Fora do monorepo
+## Em outro projeto (pacote npm)
 
-**Ainda não existe distribuição para outros repositórios.** O `@workspace/ui` é `private` e não está publicado no npm nem num registro privado, e o repositório não tem um registro do shadcn próprio (`registry.json`) para o `npx shadcn add` buscar os componentes, os blocos e os tokens da Big Brain. Por isso, hoje, um projeto que usa o design system é um app em `apps/` deste repositório.
+O pacote `@hembecker/brainz-group-ui` é distribuído pelo GitHub Packages, privado, e cada versão sai por uma tag (veja [Publicar uma versão](#publicar-uma-versão-mantenedores)). Ele vem compilado (JavaScript com os tipos em `.d.ts`), com o mesmo `globals.css`, os mesmos caminhos de import e as mesmas marcas do monorepo. Foi conferido num app Vite 8 com React 19.2 e 19.3 e Tailwind 4.3. Next.js e outros frameworks não foram testados.
 
-Copiar a pasta `packages/ui` para outro repositório funciona como solução provisória, mas quebra o vínculo: as correções daqui não chegam lá. Publicar o pacote ou montar um registro é uma lacuna conhecida, ainda sem decisão.
+### Acesso
+
+O registro do GitHub pede um token até para instalar:
+
+1. Quem publica o pacote dá acesso a quem vai instalar, em **Packages › brainz-group-ui › Package settings › Manage access**.
+2. Quem instala cria um token clássico do GitHub (o registro npm do GitHub não aceita os tokens fine-grained) com o escopo `read:packages` (**Settings › Developer settings › Personal access tokens**). Guarde o token numa variável de ambiente, nunca num arquivo do repositório.
+3. No GitHub Actions de outro repositório, o `GITHUB_TOKEN` só funciona se esse repositório tiver recebido acesso ao pacote (mesmo lugar do item 1, com o papel Read).
+
+Crie o `.npmrc` na raiz do projeto. Ele aponta o escopo `@hembecker` para o GitHub e lê o token da variável `NPM_TOKEN`:
+
+<Source
+  language="ini"
+  dark
+  code={`@hembecker:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=\${NPM_TOKEN}`}
+/>
+
+<Source
+  language="powershell"
+  dark
+  code={`$env:NPM_TOKEN = '<seu token com read:packages>'   # só nesta janela do terminal`}
+/>
+
+### Instalar
+
+O pacote pede React 19.2 ou mais novo e Tailwind 4.3 ou mais novo, instalados pelo projeto (são `peerDependencies`, para o app ter uma cópia só do React). No Vite, o Tailwind entra pelo plugin `@tailwindcss/vite`:
+
+<Source
+  language="powershell"
+  dark
+  code={`npm.cmd install @hembecker/brainz-group-ui react react-dom
+npm.cmd install -D tailwindcss @tailwindcss/vite @vitejs/plugin-react vite`}
+/>
+
+<Source
+  language="ts"
+  dark
+  code={`// vite.config.ts
+import tailwindcss from "@tailwindcss/vite"
+import react from "@vitejs/plugin-react"
+import { defineConfig } from "vite"
+
+export default defineConfig({ plugins: [react(), tailwindcss()] })`}
+/>
+
+### Estilos, marca e componentes
+
+O `globals.css` do pacote é a entrada do Tailwind: ele já traz o `@import "tailwindcss"`, os tokens de todas as marcas e um `@source` que faz o Tailwind ler as classes dos componentes do pacote. As classes do próprio app entram pela detecção automática do Tailwind. Importe o `globals.css` uma vez, na entrada do app, e não importe o `tailwindcss` de novo:
+
+<Source
+  language="tsx"
+  dark
+  code={`// src/main.tsx
+import { createRoot } from "react-dom/client"
+import "@hembecker/brainz-group-ui/globals.css"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
+
+createRoot(document.getElementById("root")!).render(
+  <Button>Salvar</Button>
+)`}
+/>
+
+A marca e o modo ficam no `<html>`, como no monorepo ([passo 6](#6-escolher-a-marca-e-o-modo)): `data-brand="sesi"` ou `data-brand="syncflow-s1"` (sem o atributo, vale a Brainz Group) e a classe `dark` para o modo escuro. Os caminhos de import são os da tabela [Como importar](#como-importar).
+
+### Atualizar
+
+<Source
+  language="powershell"
+  dark
+  code={`npm.cmd install @hembecker/brainz-group-ui@<versão>`}
+/>
+
+As versões seguem o `version` do `packages/ui/package.json`. O pacote instalado é uma cópia compilada: uma correção feita aqui chega ao projeto quando ele instala a versão nova.
+
+### Publicar uma versão (mantenedores)
+
+1. Suba o `version` do `packages/ui/package.json` e faça o commit na `master` (os Testes do CI montam o pacote a cada push, sem publicar).
+2. Crie e envie a tag `ui-v<versão>`. O workflow **Publicar pacote** (`.github/workflows/publicar-pacote.yml`) confere que a tag bate com a versão, monta o pacote e publica com o `GITHUB_TOKEN` do próprio workflow.
+3. Na primeira publicação, confira em **Package settings** que a visibilidade é **Private** (é o padrão do GitHub: o pacote herda as permissões de acesso do repositório, não a visibilidade) e dê acesso a quem for instalar. **Nunca mude para Public:** pela documentação do GitHub, um pacote público não volta a ser privado.
+
+<Source
+  language="powershell"
+  dark
+  code={`git tag ui-v0.1.0
+git push origin ui-v0.1.0`}
+/>
+
+Para conferir o pacote sem publicar, monte e empacote localmente. O `npm pack` gera o `.tgz`, que pode ser instalado num projeto de teste com `npm install <arquivo>.tgz`:
+
+<Source
+  language="powershell"
+  dark
+  code={`npm.cmd run build:package -w @hembecker/brainz-group-ui
+npm.cmd pack ./packages/ui/dist`}
+/>
+
+No monorepo, o `exports` do `packages/ui/package.json` aponta para o código-fonte (`.tsx`), e o `private: true` impede publicar a pasta crua por engano. O `build:package` compila `src/` para `packages/ui/dist` e gera ali o `package.json` publicado, com o `exports` apontando para os `.js` e os `.d.ts`.

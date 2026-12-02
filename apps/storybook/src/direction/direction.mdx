@@ -21,14 +21,14 @@ O Direction só reexporta o provedor do Base UI.
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/direction.tsx`. A dependência é `@base-ui/react`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/direction.tsx`. A dependência é `@base-ui/react`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { DirectionProvider } from "@workspace/ui/components/direction"`}
+  code={`import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"`}
 />
 
 <Source
@@ -63,7 +63,7 @@ O hook `useDirection` devolve a direção do provedor mais próximo, ou `"ltr"` 
 <Source
   language="tsx"
   dark
-  code={`import { useDirection } from "@workspace/ui/components/direction"
+  code={`import { useDirection } from "@hembecker/brainz-group-ui/components/direction"
 
 function MyComponent() {
   const direction = useDirection()

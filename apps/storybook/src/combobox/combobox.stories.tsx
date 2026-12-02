@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { GlobeIcon } from "lucide-react"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   Combobox,
   ComboboxChip,
@@ -21,21 +21,21 @@ import {
   ComboboxTrigger,
   ComboboxValue,
   useComboboxAnchor,
-} from "@workspace/ui/components/combobox"
-import { DirectionProvider } from "@workspace/ui/components/direction"
+} from "@hembecker/brainz-group-ui/components/combobox"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { InputGroupAddon } from "@workspace/ui/components/input-group"
+} from "@hembecker/brainz-group-ui/components/field"
+import { InputGroupAddon } from "@hembecker/brainz-group-ui/components/input-group"
 import {
   Item,
   ItemContent,
   ItemDescription,
   ItemTitle,
-} from "@workspace/ui/components/item"
+} from "@hembecker/brainz-group-ui/components/item"
 
 /*
  * One story per section of combobox.mdx, in the order of the shadcn/ui page.

@@ -19,7 +19,7 @@ O Accordion usa o primitivo do Base UI (`@base-ui/react/accordion`), o `cn` e os
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/accordion.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/accordion.tsx`.
 
 ## Uso
 
@@ -31,7 +31,7 @@ O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/acc
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@workspace/ui/components/accordion"
+} from "@hembecker/brainz-group-ui/components/accordion"
 
 <Accordion defaultValue={["item-1"]}>
   <AccordionItem value="item-1">
@@ -113,7 +113,7 @@ Envolva o `Accordion` num componente `Card`.
 
 ## RTL
 
-Os recuos são lógicos e a seta usa `ms-auto`, então o accordion segue a direção de um ancestral com `dir="rtl"`: a seta fica à esquerda. O Accordion não tem tecla que dependa da direção, mas o exemplo traz o `DirectionProvider` (de `@workspace/ui/components/direction`) como o do preview, para os outros componentes de uma página em RTL. Num app em RTL, coloque o `dir` e o `lang` no `<html>`. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
+Os recuos são lógicos e a seta usa `ms-auto`, então o accordion segue a direção de um ancestral com `dir="rtl"`: a seta fica à esquerda. O Accordion não tem tecla que dependa da direção, mas o exemplo traz o `DirectionProvider` (de `@hembecker/brainz-group-ui/components/direction`) como o do preview, para os outros componentes de uma página em RTL. Num app em RTL, coloque o `dir` e o `lang` no `<html>`. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
 
 <Canvas of={AccordionStories.Rtl} />
 

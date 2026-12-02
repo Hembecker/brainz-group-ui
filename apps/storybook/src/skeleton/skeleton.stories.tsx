@@ -1,7 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Card, CardContent, CardHeader } from "@workspace/ui/components/card"
-import { Skeleton } from "@workspace/ui/components/skeleton"
+import {
+  Card,
+  CardContent,
+  CardHeader,
+} from "@hembecker/brainz-group-ui/components/card"
+import { Skeleton } from "@hembecker/brainz-group-ui/components/skeleton"
 
 /*
  * One story per section of skeleton.mdx, in the order of the shadcn/ui page.

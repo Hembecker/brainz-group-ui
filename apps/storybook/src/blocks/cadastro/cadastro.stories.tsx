@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, within } from "storybook/test"
 
-import { SignupPage } from "@workspace/ui/blocks/signup"
+import { SignupPage } from "@hembecker/brainz-group-ui/blocks/signup"
 
 /*
  * One story per section of cadastro.mdx. Same setup as the Login stories:

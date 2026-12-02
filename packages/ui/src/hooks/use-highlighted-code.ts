@@ -2,7 +2,7 @@ import * as React from "react"
 
 // Relative on purpose: the `exports` of package.json maps `lib/*` to `.ts`,
 // and the highlighter is a `.tsx` file (it returns React nodes), so the
-// `@workspace/ui/lib/highlighter` specifier of the registry does not resolve.
+// `@hembecker/brainz-group-ui/lib/highlighter` specifier of the registry does not resolve.
 import { loadHighlighter } from "../lib/highlighter"
 
 export function useHighlightedCode(value: string, language: string) {

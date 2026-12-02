@@ -31,14 +31,17 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
-import { Button } from "@workspace/ui/components/button"
+import {
+  Avatar,
+  AvatarFallback,
+} from "@hembecker/brainz-group-ui/components/avatar"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@workspace/ui/components/collapsible"
-import { DirectionProvider } from "@workspace/ui/components/direction"
+} from "@hembecker/brainz-group-ui/components/collapsible"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -47,7 +50,7 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
 import {
   Sidebar,
   SidebarContent,
@@ -71,7 +74,7 @@ import {
   SidebarRail,
   SidebarTrigger,
   useSidebar,
-} from "@workspace/ui/components/sidebar"
+} from "@hembecker/brainz-group-ui/components/sidebar"
 
 /*
  * One story per section of sidebar.mdx, in the order of the shadcn/ui page.
@@ -1121,7 +1124,7 @@ export const Hook: Story = {
   parameters: {
     docs: {
       source: {
-        code: `import { useSidebar } from "@workspace/ui/components/sidebar"
+        code: `import { useSidebar } from "@hembecker/brainz-group-ui/components/sidebar"
 
 function EstadoDaBarra() {
   const { state, open, openMobile, isMobile, toggleSidebar } = useSidebar()

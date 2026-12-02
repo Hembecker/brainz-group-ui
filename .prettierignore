@@ -9,3 +9,7 @@ package-lock.json
 # daqui são MDX 3 (JSX, <table> e <Source> com template strings). Formatar
 # pode quebrar a página.
 *.mdx
+
+# Cópia byte a byte do shadcn/tailwind.css (check:shadcn-css compara com o
+# node_modules).
+packages/ui/src/styles/shadcn-tailwind.css

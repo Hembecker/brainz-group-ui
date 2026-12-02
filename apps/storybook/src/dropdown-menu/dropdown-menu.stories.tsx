@@ -35,9 +35,12 @@ import {
   WalletIcon,
 } from "lucide-react"
 
-import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
-import { Button } from "@workspace/ui/components/button"
-import { DirectionProvider } from "@workspace/ui/components/direction"
+import {
+  Avatar,
+  AvatarFallback,
+} from "@hembecker/brainz-group-ui/components/avatar"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -54,7 +57,7 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
 
 /*
  * One story per section of dropdown-menu.mdx, in the order of the shadcn/ui

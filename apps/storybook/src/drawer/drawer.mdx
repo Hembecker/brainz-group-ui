@@ -23,7 +23,7 @@ O Drawer usa o `@base-ui/react` e o `cn`, que já estão no pacote.
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/drawer.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/drawer.tsx`.
 
 No iOS Safari, o véu da gaveta é posicionado de forma absoluta e precisa de um `body` posicionado para cobrir a tela depois que a página rola. Acrescente aos estilos globais do seu app (veja os [detalhes na documentação do Base UI](https://base-ui.com/react/overview/quick-start#ios-26-safari)):
 
@@ -49,7 +49,7 @@ No iOS Safari, o véu da gaveta é posicionado de forma absoluta e precisa de um
   DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
-} from "@workspace/ui/components/drawer"
+} from "@hembecker/brainz-group-ui/components/drawer"
 
 <Drawer>
   <DrawerTrigger render={<Button variant="outline" />}>Abrir</DrawerTrigger>
@@ -230,7 +230,7 @@ Combine `Dialog` e `Drawer` para um diálogo responsivo: um `Dialog` no desktop 
 <Source
   language="tsx"
   dark
-  code={`import { useIsMobile } from "@workspace/ui/hooks/use-mobile"
+  code={`import { useIsMobile } from "@hembecker/brainz-group-ui/hooks/use-mobile"
 
 function PerfilResponsivo() {
   const isMobile = useIsMobile()
@@ -293,7 +293,7 @@ O Drawer deste registro usa o [Drawer do Base UI](https://base-ui.com/react/comp
 
 ### 1. Troque a dependência
 
-O vaul sai e entra o `@base-ui/react`, que já está no pacote `@workspace/ui`.
+O vaul sai e entra o `@base-ui/react`, que já está no pacote `@hembecker/brainz-group-ui`.
 
 <Source
   language="diff"

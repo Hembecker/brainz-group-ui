@@ -23,7 +23,7 @@ O Bubble usa o `@base-ui/react` (`useRender` e `mergeProps`), o cva e o `cn`, qu
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/bubble.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/bubble.tsx`.
 
 ## Uso
 
@@ -34,7 +34,7 @@ O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/bub
   Bubble,
   BubbleContent,
   BubbleReactions,
-} from "@workspace/ui/components/bubble"
+} from "@hembecker/brainz-group-ui/components/bubble"
 
 <Bubble>
   <BubbleContent>
@@ -168,7 +168,7 @@ Transforme um balão em link ou botão com a prop `render` do `BubbleContent`.
 <Source
   language="tsx"
   dark
-  code={`import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
+  code={`import { Bubble, BubbleContent } from "@hembecker/brainz-group-ui/components/bubble"
 
 export function BalaoBotao() {
   return (

@@ -21,12 +21,12 @@ As prévias desta página ficam numa caixa com altura mínima fixa, no lugar da 
 
 ## Instalação
 
-O bloco já está no pacote `@workspace/ui`, em `packages/ui/src/blocks/signup.tsx`, e usa o layout compartilhado `packages/ui/src/blocks/auth-layout.tsx`. Ele depende só de componentes do pacote: [Field](?path=/docs/componentes-field--docs), [Input](?path=/docs/componentes-input--docs), [Button](?path=/docs/componentes-button--docs) e [Spinner](?path=/docs/componentes-spinner--docs).
+O bloco já está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/blocks/signup.tsx`, e usa o layout compartilhado `packages/ui/src/blocks/auth-layout.tsx`. Ele depende só de componentes do pacote: [Field](?path=/docs/componentes-field--docs), [Input](?path=/docs/componentes-input--docs), [Button](?path=/docs/componentes-button--docs) e [Spinner](?path=/docs/componentes-spinner--docs).
 
 <Source
   language="tsx"
   dark
-  code={`import { SignupForm, SignupPage } from "@workspace/ui/blocks/signup"`}
+  code={`import { SignupForm, SignupPage } from "@hembecker/brainz-group-ui/blocks/signup"`}
 />
 
 A origem é o comando `npx shadcn add signup-02`. O código gerado pelo CLI (em inglês, com `href="#"`, sem validação e com `bg-background` nos campos) foi trocado por este bloco: não rode o comando de novo por cima dele.
@@ -36,7 +36,7 @@ A origem é o comando `npx shadcn add signup-02`. O código gerado pelo CLI (em 
 <Source
   language="tsx"
   dark
-  code={`import { SignupPage } from "@workspace/ui/blocks/signup"
+  code={`import { SignupPage } from "@hembecker/brainz-group-ui/blocks/signup"
 
 export function Cadastrar() {
   return (
@@ -50,7 +50,7 @@ export function Cadastrar() {
 }`}
 />
 
-`SignupPage` é a página inteira: `AuthLayout` mais o `SignupForm`. Para outro layout, use `SignupForm` sozinho dentro do `AuthLayout` (de `@workspace/ui/blocks/auth-layout`) ou de um layout próprio.
+`SignupPage` é a página inteira: `AuthLayout` mais o `SignupForm`. Para outro layout, use `SignupForm` sozinho dentro do `AuthLayout` (de `@hembecker/brainz-group-ui/blocks/auth-layout`) ou de um layout próprio.
 
 O `onSubmit` só é chamado com os campos válidos, e o bloco já chama `preventDefault`. Enquanto a resposta não chega, passe `pending`; um erro do servidor volta por `error` (o formulário inteiro) ou `errors` (por campo, como `{ email: "Este e-mail já tem conta." }`).
 

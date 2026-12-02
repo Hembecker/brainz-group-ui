@@ -9,8 +9,8 @@ import {
   AvatarGroup,
   AvatarGroupCount,
   AvatarImage,
-} from "@workspace/ui/components/avatar"
-import { Button } from "@workspace/ui/components/button"
+} from "@hembecker/brainz-group-ui/components/avatar"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,7 +18,7 @@ import {
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
 
 /*
  * One story per section of avatar.mdx, in the order of the shadcn/ui page.

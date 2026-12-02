@@ -6,7 +6,7 @@ import { DashboardPage } from "@/pages/dashboard-page"
 import { DemoLoginPage, DemoSignupPage } from "@/pages/auth-pages"
 
 /*
- * Demonstração dos blocos do @workspace/ui em Vite, com navegação por hash:
+ * Demonstração dos blocos do @hembecker/brainz-group-ui em Vite, com navegação por hash:
  * `#/` e as outras páginas da área logada → Dashboard; `#/login` → Login;
  * `#/cadastro` → Cadastro. O modo escuro é o do ThemeProvider
  * (Alt+Shift+D).

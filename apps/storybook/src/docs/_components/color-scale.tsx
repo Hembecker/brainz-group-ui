@@ -8,15 +8,15 @@
  */
 import * as React from "react"
 
-import { Badge } from "@workspace/ui/components/badge"
+import { Badge } from "@hembecker/brainz-group-ui/components/badge"
 import {
   brandList,
   brands,
   defaultBrandId,
   type BrandId,
-} from "@workspace/ui/brand/brands"
-import { useBrand } from "@workspace/ui/brand/use-brand"
-import { cn } from "@workspace/ui/lib/utils"
+} from "@hembecker/brainz-group-ui/brand/brands"
+import { useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
+import { cn } from "@hembecker/brainz-group-ui/lib/utils"
 
 import { brandPrimitives, scaleSteps } from "./theme-data"
 import {

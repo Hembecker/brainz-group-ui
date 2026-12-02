@@ -11,11 +11,11 @@
   },
   "iconLibrary": "lucide",
   "aliases": {
-    "components": "@workspace/ui/components",
-    "utils": "@workspace/ui/lib/utils",
-    "hooks": "@workspace/ui/hooks",
-    "lib": "@workspace/ui/lib",
-    "ui": "@workspace/ui/components"
+    "components": "@hembecker/brainz-group-ui/components",
+    "utils": "@hembecker/brainz-group-ui/lib/utils",
+    "hooks": "@hembecker/brainz-group-ui/hooks",
+    "lib": "@hembecker/brainz-group-ui/lib",
+    "ui": "@hembecker/brainz-group-ui/components"
   },
   "rtl": true,
   "menuColor": "default",

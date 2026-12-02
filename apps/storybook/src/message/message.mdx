@@ -23,20 +23,20 @@ O Message não tem dependências além do `cn`. Os exemplos usam também o Bubbl
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/message.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/message.tsx`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
-import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
+  code={`import { Avatar, AvatarFallback } from "@hembecker/brainz-group-ui/components/avatar"
+import { Bubble, BubbleContent } from "@hembecker/brainz-group-ui/components/bubble"
 import {
   Message,
   MessageAvatar,
   MessageContent,
-} from "@workspace/ui/components/message"
+} from "@hembecker/brainz-group-ui/components/message"
 
 <Message>
   <MessageAvatar>

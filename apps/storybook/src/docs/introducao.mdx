@@ -55,22 +55,22 @@ O repositório é um monorepo do shadcn/ui com Vite, Turbo e npm workspaces:
   language="bash"
   dark
   code={`brand/              material da marca (paleta, logo)
-packages/ui/        @workspace/ui: componentes, blocos, marcas e tokens
+packages/ui/        @hembecker/brainz-group-ui: componentes, blocos, marcas e tokens
 apps/storybook/     esta documentação (Storybook 10)
 apps/web/           app de referência em Vite`}
 />
 
-O pacote `@workspace/ui` é um pacote do workspace (privado, não publicado no npm). O `exports` do `package.json` dele define o que um app importa:
+O pacote `@hembecker/brainz-group-ui` é usado pelos apps deste monorepo pelo código-fonte e é distribuído, compilado, pelo GitHub Packages, para outros projetos (veja [Instalação](?path=/docs/instalação--docs)). O `exports` do `package.json` dele define o que um app importa:
 
 <Source
   language="tsx"
   dark
-  code={`import "@workspace/ui/globals.css"                          // tokens, Tailwind e fonte
-import { Button } from "@workspace/ui/components/button"   // componentes
-import { useBrand } from "@workspace/ui/brand/use-brand"    // marca ativa e logos
-// @workspace/ui/blocks/*   blocos de aplicação
-// @workspace/ui/hooks/*    hooks
-// @workspace/ui/lib/*      utilitários`}
+  code={`import "@hembecker/brainz-group-ui/globals.css"                          // tokens, Tailwind e fonte
+import { Button } from "@hembecker/brainz-group-ui/components/button"   // componentes
+import { useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"    // marca ativa e logos
+// @hembecker/brainz-group-ui/blocks/*   blocos de aplicação
+// @hembecker/brainz-group-ui/hooks/*    hooks
+// @hembecker/brainz-group-ui/lib/*      utilitários`}
 />
 
 O `apps/web` é o app de referência em Vite: ele importa o `globals.css` e os componentes do pacote, como um projeto novo faria. A página [Instalação](?path=/docs/instalação--docs) descreve o caminho completo: dependências, estilos, aliases e configuração.

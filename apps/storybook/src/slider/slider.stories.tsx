@@ -2,9 +2,9 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
 
-import { DirectionProvider } from "@workspace/ui/components/direction"
-import { Label } from "@workspace/ui/components/label"
-import { Slider } from "@workspace/ui/components/slider"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import { Label } from "@hembecker/brainz-group-ui/components/label"
+import { Slider } from "@hembecker/brainz-group-ui/components/slider"
 
 /*
  * One story per section of slider.mdx, in the order of the shadcn/ui page.

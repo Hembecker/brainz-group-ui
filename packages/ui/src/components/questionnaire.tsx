@@ -5,7 +5,10 @@ import { mergeProps } from "@base-ui/react/merge-props"
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
 import { cn } from "cn"
 
-import { buttonVariants, type Button } from "@workspace/ui/components/button"
+import {
+  buttonVariants,
+  type Button,
+} from "@hembecker/brainz-group-ui/components/button"
 import { CheckIcon } from "lucide-react"
 
 /*

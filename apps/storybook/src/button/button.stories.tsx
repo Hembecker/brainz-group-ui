@@ -19,8 +19,11 @@ import {
   Trash2Icon,
 } from "lucide-react"
 
-import { Button, buttonVariants } from "@workspace/ui/components/button"
-import { ButtonGroup } from "@workspace/ui/components/button-group"
+import {
+  Button,
+  buttonVariants,
+} from "@hembecker/brainz-group-ui/components/button"
+import { ButtonGroup } from "@hembecker/brainz-group-ui/components/button-group"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,8 +36,8 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
-import { Spinner } from "@workspace/ui/components/spinner"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
 
 /*
  * One story per section of button.mdx, in the same order as the shadcn/ui

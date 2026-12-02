@@ -3,16 +3,16 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { BoldIcon, ItalicIcon, UnderlineIcon } from "lucide-react"
 
-import { DirectionProvider } from "@workspace/ui/components/direction"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   Field,
   FieldDescription,
   FieldTitle,
-} from "@workspace/ui/components/field"
+} from "@hembecker/brainz-group-ui/components/field"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@workspace/ui/components/toggle-group"
+} from "@hembecker/brainz-group-ui/components/toggle-group"
 
 /*
  * One story per section of toggle-group.mdx, in the order of the shadcn/ui

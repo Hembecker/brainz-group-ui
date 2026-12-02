@@ -7,7 +7,7 @@
  * As amostras ao vivo (LiveScale) comparam a marca ativa com esta tabela e
  * avisam quando um valor daqui ficou desatualizado.
  */
-import type { BrandId } from "@workspace/ui/brand/brands"
+import type { BrandId } from "@hembecker/brainz-group-ui/brand/brands"
 
 export const scaleSteps = [
   "100",

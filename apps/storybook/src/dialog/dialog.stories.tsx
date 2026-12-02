@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   Dialog,
   DialogClose,
@@ -11,10 +11,10 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@workspace/ui/components/dialog"
-import { Field, FieldGroup } from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
-import { Label } from "@workspace/ui/components/label"
+} from "@hembecker/brainz-group-ui/components/dialog"
+import { Field, FieldGroup } from "@hembecker/brainz-group-ui/components/field"
+import { Input } from "@hembecker/brainz-group-ui/components/input"
+import { Label } from "@hembecker/brainz-group-ui/components/label"
 
 /*
  * One story per section of dialog.mdx, in the order of the shadcn/ui page.

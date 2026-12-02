@@ -1,7 +1,7 @@
 import * as React from "react"
 
-import { LoginPage } from "@workspace/ui/blocks/login"
-import { SignupPage } from "@workspace/ui/blocks/signup"
+import { LoginPage } from "@hembecker/brainz-group-ui/blocks/login"
+import { SignupPage } from "@hembecker/brainz-group-ui/blocks/signup"
 
 import { href, navigate } from "@/lib/use-hash-route"
 

@@ -3,8 +3,11 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpIcon, RotateCwIcon } from "lucide-react"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
-import { Button } from "@workspace/ui/components/button"
+import {
+  Bubble,
+  BubbleContent,
+} from "@hembecker/brainz-group-ui/components/bubble"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   Card,
   CardAction,
@@ -13,7 +16,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@workspace/ui/components/card"
+} from "@hembecker/brainz-group-ui/components/card"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,13 +24,16 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
-import { Marker, MarkerContent } from "@workspace/ui/components/marker"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+import {
+  Marker,
+  MarkerContent,
+} from "@hembecker/brainz-group-ui/components/marker"
 import {
   Message,
   MessageContent,
   MessageHeader,
-} from "@workspace/ui/components/message"
+} from "@hembecker/brainz-group-ui/components/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -38,12 +44,12 @@ import {
   useMessageScroller,
   useMessageScrollerScrollable,
   useMessageScrollerVisibility,
-} from "@workspace/ui/components/message-scroller"
-import { Slider } from "@workspace/ui/components/slider"
+} from "@hembecker/brainz-group-ui/components/message-scroller"
+import { Slider } from "@hembecker/brainz-group-ui/components/slider"
 import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@workspace/ui/components/toggle-group"
+} from "@hembecker/brainz-group-ui/components/toggle-group"
 
 /*
  * One story per section of message-scroller.mdx, in the order of the
@@ -375,8 +381,8 @@ async function esperarRolagem(canvasElement: HTMLElement) {
  * self-contained components (the data comes in as props) and are plain
  * strings: no backticks or interpolation inside the snippets.
  */
-const CODIGO_IMPORTS = `import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
-import { Message, MessageContent } from "@workspace/ui/components/message"
+const CODIGO_IMPORTS = `import { Bubble, BubbleContent } from "@hembecker/brainz-group-ui/components/bubble"
+import { Message, MessageContent } from "@hembecker/brainz-group-ui/components/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -384,7 +390,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@workspace/ui/components/message-scroller"
+} from "@hembecker/brainz-group-ui/components/message-scroller"
 
 type Mensagem = { id: string; role: "user" | "assistant"; text: string }`
 
@@ -483,13 +489,13 @@ export function ConversaAncorada({
   )
 }`
 
-const CODIGO_GRUPO = `import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
-import { Marker, MarkerContent } from "@workspace/ui/components/marker"
+const CODIGO_GRUPO = `import { Bubble, BubbleContent } from "@hembecker/brainz-group-ui/components/bubble"
+import { Marker, MarkerContent } from "@hembecker/brainz-group-ui/components/marker"
 import {
   Message,
   MessageContent,
   MessageHeader,
-} from "@workspace/ui/components/message"
+} from "@hembecker/brainz-group-ui/components/message"
 import {
   MessageScroller,
   MessageScrollerButton,
@@ -497,7 +503,7 @@ import {
   MessageScrollerItem,
   MessageScrollerProvider,
   MessageScrollerViewport,
-} from "@workspace/ui/components/message-scroller"
+} from "@hembecker/brainz-group-ui/components/message-scroller"
 
 type Item =
   | { id: string; tipo: "evento"; texto: string }
@@ -585,7 +591,7 @@ export function ConversaComContexto({
   )
 }`
 
-const CODIGO_STREAMING = `import { Marker, MarkerContent } from "@workspace/ui/components/marker"
+const CODIGO_STREAMING = `import { Marker, MarkerContent } from "@hembecker/brainz-group-ui/components/marker"
 ${CODIGO_IMPORTS}
 
 ${CODIGO_LINHA}
@@ -648,8 +654,8 @@ export function ConversaSalva({ messages }: { messages: Mensagem[] }) {
   )
 }`
 
-const CODIGO_HISTORICO = `import { Button } from "@workspace/ui/components/button"
-import { Marker, MarkerContent } from "@workspace/ui/components/marker"
+const CODIGO_HISTORICO = `import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Marker, MarkerContent } from "@hembecker/brainz-group-ui/components/marker"
 ${CODIGO_IMPORTS}
 
 ${CODIGO_LINHA}
@@ -728,7 +734,7 @@ export function ConversaAnimada({
   )
 }`
 
-const CODIGO_COMANDOS = `import { Button } from "@workspace/ui/components/button"
+const CODIGO_COMANDOS = `import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -736,8 +742,8 @@ import {
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
-import { useMessageScroller } from "@workspace/ui/components/message-scroller"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+import { useMessageScroller } from "@hembecker/brainz-group-ui/components/message-scroller"
 
 type Mensagem = { id: string; role: "user" | "assistant"; text: string }
 
@@ -782,11 +788,11 @@ export function Comandos({ questions }: { questions: Mensagem[] }) {
   )
 }`
 
-const CODIGO_VISIBILIDADE = `import { Button } from "@workspace/ui/components/button"
+const CODIGO_VISIBILIDADE = `import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   useMessageScroller,
   useMessageScrollerVisibility,
-} from "@workspace/ui/components/message-scroller"
+} from "@hembecker/brainz-group-ui/components/message-scroller"
 
 type Mensagem = { id: string; role: "user" | "assistant"; text: string }
 
@@ -825,7 +831,7 @@ export function ResumoDaConversa({ questions }: { questions: Mensagem[] }) {
   )
 }`
 
-const CODIGO_ESTADO = `import { useMessageScrollerScrollable } from "@workspace/ui/components/message-scroller"
+const CODIGO_ESTADO = `import { useMessageScrollerScrollable } from "@hembecker/brainz-group-ui/components/message-scroller"
 
 // start: dá para rolar para cima. end: dá para rolar para baixo.
 // Renderize dentro do MessageScrollerProvider da conversa.

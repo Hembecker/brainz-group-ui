@@ -13,8 +13,11 @@ import {
   Avatar,
   AvatarFallback,
   AvatarGroup,
-} from "@workspace/ui/components/avatar"
-import { Button, buttonVariants } from "@workspace/ui/components/button"
+} from "@hembecker/brainz-group-ui/components/avatar"
+import {
+  Button,
+  buttonVariants,
+} from "@hembecker/brainz-group-ui/components/button"
 import {
   Empty,
   EmptyContent,
@@ -22,14 +25,14 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@workspace/ui/components/empty"
-import { Field, FieldLabel } from "@workspace/ui/components/field"
+} from "@hembecker/brainz-group-ui/components/empty"
+import { Field, FieldLabel } from "@hembecker/brainz-group-ui/components/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
-import { Kbd } from "@workspace/ui/components/kbd"
+} from "@hembecker/brainz-group-ui/components/input-group"
+import { Kbd } from "@hembecker/brainz-group-ui/components/kbd"
 
 /*
  * One story per section of empty.mdx, in the order of the shadcn/ui page.

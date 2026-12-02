@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
-import { DirectionProvider } from "@workspace/ui/components/direction"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
-} from "@workspace/ui/components/resizable"
+} from "@hembecker/brainz-group-ui/components/resizable"
 
 /*
  * One story per section of resizable.mdx, in the order of the shadcn/ui

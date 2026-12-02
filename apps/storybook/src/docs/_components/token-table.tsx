@@ -5,8 +5,8 @@
  */
 import * as React from "react"
 
-import { brands, type BrandId } from "@workspace/ui/brand/brands"
-import { cn } from "@workspace/ui/lib/utils"
+import { brands, type BrandId } from "@hembecker/brainz-group-ui/brand/brands"
+import { cn } from "@hembecker/brainz-group-ui/lib/utils"
 
 import { DocsSurface } from "./color-scale"
 import { contrastPairs, type RoleMapping } from "./theme-data"

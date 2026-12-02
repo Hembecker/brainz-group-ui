@@ -34,7 +34,7 @@ O `shadcn info` mostra o que o assistente precisa saber antes de gerar código. 
 npx.cmd shadcn info --json`}
 />
 
-Em `packages/ui`, ele informa o estilo `base-rhea`, a base `base` (Base UI), o Tailwind v4 com o CSS em `src/styles/globals.css`, o alias `@workspace/ui`, os ícones `lucide`, `rtl: true`, o registro `@shadcn` e os 63 componentes instalados. Em `apps/web`, o mesmo comando informa o framework Vite e o alias `@`.
+Em `packages/ui`, ele informa o estilo `base-rhea`, a base `base` (Base UI), o Tailwind v4 com o CSS em `src/styles/globals.css`, o alias `@hembecker/brainz-group-ui`, os ícones `lucide`, `rtl: true`, o registro `@shadcn` e os 63 componentes instalados. Em `apps/web`, o mesmo comando informa o framework Vite e o alias `@`.
 
 O campo de preset que o `info` mostra (e o `npx.cmd shadcn preset resolve --json`) descreve o preset do template, com cores mist e tema neutro. Ele **não** reflete os tokens da marca, que foram aplicados à mão no `globals.css`: para o assistente, a fonte das cores é o `globals.css`, não o preset.
 
@@ -120,7 +120,7 @@ O shadcn tem um servidor [MCP](https://ui.shadcn.com/docs/mcp) (Model Context Pr
 npx.cmd shadcn mcp
 
 # Ou a partir da raiz, no workspace da biblioteca
-npm.cmd exec --workspace=@workspace/ui -- shadcn mcp`}
+npm.cmd exec --workspace=@hembecker/brainz-group-ui -- shadcn mcp`}
 />
 
 ### Configurar no Claude Code
@@ -134,7 +134,7 @@ O repositório **não tem** um `.mcp.json`. Para usar o servidor no Claude Code,
   "mcpServers": {
     "shadcn": {
       "command": "cmd",
-      "args": ["/c", "npm", "exec", "--workspace=@workspace/ui", "--", "shadcn", "mcp"]
+      "args": ["/c", "npm", "exec", "--workspace=@hembecker/brainz-group-ui", "--", "shadcn", "mcp"]
     }
   }
 }`}
@@ -145,7 +145,7 @@ Reinicie o Claude Code e rode `/mcp`: o servidor `shadcn` deve aparecer como con
 Esta configuração difere da documentação do shadcn em dois pontos, de propósito:
 
 - usa o CLI local, de versão fixa, e não `npx shadcn@latest mcp`, porque o projeto não usa `latest` em nada;
-- roda no workspace `@workspace/ui`, onde está o `components.json`.
+- roda no workspace `@hembecker/brainz-group-ui`, onde está o `components.json`.
 
 **O comando que o MCP sugere não serve como está.** O `get_add_command_for_items` sempre devolve `npx shadcn@latest add @shadcn/<nome>`. Aqui, rode o equivalente local, dentro de `packages/ui`, e trate o resultado como qualquer `add` (veja o aviso acima):
 

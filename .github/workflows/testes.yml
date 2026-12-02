@@ -2,7 +2,8 @@
 #
 # Roda o mesmo que se roda à mão antes de commitar (CLAUDE.md, "Verificado"):
 # typecheck, lint, as stories com axe no claro, no escuro, em RTL e com as marcas
-# SESI e SyncFlow S1 (claro e escuro), e o build do app de exemplo e do Storybook estático.
+# SESI e SyncFlow S1 (claro e escuro), o build do app de exemplo e do Storybook estático
+# e o pacote npm (montado e empacotado, sem publicar; publicar-pacote.yml publica).
 #
 # - As actions ficam fixas pelo SHA do commit (a tag está no comentário), como
 #   as versões fixas dos package.json.
@@ -74,3 +75,12 @@ jobs:
 
       - name: Build (app de exemplo e Storybook estático)
         run: npm run build
+
+      # O pacote publicado (@hembecker/brainz-group-ui): a cópia do
+      # shadcn/tailwind.css tem de bater com a do node_modules, e o pacote
+      # compilado tem de montar e empacotar (sem publicar).
+      - name: Cópia do shadcn/tailwind.css
+        run: npm run check:shadcn-css -w @hembecker/brainz-group-ui
+
+      - name: Pacote npm (build e npm pack --dry-run)
+        run: npm run build:package -w @hembecker/brainz-group-ui && npm pack ./packages/ui/dist --dry-run

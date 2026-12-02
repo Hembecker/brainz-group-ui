@@ -26,13 +26,13 @@ import {
   VolumeOffIcon,
 } from "lucide-react"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-} from "@workspace/ui/components/button-group"
-import { DirectionProvider } from "@workspace/ui/components/direction"
+} from "@hembecker/brainz-group-ui/components/button-group"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -45,19 +45,19 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
 import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@workspace/ui/components/field"
-import { Input } from "@workspace/ui/components/input"
+} from "@hembecker/brainz-group-ui/components/field"
+import { Input } from "@hembecker/brainz-group-ui/components/input"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
+} from "@hembecker/brainz-group-ui/components/input-group"
 import {
   Popover,
   PopoverContent,
@@ -65,7 +65,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@workspace/ui/components/popover"
+} from "@hembecker/brainz-group-ui/components/popover"
 import {
   Select,
   SelectContent,
@@ -73,13 +73,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@workspace/ui/components/select"
-import { Textarea } from "@workspace/ui/components/textarea"
+} from "@hembecker/brainz-group-ui/components/select"
+import { Textarea } from "@hembecker/brainz-group-ui/components/textarea"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@workspace/ui/components/tooltip"
+} from "@hembecker/brainz-group-ui/components/tooltip"
 
 /*
  * One story per section of button-group.mdx, in the order of the shadcn/ui

@@ -24,9 +24,9 @@ Cada exemplo desta página fica numa caixa de altura fixa, que faz o papel da te
 
 ## Instalação
 
-O bloco já faz parte do pacote `@workspace/ui`, em `packages/ui/src/blocks/dashboard.tsx`. Não há nada para instalar: ele usa a Sidebar, o Breadcrumb, o Collapsible, o DropdownMenu, o Avatar e o Separator do próprio pacote, mais o `lucide-react`.
+O bloco já faz parte do pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/blocks/dashboard.tsx`. Não há nada para instalar: ele usa a Sidebar, o Breadcrumb, o Collapsible, o DropdownMenu, o Avatar e o Separator do próprio pacote, mais o `lucide-react`.
 
-<Source language="tsx" dark code={`import { DashboardLayout } from "@workspace/ui/blocks/dashboard"`} />
+<Source language="tsx" dark code={`import { DashboardLayout } from "@hembecker/brainz-group-ui/blocks/dashboard"`} />
 
 Ele foi portado do código que o CLI escreve (`npx shadcn add sidebar-08`). Não rode esse comando de novo para atualizar o bloco: o CLI escreveria os arquivos `app-sidebar`, `nav-main`, `nav-projects`, `nav-secondary` e `nav-user` no app, com os textos em inglês, os dados de exemplo e as cores com opacidade do registro.
 
@@ -37,7 +37,7 @@ Passe a navegação, o usuário e, se houver, os projetos e o menu da conta. O c
 <Source
   language="tsx"
   dark
-  code={`import { DashboardLayout } from "@workspace/ui/blocks/dashboard"
+  code={`import { DashboardLayout } from "@hembecker/brainz-group-ui/blocks/dashboard"
 import { HomeIcon, LogOutIcon, Settings2Icon } from "lucide-react"
 
 export function AppLayout({ children }: { children: React.ReactNode }) {

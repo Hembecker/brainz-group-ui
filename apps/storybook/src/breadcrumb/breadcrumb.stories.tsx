@@ -10,16 +10,16 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/ui/components/breadcrumb"
-import { Button } from "@workspace/ui/components/button"
-import { DirectionProvider } from "@workspace/ui/components/direction"
+} from "@hembecker/brainz-group-ui/components/breadcrumb"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
 
 /*
  * One story per section of breadcrumb.mdx, in the order of the shadcn/ui

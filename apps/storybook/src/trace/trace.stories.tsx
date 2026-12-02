@@ -20,13 +20,13 @@ import {
   TerminalIcon,
 } from "lucide-react"
 
-import { Badge } from "@workspace/ui/components/badge"
-import { Button } from "@workspace/ui/components/button"
+import { Badge } from "@hembecker/brainz-group-ui/components/badge"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   CodeBlock,
   CodeBlockContent,
   CodeBlockLine,
-} from "@workspace/ui/components/code-block"
+} from "@hembecker/brainz-group-ui/components/code-block"
 import {
   Dialog,
   DialogContent,
@@ -34,7 +34,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@workspace/ui/components/dialog"
+} from "@hembecker/brainz-group-ui/components/dialog"
 import {
   Sheet,
   SheetContent,
@@ -42,7 +42,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@workspace/ui/components/sheet"
+} from "@hembecker/brainz-group-ui/components/sheet"
 import {
   Trace,
   TraceCollapsible,
@@ -52,7 +52,7 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@workspace/ui/components/trace"
+} from "@hembecker/brainz-group-ui/components/trace"
 
 /*
  * One story per section of trace.mdx, in the order of the shadcn/ui page. The

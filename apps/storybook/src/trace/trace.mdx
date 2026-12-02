@@ -27,7 +27,7 @@ O Trace usa o `Collapsible` (`@base-ui/react/collapsible`), o `cn` e um ícone d
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/trace.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/trace.tsx`.
 
 ## Uso
 
@@ -41,7 +41,7 @@ Use um `TraceLine` para um passo simples:
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@workspace/ui/components/trace"
+} from "@hembecker/brainz-group-ui/components/trace"
 
 <Trace role="group" aria-label="Etapas da busca">
   <TraceLine>
@@ -66,7 +66,7 @@ Envolva a linha num `TraceCollapsible` para mostrar mais detalhe quando ela expa
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@workspace/ui/components/trace"
+} from "@hembecker/brainz-group-ui/components/trace"
 
 <Trace role="group" aria-label="Comandos executados">
   <TraceCollapsible>

@@ -9,8 +9,11 @@ import {
   type Locale,
 } from "react-day-picker"
 
-import { Button, buttonVariants } from "@workspace/ui/components/button"
-import { useDirection } from "@workspace/ui/components/direction"
+import {
+  Button,
+  buttonVariants,
+} from "@hembecker/brainz-group-ui/components/button"
+import { useDirection } from "@hembecker/brainz-group-ui/components/direction"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,

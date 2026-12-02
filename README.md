@@ -1,6 +1,6 @@
 # Big Brain UI
 
-Tokens e componentes React da Big Brain (marca Brainz Group), num monorepo shadcn/ui. O projeto é independente dos produtos: nenhuma paleta de produto entra aqui.
+Tokens e componentes React da Big Brain (marca Brainz Group), num monorepo shadcn/ui. O projeto é independente dos produtos: uma paleta de produto só entra como marca opcional (`data-brand`), a pedido, como o SyncFlow S1.
 
 O preset de referência do shadcn é o `b1avsYW9Y` (estilo `rhea`, mist + blue, raio small, Inter, RTL e cursor pointer). As cores são as da Brainz Group: neutros do tema mist, em `oklch`, e as cores de marca pela escala Primária. Não rode `shadcn apply`: ele sobrescreve os componentes e os tokens (veja o `CLAUDE.md`).
 
@@ -34,11 +34,20 @@ As marcas SESI e SyncFlow S1 têm baterias à parte, fora do Turbo: `npm.cmd run
 
 Na primeira vez, o Playwright precisa do Chromium. Se ele faltar, rode `npx.cmd playwright install chromium` (ou `npx` fora do PowerShell).
 
+## Usar em outro projeto
+
+A biblioteca é distribuída como o pacote privado `@hembecker/brainz-group-ui`, no GitHub Packages, compilada (JS e `.d.ts`). O acesso, o `.npmrc`, a instalação e a publicação de versões (tag `ui-v<versão>`, workflow `publicar-pacote.yml`) estão na página Instalação do Storybook e no [README do pacote](packages/ui/README.md).
+
+```sh
+npm run build:package -w @hembecker/brainz-group-ui   # monta packages/ui/dist
+npm pack ./packages/ui/dist                           # gera o .tgz, sem publicar
+```
+
 ## Estrutura
 
 ```
 brand/                         material da marca (paleta primária, logo)
-packages/ui/                   @workspace/ui: componentes e tokens
+packages/ui/                   @hembecker/brainz-group-ui: componentes e tokens
   src/styles/globals.css       paleta --bb-*, papéis semânticos (claro e escuro) e Tailwind
   src/components/<nome>.tsx    componentes (estrutura plana, a do CLI do shadcn)
   src/blocks/                  templates Dashboard, Login e Cadastro, só com props
@@ -88,9 +97,9 @@ Estes valores ainda não estão no material da marca e precisam ser confirmados:
 A documentação completa de cada componente está na página Docs do Storybook.
 
 ```tsx
-import { Button, buttonVariants } from "@workspace/ui/components/button"
-import { ButtonGroup, ButtonGroupSeparator } from "@workspace/ui/components/button-group"
-import { Spinner } from "@workspace/ui/components/spinner"
+import { Button, buttonVariants } from "@hembecker/brainz-group-ui/components/button"
+import { ButtonGroup, ButtonGroupSeparator } from "@hembecker/brainz-group-ui/components/button-group"
+import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
 
 <Button>Salvar</Button>
 <Button variant="outline" size="sm"><PlusIcon data-icon="inline-start" aria-hidden="true" /> Novo</Button>

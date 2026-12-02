@@ -28,7 +28,7 @@ import {
 } from "lucide-react"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@workspace/ui/components/button"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   Command,
   CommandDialog,
@@ -39,7 +39,7 @@ import {
   CommandList,
   CommandSeparator,
   CommandShortcut,
-} from "@workspace/ui/components/command"
+} from "@hembecker/brainz-group-ui/components/command"
 
 /*
  * One story per section of command.mdx, in the order of the shadcn/ui page.

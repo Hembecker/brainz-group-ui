@@ -17,13 +17,13 @@ A Sidebar é um dos componentes mais complexos: ela fica no centro de quase todo
 
 ## Instalação
 
-A Sidebar usa o `@base-ui/react`, o `lucide-react`, o `class-variance-authority` e o `cn`, além do Button, do Input, do Separator, do Sheet, do Skeleton e do Tooltip do pacote. Ela também usa o hook `useIsMobile`, de `@workspace/ui/hooks/use-mobile`.
+A Sidebar usa o `@base-ui/react`, o `lucide-react`, o `class-variance-authority` e o `cn`, além do Button, do Input, do Separator, do Sheet, do Skeleton e do Tooltip do pacote. Ela também usa o hook `useIsMobile`, de `@hembecker/brainz-group-ui/hooks/use-mobile`.
 
 <Source language="bash" dark code="npx shadcn add sidebar" />
 
 Ela já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/sidebar.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/sidebar.tsx`.
 
 ## Uso
 
@@ -33,7 +33,7 @@ O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/sid
   code={`import {
   SidebarProvider,
   SidebarTrigger,
-} from "@workspace/ui/components/sidebar"
+} from "@hembecker/brainz-group-ui/components/sidebar"
 import { AppSidebar } from "@/components/app-sidebar"
 
 export default function Layout({ children }: { children: React.ReactNode }) {
@@ -58,7 +58,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   SidebarFooter,
   SidebarGroup,
   SidebarHeader,
-} from "@workspace/ui/components/sidebar"
+} from "@hembecker/brainz-group-ui/components/sidebar"
 
 export function AppSidebar() {
   return (
@@ -489,7 +489,7 @@ Use o `SidebarTrigger` para renderizar um botão que alterna a barra. Ele tem o 
 <Source
   language="tsx"
   dark
-  code={`import { useSidebar } from "@workspace/ui/components/sidebar"
+  code={`import { useSidebar } from "@hembecker/brainz-group-ui/components/sidebar"
 
 export function CustomTrigger() {
   const { toggleSidebar, isMobile, open, openMobile } = useSidebar()

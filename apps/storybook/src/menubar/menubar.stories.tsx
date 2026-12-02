@@ -24,7 +24,7 @@ import {
   MenubarSubContent,
   MenubarSubTrigger,
   MenubarTrigger,
-} from "@workspace/ui/components/menubar"
+} from "@hembecker/brainz-group-ui/components/menubar"
 
 /*
  * One story per section of menubar.mdx, in the order of the shadcn/ui page.

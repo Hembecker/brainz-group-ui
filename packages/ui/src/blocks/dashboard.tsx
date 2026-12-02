@@ -6,12 +6,12 @@ import {
   MoreHorizontalIcon,
 } from "lucide-react"
 
-import { useBrand } from "@workspace/ui/brand/use-brand"
+import { useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@workspace/ui/components/avatar"
+} from "@hembecker/brainz-group-ui/components/avatar"
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -19,13 +19,13 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
   BreadcrumbSeparator,
-} from "@workspace/ui/components/breadcrumb"
+} from "@hembecker/brainz-group-ui/components/breadcrumb"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@workspace/ui/components/collapsible"
-import { useDirection } from "@workspace/ui/components/direction"
+} from "@hembecker/brainz-group-ui/components/collapsible"
+import { useDirection } from "@hembecker/brainz-group-ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,8 +34,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@workspace/ui/components/dropdown-menu"
-import { Separator } from "@workspace/ui/components/separator"
+} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+import { Separator } from "@hembecker/brainz-group-ui/components/separator"
 import {
   Sidebar,
   SidebarContent,
@@ -55,7 +55,7 @@ import {
   SidebarProvider,
   SidebarTrigger,
   useSidebar,
-} from "@workspace/ui/components/sidebar"
+} from "@hembecker/brainz-group-ui/components/sidebar"
 
 /*
  * Dashboard — o layout de aplicação padrão, a partir do bloco sidebar-08 do

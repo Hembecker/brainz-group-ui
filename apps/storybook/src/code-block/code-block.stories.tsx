@@ -10,8 +10,11 @@ import {
   WrapTextIcon,
 } from "lucide-react"
 
-import { Bubble, BubbleContent } from "@workspace/ui/components/bubble"
-import { Button } from "@workspace/ui/components/button"
+import {
+  Bubble,
+  BubbleContent,
+} from "@hembecker/brainz-group-ui/components/bubble"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
 import {
   CodeBlock,
   CodeBlockActions,
@@ -21,15 +24,18 @@ import {
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@workspace/ui/components/code-block"
-import { DirectionProvider } from "@workspace/ui/components/direction"
-import { Message, MessageContent } from "@workspace/ui/components/message"
+} from "@hembecker/brainz-group-ui/components/code-block"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import {
+  Message,
+  MessageContent,
+} from "@hembecker/brainz-group-ui/components/message"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@workspace/ui/components/tabs"
+} from "@hembecker/brainz-group-ui/components/tabs"
 import {
   Trace,
   TraceCollapsible,
@@ -38,8 +44,8 @@ import {
   TraceIcon,
   TraceLine,
   TraceTitle,
-} from "@workspace/ui/components/trace"
-import { useHighlightedCode } from "@workspace/ui/hooks/use-highlighted-code"
+} from "@hembecker/brainz-group-ui/components/trace"
+import { useHighlightedCode } from "@hembecker/brainz-group-ui/hooks/use-highlighted-code"
 
 /*
  * One story per section of code-block.mdx, in the order of the shadcn/ui page.

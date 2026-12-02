@@ -4,8 +4,8 @@ import useEmblaCarousel, {
   type UseEmblaCarouselType,
 } from "embla-carousel-react"
 
-import { Button } from "@workspace/ui/components/button"
-import { useDirection } from "@workspace/ui/components/direction"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { useDirection } from "@hembecker/brainz-group-ui/components/direction"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 /*

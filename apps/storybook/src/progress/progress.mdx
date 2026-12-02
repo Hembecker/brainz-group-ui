@@ -21,14 +21,14 @@ O Progress usa o primitivo de progresso do Base UI.
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@workspace/ui`, em `packages/ui/src/components/progress.tsx`.
+O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/progress.tsx`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { Progress } from "@workspace/ui/components/progress"
+  code={`import { Progress } from "@hembecker/brainz-group-ui/components/progress"
 
 <Progress value={33} aria-label="Progresso do envio" />`}
 />
@@ -46,7 +46,7 @@ Use o `ProgressLabel` e o `ProgressValue` para mostrar um rótulo e o valor.
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@workspace/ui/components/progress"
+} from "@hembecker/brainz-group-ui/components/progress"
 
 <Progress value={56} className="w-full max-w-sm">
   <ProgressLabel>Progresso do envio</ProgressLabel>

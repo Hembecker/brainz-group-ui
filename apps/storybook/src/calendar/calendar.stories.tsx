@@ -5,16 +5,27 @@ import { type DateRange } from "react-day-picker"
 import { arSA, ptBR } from "react-day-picker/locale"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@workspace/ui/components/button"
-import { Calendar, CalendarDayButton } from "@workspace/ui/components/calendar"
-import { Card, CardContent, CardFooter } from "@workspace/ui/components/card"
-import { DirectionProvider } from "@workspace/ui/components/direction"
-import { Field, FieldGroup, FieldLabel } from "@workspace/ui/components/field"
+import { Button } from "@hembecker/brainz-group-ui/components/button"
+import {
+  Calendar,
+  CalendarDayButton,
+} from "@hembecker/brainz-group-ui/components/calendar"
+import {
+  Card,
+  CardContent,
+  CardFooter,
+} from "@hembecker/brainz-group-ui/components/card"
+import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import {
+  Field,
+  FieldGroup,
+  FieldLabel,
+} from "@hembecker/brainz-group-ui/components/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@workspace/ui/components/input-group"
+} from "@hembecker/brainz-group-ui/components/input-group"
 
 /*
  * One story per section of calendar.mdx, in the order of the shadcn/ui page
