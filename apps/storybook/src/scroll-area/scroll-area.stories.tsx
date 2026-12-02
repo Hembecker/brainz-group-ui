@@ -1,11 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
-import {
-  ScrollArea,
-  ScrollBar,
-} from "@hembecker/brainz-group-ui/components/scroll-area"
-import { Separator } from "@hembecker/brainz-group-ui/components/separator"
+import { ScrollArea, ScrollBar } from "@brainz-group/ui/components/scroll-area"
+import { Separator } from "@brainz-group/ui/components/separator"
 
 /*
  * One story per section of scroll-area.mdx, in the order of the shadcn/ui

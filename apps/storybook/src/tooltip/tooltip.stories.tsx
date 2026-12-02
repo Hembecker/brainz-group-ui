@@ -2,15 +2,15 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { PencilIcon, SaveIcon, Trash2Icon } from "lucide-react"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
-import { Kbd } from "@hembecker/brainz-group-ui/components/kbd"
+import { Button } from "@brainz-group/ui/components/button"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
+import { Kbd } from "@brainz-group/ui/components/kbd"
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@hembecker/brainz-group-ui/components/tooltip"
+} from "@brainz-group/ui/components/tooltip"
 
 /*
  * One story per section of tooltip.mdx, in the order of the shadcn/ui page,

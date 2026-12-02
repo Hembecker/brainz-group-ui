@@ -52,16 +52,16 @@
 import * as React from "react"
 import { cn } from "cn"
 
-import { useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { useBrand } from "@brainz-group/ui/brand/use-brand"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
   FieldSeparator,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
+} from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
 
 /* ------------------------------------------------------------------------ */
 /* Layout                                                                   */

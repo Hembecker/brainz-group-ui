@@ -19,14 +19,14 @@ O Slider usa o primitivo de slider do Base UI (`@base-ui/react/slider`) e o `cn`
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/slider.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/slider.tsx`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { Slider } from "@hembecker/brainz-group-ui/components/slider"
+  code={`import { Slider } from "@brainz-group/ui/components/slider"
 
 <Slider
   aria-labelledby="volume"
@@ -107,7 +107,7 @@ Use a prop `disabled` para desabilitar o slider.
 
 ## RTL
 
-O Base UI só inverte o eixo (as setas, o arraste e a posição do polegar) quando recebe a direção pelo `DirectionProvider` (`@hembecker/brainz-group-ui/components/direction`): o `dir` num ancestral muda só o CSS. Por isso o exemplo envolve o Slider no provider e também usa `dir="rtl"` e `lang` num `div`, porque esta página é LTR. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
+O Base UI só inverte o eixo (as setas, o arraste e a posição do polegar) quando recebe a direção pelo `DirectionProvider` (`@brainz-group/ui/components/direction`): o `dir` num ancestral muda só o CSS. Por isso o exemplo envolve o Slider no provider e também usa `dir="rtl"` e `lang` num `div`, porque esta página é LTR. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
 
 <Canvas of={SliderStories.Rtl} />
 

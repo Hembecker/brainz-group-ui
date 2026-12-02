@@ -3,22 +3,22 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 import { Bar, BarChart, CartesianGrid, Line, LineChart, XAxis } from "recharts"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
+} from "@brainz-group/ui/components/card"
 import {
   ChartContainer,
   ChartLegend,
   ChartLegendContent,
   ChartTooltip,
   ChartTooltipContent,
-} from "@hembecker/brainz-group-ui/components/chart"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/chart"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Table,
   TableBody,
@@ -27,7 +27,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@hembecker/brainz-group-ui/components/table"
+} from "@brainz-group/ui/components/table"
 
 /*
  * One story per section of chart.mdx, in the order of the shadcn/ui page.

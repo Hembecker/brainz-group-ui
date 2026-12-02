@@ -26,13 +26,13 @@ import {
   VolumeOffIcon,
 } from "lucide-react"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
-} from "@hembecker/brainz-group-ui/components/button-group"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/button-group"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -45,19 +45,19 @@ import {
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
   DropdownMenuTrigger,
-} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+} from "@brainz-group/ui/components/dropdown-menu"
 import {
   Field,
   FieldDescription,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
+} from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
-} from "@hembecker/brainz-group-ui/components/input-group"
+} from "@brainz-group/ui/components/input-group"
 import {
   Popover,
   PopoverContent,
@@ -65,7 +65,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@hembecker/brainz-group-ui/components/popover"
+} from "@brainz-group/ui/components/popover"
 import {
   Select,
   SelectContent,
@@ -73,13 +73,13 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@hembecker/brainz-group-ui/components/select"
-import { Textarea } from "@hembecker/brainz-group-ui/components/textarea"
+} from "@brainz-group/ui/components/select"
+import { Textarea } from "@brainz-group/ui/components/textarea"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@hembecker/brainz-group-ui/components/tooltip"
+} from "@brainz-group/ui/components/tooltip"
 
 /*
  * One story per section of button-group.mdx, in the order of the shadcn/ui

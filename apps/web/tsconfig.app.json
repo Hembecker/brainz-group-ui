@@ -24,7 +24,7 @@
     "noFallthroughCasesInSwitch": true,
     "paths": {
       "@/*": ["./src/*"],
-      "@hembecker/brainz-group-ui/*": ["../../packages/ui/src/*"]
+      "@brainz-group/ui/*": ["../../packages/ui/src/*"]
     }
   },
   "include": ["src"]

@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpRightIcon, BadgeCheckIcon, BookmarkIcon } from "lucide-react"
 
-import { Badge } from "@hembecker/brainz-group-ui/components/badge"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+import { Badge } from "@brainz-group/ui/components/badge"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 /*
  * One story per section of badge.mdx, in the same order as the shadcn/ui

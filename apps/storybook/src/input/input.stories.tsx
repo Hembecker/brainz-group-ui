@@ -1,24 +1,24 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { InfoIcon } from "lucide-react"
 
-import { Badge } from "@hembecker/brainz-group-ui/components/badge"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { ButtonGroup } from "@hembecker/brainz-group-ui/components/button-group"
+import { Badge } from "@brainz-group/ui/components/badge"
+import { Button } from "@brainz-group/ui/components/button"
+import { ButtonGroup } from "@brainz-group/ui/components/button-group"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
+} from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
   InputGroupText,
-} from "@hembecker/brainz-group-ui/components/input-group"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+} from "@brainz-group/ui/components/input-group"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   Select,
   SelectContent,
@@ -26,7 +26,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@hembecker/brainz-group-ui/components/select"
+} from "@brainz-group/ui/components/select"
 
 /*
  * One story per section of input.mdx, in the order of the shadcn/ui page.

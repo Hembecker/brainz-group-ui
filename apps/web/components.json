@@ -14,8 +14,8 @@
     "components": "@/components",
     "hooks": "@/hooks",
     "lib": "@/lib",
-    "utils": "@hembecker/brainz-group-ui/lib/utils",
-    "ui": "@hembecker/brainz-group-ui/components"
+    "utils": "@brainz-group/ui/lib/utils",
+    "ui": "@brainz-group/ui/components"
   },
   "rtl": true,
   "menuColor": "default",

@@ -19,14 +19,14 @@ O Button usa o primitivo de botão do Base UI e o `class-variance-authority`.
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/button.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/button.tsx`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { Button } from "@hembecker/brainz-group-ui/components/button"
+  code={`import { Button } from "@brainz-group/ui/components/button"
 
 <Button variant="outline">Botão</Button>`}
 />
@@ -55,7 +55,7 @@ O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/c
 
 ## Cursor
 
-O Tailwind 4 trocou o cursor dos botões de `pointer` para `default`. Este projeto foi criado com `shadcn init --pointer`, então o `globals.css` do `@hembecker/brainz-group-ui` já devolve o cursor `pointer` a todo botão habilitado:
+O Tailwind 4 trocou o cursor dos botões de `pointer` para `default`. Este projeto foi criado com `shadcn init --pointer`, então o `globals.css` do `@brainz-group/ui` já devolve o cursor `pointer` a todo botão habilitado:
 
 <Source
   language="css"

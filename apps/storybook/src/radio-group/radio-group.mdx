@@ -19,18 +19,18 @@ O Radio Group usa os primitivos do Base UI (`@base-ui/react/radio` e `@base-ui/r
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/radio-group.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/radio-group.tsx`.
 
 ## Uso
 
 <Source
   language="tsx"
   dark
-  code={`import { Label } from "@hembecker/brainz-group-ui/components/label"
+  code={`import { Label } from "@brainz-group/ui/components/label"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@hembecker/brainz-group-ui/components/radio-group"
+} from "@brainz-group/ui/components/radio-group"
 
 <RadioGroup defaultValue="opcao-1" aria-label="Opções">
   <div className="flex items-center gap-3">
@@ -120,7 +120,7 @@ Use `aria-invalid` no `RadioGroup` e em cada `RadioGroupItem`, e `data-invalid` 
 
 ## RTL
 
-O `RadioGroupItem` usa posicionamento lógico (`start-1/2` e `rtl:translate-x-1/2` no ponto), então o `dir="rtl"` num ancestral basta para o layout: o círculo vai para a direita do texto e o ponto fica centrado. O teclado é outra coisa: o Base UI só inverte as setas (em RTL, a seta para a esquerda vai para o próximo item) quando recebe a direção pelo `DirectionProvider` (`@hembecker/brainz-group-ui/components/direction`); o `dir` num ancestral muda só o CSS. Por isso o exemplo envolve o grupo no provider e também usa `dir="rtl"` e `lang` num `div`, porque esta página é LTR. Numa página inteira em RTL, o provider vem do app; aqui, use o seletor **Direção** na barra de ferramentas. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
+O `RadioGroupItem` usa posicionamento lógico (`start-1/2` e `rtl:translate-x-1/2` no ponto), então o `dir="rtl"` num ancestral basta para o layout: o círculo vai para a direita do texto e o ponto fica centrado. O teclado é outra coisa: o Base UI só inverte as setas (em RTL, a seta para a esquerda vai para o próximo item) quando recebe a direção pelo `DirectionProvider` (`@brainz-group/ui/components/direction`); o `dir` num ancestral muda só o CSS. Por isso o exemplo envolve o grupo no provider e também usa `dir="rtl"` e `lang` num `div`, porque esta página é LTR. Numa página inteira em RTL, o provider vem do app; aqui, use o seletor **Direção** na barra de ferramentas. Veja também o [guia de RTL do shadcn](https://ui.shadcn.com/docs/rtl).
 
 <Canvas of={RadioGroupStories.Rtl} />
 

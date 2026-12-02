@@ -51,15 +51,15 @@ import {
   useAuthFieldErrors,
   type AuthLayoutProps,
   type AuthProvider,
-} from "@hembecker/brainz-group-ui/blocks/auth-layout"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+} from "@brainz-group/ui/blocks/auth-layout"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+} from "@brainz-group/ui/components/field"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 export interface SignupValues {
   name: string

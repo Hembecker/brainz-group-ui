@@ -1,21 +1,27 @@
-# Publica o @hembecker/brainz-group-ui no GitHub Packages (registro npm).
+# Publica o @brainz-group/ui no npmjs.com (público, organização brainz-group).
 #
-# Dispara só com uma tag ui-v<versão>, por exemplo ui-v0.1.0, empurrada à mão
+# Dispara só com uma tag ui-v<versão>, por exemplo ui-v0.1.1, empurrada à mão
 # depois que a versão do packages/ui/package.json foi atualizada e o commit
 # passou nos Testes. Nada é publicado num push comum.
 #
-#   git tag ui-v0.1.0
-#   git push origin ui-v0.1.0
+#   git tag ui-v0.1.1
+#   git push origin ui-v0.1.1
 #
 # - O passo "Conferir a versão" reprova se a tag não bater com o "version" do
-#   packages/ui/package.json.
-# - O token é o GITHUB_TOKEN do próprio workflow, com packages: write; nenhum
-#   segredo precisa ser criado. O pacote fica ligado ao repositório pelo
-#   "repository" do package.json.
-# - Depois da primeira publicação, confira em Packages › brainz-group-ui ›
-#   Package settings que a visibilidade é Private (o padrão: o pacote herda as
-#   permissões de acesso do repositório, não a visibilidade) e dê acesso a
-#   quem for instalar. Nunca mude para Public: não volta a ser privado.
+#   packages/ui/package.json. Uma versão publicada no npm nunca pode ser
+#   reaproveitada, nem depois de despublicada.
+# - Sem token: o npm autentica este workflow por Trusted Publishing (OIDC), com
+#   o id-token: write. O publicador confiável fica em npmjs.com › @brainz-group/ui
+#   › Settings › Trusted Publisher: GitHub Actions, Hembecker/brainz-group-ui,
+#   arquivo publicar-pacote.yml (o nome tem de bater; não renomeie este arquivo).
+#   Pede npm 11.5.1 ou mais novo, que o Node 26 já traz. A procedência
+#   (provenance) é gerada sozinha.
+# - A primeira versão (0.1.0) foi publicada à mão, porque o publicador confiável
+#   só pode ser configurado num pacote que já existe.
+# - O setup-node segue o exemplo da documentação do npm (registry-url do npmjs e
+#   sem cache no build de publicação). O npm CLI usa o OIDC antes de qualquer
+#   token; nenhum NODE_AUTH_TOKEN é passado.
+# - O OIDC só é exercitado de verdade na primeira tag depois da 0.1.0.
 # - Actions fixas pelo SHA, como no testes.yml.
 name: Publicar pacote
 
@@ -25,7 +31,7 @@ on:
 
 permissions:
   contents: read
-  packages: write
+  id-token: write
 
 concurrency:
   group: publicar-pacote
@@ -33,7 +39,7 @@ concurrency:
 
 jobs:
   publicar:
-    name: Publicar @hembecker/brainz-group-ui
+    name: Publicar @brainz-group/ui
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -42,9 +48,8 @@ jobs:
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 26
-          cache: npm
-          registry-url: https://npm.pkg.github.com
-          scope: "@hembecker"
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
 
       - name: Conferir a versão
         run: |
@@ -58,12 +63,10 @@ jobs:
         run: npm ci
 
       - name: Typecheck e cópia do shadcn/tailwind.css
-        run: npm run typecheck && npm run check:shadcn-css -w @hembecker/brainz-group-ui
+        run: npm run typecheck && npm run check:shadcn-css -w @brainz-group/ui
 
       - name: Montar o pacote
-        run: npm run build:package -w @hembecker/brainz-group-ui
+        run: npm run build:package -w @brainz-group/ui
 
       - name: Publicar
         run: npm publish ./packages/ui/dist
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

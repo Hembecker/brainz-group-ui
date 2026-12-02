@@ -21,12 +21,12 @@ As prévias desta página ficam numa caixa com altura mínima fixa, no lugar da 
 
 ## Instalação
 
-O bloco já está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/blocks/login.tsx`, e usa o layout compartilhado `packages/ui/src/blocks/auth-layout.tsx`. Ele depende só de componentes do pacote: [Field](?path=/docs/componentes-field--docs), [Input](?path=/docs/componentes-input--docs), [Button](?path=/docs/componentes-button--docs) e [Spinner](?path=/docs/componentes-spinner--docs).
+O bloco já está no pacote `@brainz-group/ui`, em `packages/ui/src/blocks/login.tsx`, e usa o layout compartilhado `packages/ui/src/blocks/auth-layout.tsx`. Ele depende só de componentes do pacote: [Field](?path=/docs/componentes-field--docs), [Input](?path=/docs/componentes-input--docs), [Button](?path=/docs/componentes-button--docs) e [Spinner](?path=/docs/componentes-spinner--docs).
 
 <Source
   language="tsx"
   dark
-  code={`import { LoginForm, LoginPage } from "@hembecker/brainz-group-ui/blocks/login"`}
+  code={`import { LoginForm, LoginPage } from "@brainz-group/ui/blocks/login"`}
 />
 
 A origem é o comando `npx shadcn add login-02`. O código gerado pelo CLI (em inglês, com `href="#"` e sem validação) foi trocado por este bloco: não rode o comando de novo por cima dele.
@@ -36,7 +36,7 @@ A origem é o comando `npx shadcn add login-02`. O código gerado pelo CLI (em i
 <Source
   language="tsx"
   dark
-  code={`import { LoginPage } from "@hembecker/brainz-group-ui/blocks/login"
+  code={`import { LoginPage } from "@brainz-group/ui/blocks/login"
 
 export function Entrar() {
   return (
@@ -56,8 +56,8 @@ export function Entrar() {
 <Source
   language="tsx"
   dark
-  code={`import { AuthLayout } from "@hembecker/brainz-group-ui/blocks/auth-layout"
-import { LoginForm } from "@hembecker/brainz-group-ui/blocks/login"
+  code={`import { AuthLayout } from "@brainz-group/ui/blocks/auth-layout"
+import { LoginForm } from "@brainz-group/ui/blocks/login"
 
 <AuthLayout image={{ src: "/capa.jpg", alt: "" }}>
   <LoginForm onSubmit={entrar} error={erro} pending={enviando} />

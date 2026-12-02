@@ -45,7 +45,7 @@ import { cn } from "cn"
  *   `disabled:opacity-50` do registro nunca disparava no `div`; trocá-lo por
  *   `data-disabled:` somaria 25% no polegar.
  * - RTL: o Base UI só inverte o eixo (setas, arraste e posição do polegar) pelo
- *   `DirectionProvider` (`@hembecker/brainz-group-ui/components/direction`). O `dir` num
+ *   `DirectionProvider` (`@brainz-group/ui/components/direction`). O `dir` num
  *   ancestral espelha só o CSS: envolva o Slider no provider.
  */
 function Slider({

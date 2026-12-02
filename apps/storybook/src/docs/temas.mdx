@@ -135,8 +135,8 @@ Para trocar em tempo de execução (um seletor de marca, por exemplo), use o `se
 <Source
   language="tsx"
   dark
-  code={`import { brandList } from "@hembecker/brainz-group-ui/brand/brands"
-import { setBrand, useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
+  code={`import { brandList } from "@brainz-group/ui/brand/brands"
+import { setBrand, useBrand } from "@brainz-group/ui/brand/use-brand"
 
 export function BrandSwitcher() {
   const brand = useBrand()
@@ -180,8 +180,8 @@ Um app do SyncFlow escolhe o tema com `data-brand="syncflow-s1"` no `<html>`, im
 <Source
   language="tsx"
   dark
-  code={`import "@hembecker/brainz-group-ui/globals.css"
-import { setBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
+  code={`import "@brainz-group/ui/globals.css"
+import { setBrand } from "@brainz-group/ui/brand/use-brand"
 
 setBrand("syncflow-s1") // grava data-brand="syncflow-s1" no <html>
 document.documentElement.classList.toggle("dark", prefereEscuro)`}

@@ -1,12 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { buttonVariants } from "@hembecker/brainz-group-ui/components/button"
+import { buttonVariants } from "@brainz-group/ui/components/button"
 import {
   HoverCard,
   HoverCardContent,
   HoverCardTrigger,
-} from "@hembecker/brainz-group-ui/components/hover-card"
+} from "@brainz-group/ui/components/hover-card"
 
 /*
  * One story per section of hover-card.mdx, in the order of the shadcn/ui page

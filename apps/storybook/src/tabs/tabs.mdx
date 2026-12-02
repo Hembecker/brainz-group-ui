@@ -19,7 +19,7 @@ O Tabs usa o primitivo do Base UI (`@base-ui/react/tabs`), o `cva` e o `cn`.
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/tabs.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/tabs.tsx`.
 
 ## Uso
 
@@ -31,7 +31,7 @@ O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/c
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@hembecker/brainz-group-ui/components/tabs"
+} from "@brainz-group/ui/components/tabs"
 
 <Tabs defaultValue="conta" className="w-full max-w-[400px]">
   <TabsList aria-label="Configurações">
@@ -62,7 +62,7 @@ Monte um `Tabs` com esta composição:
 
 - **Nome acessível:** cada `TabsTrigger` (`role="tab"`) tem o texto como nome, e ele deve ser curto e específico. A `TabsList` (`role="tablist"`) também precisa de um nome, por `aria-label` ou `aria-labelledby` ("Seções do projeto"). Uma aba só com ícone precisa de texto `sr-only` ou `aria-label`.
 - **Estado exposto:** a aba ativa tem `aria-selected="true"` e as outras `false`; cada aba tem `aria-controls` apontando para o painel (`role="tabpanel"`), que aponta de volta por `aria-labelledby`. Sem um `TabsContent`, a aba fica sem `aria-controls` e não ativa nada: por isso os exemplos desta página sempre trazem os painéis.
-- **Teclado:** o Tab entra na lista e para na aba ativa (foco itinerante); as setas movem o foco entre as abas, Home e End vão à primeira e à última, e Enter ou Espaço ativam a aba focada. Na horizontal, o `←` e o `→` **se invertem em RTL** (o `→` volta, o `←` avança). Na vertical, as setas são `↑` e `↓` e não mudam com a direção. Para o RTL do teclado funcionar, o app precisa do `DirectionProvider` (de `@hembecker/brainz-group-ui/components/direction`; o preview do Storybook já tem um). Uma aba desabilitada continua focável pelas setas (ela leva `aria-disabled`, e não o atributo `disabled`), para a pessoa saber que ela existe, mas Enter, Espaço e o clique não a ativam.
+- **Teclado:** o Tab entra na lista e para na aba ativa (foco itinerante); as setas movem o foco entre as abas, Home e End vão à primeira e à última, e Enter ou Espaço ativam a aba focada. Na horizontal, o `←` e o `→` **se invertem em RTL** (o `→` volta, o `←` avança). Na vertical, as setas são `↑` e `↓` e não mudam com a direção. Para o RTL do teclado funcionar, o app precisa do `DirectionProvider` (de `@brainz-group/ui/components/direction`; o preview do Storybook já tem um). Uma aba desabilitada continua focável pelas setas (ela leva `aria-disabled`, e não o atributo `disabled`), para a pessoa saber que ela existe, mas Enter, Espaço e o clique não a ativam.
 - **Orientação:** `orientation="vertical"` é repassada ao Base UI, que expõe `aria-orientation="vertical"` na lista e troca as setas. O registro do shadcn separava a prop sem repassá-la, e as abas verticais continuavam a responder a `←` e `→`; aqui isso está corrigido.
 - **Foco visível:** as abas e o painel têm o anel sólido de 3px no `--ring`. Nas abas horizontais ele é desenhado por dentro (`ring-inset`), porque a lista rola e cortaria um anel por fora; nas verticais e no painel, ele fica afastado 2px pelo fundo. O painel entra na ordem do Tab, e o registro o deixava com `outline-none` sem anel.
 - **Rolagem na barra:** quando a lista horizontal não cabe na largura (numa tela de 320px ou com zoom de 400%), ela rola na horizontal dentro da própria barra, em vez de empurrar a página para o lado. A barra de rolagem fica escondida e a dica de que há mais itens é o `scroll-fade-x` do shadcn: a borda que tem itens escondidos se dissolve, e o fade some quando não há o que rolar. Ele segue a direção da leitura em RTL. Nos navegadores sem animações guiadas pela rolagem (o Firefox, por exemplo), vale o fallback do shadcn: as duas pontas ficam sempre esmaecidas, mesmo quando a barra cabe, e a dica continua lá. Pelo teclado, o item focado sempre vem para dentro da barra e para a 40px da borda, fora da zona do fade (`scroll-px-10` e um `onFocus` que chama `scrollIntoView`, porque o `focus()` do navegador não rola um item que já aparece em parte).

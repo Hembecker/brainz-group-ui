@@ -23,8 +23,8 @@ import {
   AttachmentMedia,
   AttachmentTitle,
   AttachmentTrigger,
-} from "@hembecker/brainz-group-ui/components/attachment"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/attachment"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Dialog,
   DialogContent,
@@ -32,8 +32,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@hembecker/brainz-group-ui/components/dialog"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+} from "@brainz-group/ui/components/dialog"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 /*
  * One story per section of attachment.mdx, in the order of the shadcn/ui page

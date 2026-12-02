@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Field,
   FieldContent,
@@ -11,12 +11,12 @@ import {
   FieldLegend,
   FieldSet,
   FieldTitle,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+} from "@brainz-group/ui/components/field"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@hembecker/brainz-group-ui/components/radio-group"
+} from "@brainz-group/ui/components/radio-group"
 
 /*
  * One story per section of radio-group.mdx, in the order of the shadcn/ui

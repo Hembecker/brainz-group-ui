@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { AspectRatio } from "@hembecker/brainz-group-ui/components/aspect-ratio"
+import { AspectRatio } from "@brainz-group/ui/components/aspect-ratio"
 
 /*
  * One story per section of aspect-ratio.mdx, in the order of the shadcn/ui

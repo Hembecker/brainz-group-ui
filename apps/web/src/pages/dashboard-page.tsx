@@ -1,22 +1,19 @@
 import * as React from "react"
 import { MoonIcon, PaletteIcon } from "lucide-react"
 
-import { authLinkClassName } from "@hembecker/brainz-group-ui/blocks/auth-layout"
-import { DashboardLayout } from "@hembecker/brainz-group-ui/blocks/dashboard"
-import { brandList } from "@hembecker/brainz-group-ui/brand/brands"
-import {
-  setBrand,
-  useBrandId,
-} from "@hembecker/brainz-group-ui/brand/use-brand"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { authLinkClassName } from "@brainz-group/ui/blocks/auth-layout"
+import { DashboardLayout } from "@brainz-group/ui/blocks/dashboard"
+import { brandList } from "@brainz-group/ui/brand/brands"
+import { setBrand, useBrandId } from "@brainz-group/ui/brand/use-brand"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
-import { useSidebar } from "@hembecker/brainz-group-ui/components/sidebar"
+} from "@brainz-group/ui/components/card"
+import { useSidebar } from "@brainz-group/ui/components/sidebar"
 
 import { useTheme } from "@/components/theme-provider"
 import {
@@ -130,8 +127,7 @@ export function DashboardPage({ path }: { path: string }) {
         <CardHeader>
           <CardTitle>Sobre esta demonstração</CardTitle>
           <CardDescription>
-            Os blocos do @hembecker/brainz-group-ui com dados de exemplo do
-            apps/web.
+            Os blocos do @brainz-group/ui com dados de exemplo do apps/web.
           </CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-2 text-sm">

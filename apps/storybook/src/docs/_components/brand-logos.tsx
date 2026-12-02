@@ -4,8 +4,8 @@
  * acompanhar o texto em volta (a tinta da Brainz Group; o SESI inteiro no
  * escuro), então acompanha a marca e o modo da barra de ferramentas.
  */
-import type { BrandId } from "@hembecker/brainz-group-ui/brand/brands"
-import { useBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
+import type { BrandId } from "@brainz-group/ui/brand/brands"
+import { useBrand } from "@brainz-group/ui/brand/use-brand"
 
 import { DocsSurface } from "./color-scale"
 

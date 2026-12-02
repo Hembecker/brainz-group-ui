@@ -4,7 +4,7 @@ import { expect, userEvent, waitFor, within } from "storybook/test"
 import { REGEXP_ONLY_DIGITS, REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp"
 import { RefreshCwIcon } from "lucide-react"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
   CardContent,
@@ -12,19 +12,19 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
+} from "@brainz-group/ui/components/card"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
+} from "@brainz-group/ui/components/field"
 import {
   InputOTP,
   InputOTPGroup,
   InputOTPSeparator,
   InputOTPSlot,
-} from "@hembecker/brainz-group-ui/components/input-otp"
+} from "@brainz-group/ui/components/input-otp"
 
 /*
  * One story per section of input-otp.mdx, in the order of the shadcn/ui page.

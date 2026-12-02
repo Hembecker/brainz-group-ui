@@ -76,11 +76,11 @@ jobs:
       - name: Build (app de exemplo e Storybook estático)
         run: npm run build
 
-      # O pacote publicado (@hembecker/brainz-group-ui): a cópia do
+      # O pacote publicado (@brainz-group/ui): a cópia do
       # shadcn/tailwind.css tem de bater com a do node_modules, e o pacote
       # compilado tem de montar e empacotar (sem publicar).
       - name: Cópia do shadcn/tailwind.css
-        run: npm run check:shadcn-css -w @hembecker/brainz-group-ui
+        run: npm run check:shadcn-css -w @brainz-group/ui
 
       - name: Pacote npm (build e npm pack --dry-run)
-        run: npm run build:package -w @hembecker/brainz-group-ui && npm pack ./packages/ui/dist --dry-run
+        run: npm run build:package -w @brainz-group/ui && npm pack ./packages/ui/dist --dry-run

@@ -34,8 +34,8 @@ import {
   ContextMenuSubContent,
   ContextMenuSubTrigger,
   ContextMenuTrigger,
-} from "@hembecker/brainz-group-ui/components/context-menu"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/context-menu"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 
 /*
  * One story per section of context-menu.mdx, in the order of the shadcn/ui

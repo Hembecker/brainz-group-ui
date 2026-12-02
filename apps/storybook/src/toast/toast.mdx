@@ -1,6 +1,6 @@
 import { Canvas, Meta, Source } from "@storybook/addon-docs/blocks";
 
-import { Toaster } from "@hembecker/brainz-group-ui/components/toast";
+import { Toaster } from "@brainz-group/ui/components/toast";
 
 import * as ToastStories from "./toast.stories";
 import { ScrollTable } from "../docs/_components/token-table";
@@ -26,14 +26,14 @@ O Toast usa o `@base-ui/react`, o `lucide-react` e o `cn`, que já estão no pac
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/toast.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/toast.tsx`.
 
 Depois, adicione o `Toaster` uma vez, na raiz do app:
 
 <Source
   language="tsx"
   dark
-  code={`import { Toaster } from "@hembecker/brainz-group-ui/components/toast"
+  code={`import { Toaster } from "@brainz-group/ui/components/toast"
 
 export default function App({ children }) {
   return (
@@ -50,7 +50,7 @@ export default function App({ children }) {
 <Source
   language="tsx"
   dark
-  code={`import { toast } from "@hembecker/brainz-group-ui/components/toast"`}
+  code={`import { toast } from "@brainz-group/ui/components/toast"`}
 />
 
 <Source

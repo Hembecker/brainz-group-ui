@@ -23,22 +23,22 @@ import {
   UsersIcon,
 } from "lucide-react"
 
-import { DashboardLayout } from "@hembecker/brainz-group-ui/blocks/dashboard"
+import { DashboardLayout } from "@brainz-group/ui/blocks/dashboard"
 import {
   brands,
   defaultBrandId,
   type BrandId,
-} from "@hembecker/brainz-group-ui/brand/brands"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+} from "@brainz-group/ui/brand/brands"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
-import { ChartContainer } from "@hembecker/brainz-group-ui/components/chart"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/card"
+import { ChartContainer } from "@brainz-group/ui/components/chart"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Table,
   TableBody,
@@ -47,7 +47,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@hembecker/brainz-group-ui/components/table"
+} from "@brainz-group/ui/components/table"
 
 /*
  * Stories of the Dashboard block (sidebar-08). All the sample data (labels,

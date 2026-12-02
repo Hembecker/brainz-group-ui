@@ -6,7 +6,7 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
+} from "@brainz-group/ui/components/field"
 import {
   Select,
   SelectContent,
@@ -16,7 +16,7 @@ import {
   SelectSeparator,
   SelectTrigger,
   SelectValue,
-} from "@hembecker/brainz-group-ui/components/select"
+} from "@brainz-group/ui/components/select"
 
 /*
  * One story per section of select.mdx, in the order of the shadcn/ui page.

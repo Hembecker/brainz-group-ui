@@ -2,14 +2,14 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, userEvent, within } from "storybook/test"
 
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   Progress,
   ProgressLabel,
   ProgressValue,
-} from "@hembecker/brainz-group-ui/components/progress"
-import { Slider } from "@hembecker/brainz-group-ui/components/slider"
+} from "@brainz-group/ui/components/progress"
+import { Slider } from "@brainz-group/ui/components/slider"
 
 /*
  * One story per section of progress.mdx, in the order of the shadcn/ui page.

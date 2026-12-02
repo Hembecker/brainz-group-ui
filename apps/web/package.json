@@ -12,7 +12,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@hembecker/brainz-group-ui": "*",
+    "@brainz-group/ui": "*",
     "cn": "0.5.2",
     "lucide-react": "1.72.0",
     "react": "19.3.1",

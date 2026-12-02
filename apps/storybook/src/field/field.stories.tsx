@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { Checkbox } from "@hembecker/brainz-group-ui/components/checkbox"
+import { Button } from "@brainz-group/ui/components/button"
+import { Checkbox } from "@brainz-group/ui/components/checkbox"
 import {
   Field,
   FieldContent,
@@ -14,12 +14,12 @@ import {
   FieldSeparator,
   FieldSet,
   FieldTitle,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
+} from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
 import {
   RadioGroup,
   RadioGroupItem,
-} from "@hembecker/brainz-group-ui/components/radio-group"
+} from "@brainz-group/ui/components/radio-group"
 import {
   Select,
   SelectContent,
@@ -27,10 +27,10 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@hembecker/brainz-group-ui/components/select"
-import { Slider } from "@hembecker/brainz-group-ui/components/slider"
-import { Switch } from "@hembecker/brainz-group-ui/components/switch"
-import { Textarea } from "@hembecker/brainz-group-ui/components/textarea"
+} from "@brainz-group/ui/components/select"
+import { Slider } from "@brainz-group/ui/components/slider"
+import { Switch } from "@brainz-group/ui/components/switch"
+import { Textarea } from "@brainz-group/ui/components/textarea"
 
 /*
  * One story per section of field.mdx, in the order of the shadcn/ui page.

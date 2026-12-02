@@ -24,14 +24,14 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+} from "@brainz-group/ui/components/dropdown-menu"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldGroup,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
+} from "@brainz-group/ui/components/field"
 import {
   InputGroup,
   InputGroupAddon,
@@ -39,16 +39,16 @@ import {
   InputGroupInput,
   InputGroupText,
   InputGroupTextarea,
-} from "@hembecker/brainz-group-ui/components/input-group"
-import { Kbd } from "@hembecker/brainz-group-ui/components/kbd"
+} from "@brainz-group/ui/components/input-group"
+import { Kbd } from "@brainz-group/ui/components/kbd"
 import {
   Popover,
   PopoverContent,
   PopoverDescription,
   PopoverTitle,
   PopoverTrigger,
-} from "@hembecker/brainz-group-ui/components/popover"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+} from "@brainz-group/ui/components/popover"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 /*
  * One story per section of input-group.mdx, in the order of the shadcn/ui

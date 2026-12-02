@@ -26,7 +26,7 @@ import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
-} from "@hembecker/brainz-group-ui/components/chart"
+} from "@brainz-group/ui/components/chart"
 
 export function MeuGrafico() {
   return (
@@ -59,9 +59,9 @@ O Chart usa o `recharts` (versão 3).
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-As cores `--chart-1` a `--chart-5` já existem no `globals.css` do `@hembecker/brainz-group-ui`, no claro e no escuro, então não é preciso copiar as do shadcn.
+As cores `--chart-1` a `--chart-5` já existem no `globals.css` do `@brainz-group/ui`, no claro e no escuro, então não é preciso copiar as do shadcn.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/chart.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/chart.tsx`.
 
 ## Uso
 
@@ -77,7 +77,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
   type ChartConfig,
-} from "@hembecker/brainz-group-ui/components/chart"
+} from "@brainz-group/ui/components/chart"
 
 const config = {
   desktop: { label: "Desktop", color: "var(--chart-1)" },
@@ -149,7 +149,7 @@ A configuração guarda o que é legível por pessoas (rótulos, ícones) e as c
 <Source
   language="tsx"
   dark
-  code={`import { type ChartConfig } from "@hembecker/brainz-group-ui/components/chart"
+  code={`import { type ChartConfig } from "@brainz-group/ui/components/chart"
 
 const config = {
   desktop: {
@@ -219,7 +219,7 @@ Até aqui só usamos componentes do Recharts. Para o tooltip, use o `ChartToolti
 <Source
   language="tsx"
   dark
-  code={`import { ChartTooltip, ChartTooltipContent } from "@hembecker/brainz-group-ui/components/chart"
+  code={`import { ChartTooltip, ChartTooltipContent } from "@brainz-group/ui/components/chart"
 
 <ChartTooltip content={<ChartTooltipContent />} />`}
 />
@@ -235,7 +235,7 @@ Para a legenda, use o `ChartLegend` e o `ChartLegendContent`.
 <Source
   language="tsx"
   dark
-  code={`import { ChartLegend, ChartLegendContent } from "@hembecker/brainz-group-ui/components/chart"
+  code={`import { ChartLegend, ChartLegendContent } from "@brainz-group/ui/components/chart"
 
 <ChartLegend content={<ChartLegendContent />} />`}
 />
@@ -253,7 +253,7 @@ A configuração define os rótulos, os ícones e as cores do gráfico. Ela é s
   dark
   code={`import { MonitorIcon } from "lucide-react"
 
-import { type ChartConfig } from "@hembecker/brainz-group-ui/components/chart"
+import { type ChartConfig } from "@brainz-group/ui/components/chart"
 
 const config = {
   desktop: {
@@ -339,7 +339,7 @@ O tooltip tem rótulo, nome, indicador e valor. Combine-os como quiser. Use `hid
 <Source
   language="tsx"
   dark
-  code={`import { ChartTooltip, ChartTooltipContent } from "@hembecker/brainz-group-ui/components/chart"
+  code={`import { ChartTooltip, ChartTooltipContent } from "@brainz-group/ui/components/chart"
 
 <ChartTooltip content={<ChartTooltipContent />} />`}
 />
@@ -401,7 +401,7 @@ Use o `ChartLegend` e o `ChartLegendContent` para acrescentar uma legenda. A leg
 <Source
   language="tsx"
   dark
-  code={`import { ChartLegend, ChartLegendContent } from "@hembecker/brainz-group-ui/components/chart"
+  code={`import { ChartLegend, ChartLegendContent } from "@brainz-group/ui/components/chart"
 
 <ChartLegend content={<ChartLegendContent />} />`}
 />

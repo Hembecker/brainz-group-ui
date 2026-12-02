@@ -17,7 +17,7 @@
     "test:syncflow-s1": "vitest --project=storybook --run --mode syncflow-s1 && vitest --project=storybook --run --mode syncflow-s1-dark"
   },
   "dependencies": {
-    "@hembecker/brainz-group-ui": "*",
+    "@brainz-group/ui": "*",
     "embla-carousel-autoplay": "8.6.0",
     "input-otp": "1.5.0",
     "lucide-react": "1.72.0",

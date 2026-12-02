@@ -9,11 +9,11 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-} from "@hembecker/brainz-group-ui/components/dialog"
+} from "@brainz-group/ui/components/dialog"
 import {
   InputGroup,
   InputGroupAddon,
-} from "@hembecker/brainz-group-ui/components/input-group"
+} from "@brainz-group/ui/components/input-group"
 import { SearchIcon, CheckIcon } from "lucide-react"
 
 /*

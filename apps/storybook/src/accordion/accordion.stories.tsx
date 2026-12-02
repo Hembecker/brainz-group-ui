@@ -6,15 +6,15 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@hembecker/brainz-group-ui/components/accordion"
+} from "@brainz-group/ui/components/accordion"
 import {
   Card,
   CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/card"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 
 /*
  * One story per section of accordion.mdx, in the order of the shadcn/ui page.

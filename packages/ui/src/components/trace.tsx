@@ -5,7 +5,7 @@ import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@hembecker/brainz-group-ui/components/collapsible"
+} from "@brainz-group/ui/components/collapsible"
 import { ChevronRightIcon } from "lucide-react"
 
 /*

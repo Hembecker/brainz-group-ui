@@ -21,7 +21,7 @@ O Marker não precisa de outros componentes. Ele usa o `useRender` e o `mergePro
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/marker.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/marker.tsx`.
 
 ## Uso
 
@@ -32,7 +32,7 @@ O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/c
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@hembecker/brainz-group-ui/components/marker"
+} from "@brainz-group/ui/components/marker"
 
 <Marker>
   <MarkerIcon>
@@ -161,7 +161,7 @@ Transforme o marcador num link ou num botão com a prop `render` do `Marker`.
 <Source
   language="tsx"
   dark
-  code={`import { Marker, MarkerContent } from "@hembecker/brainz-group-ui/components/marker"
+  code={`import { Marker, MarkerContent } from "@brainz-group/ui/components/marker"
 
 export function MarkerLink() {
   return (

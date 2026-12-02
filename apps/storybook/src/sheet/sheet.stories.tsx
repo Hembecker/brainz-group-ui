@@ -1,10 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { Field, FieldGroup } from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+import { Button } from "@brainz-group/ui/components/button"
+import { Field, FieldGroup } from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   Sheet,
   SheetClose,
@@ -14,7 +14,7 @@ import {
   SheetHeader,
   SheetTitle,
   SheetTrigger,
-} from "@hembecker/brainz-group-ui/components/sheet"
+} from "@brainz-group/ui/components/sheet"
 
 /*
  * One story per section of sheet.mdx, in the order of the shadcn/ui page.

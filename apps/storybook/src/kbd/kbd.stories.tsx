@@ -2,20 +2,20 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { SearchIcon } from "lucide-react"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { ButtonGroup } from "@hembecker/brainz-group-ui/components/button-group"
-import { Field, FieldLabel } from "@hembecker/brainz-group-ui/components/field"
+import { Button } from "@brainz-group/ui/components/button"
+import { ButtonGroup } from "@brainz-group/ui/components/button-group"
+import { Field, FieldLabel } from "@brainz-group/ui/components/field"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupInput,
-} from "@hembecker/brainz-group-ui/components/input-group"
-import { Kbd, KbdGroup } from "@hembecker/brainz-group-ui/components/kbd"
+} from "@brainz-group/ui/components/input-group"
+import { Kbd, KbdGroup } from "@brainz-group/ui/components/kbd"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@hembecker/brainz-group-ui/components/tooltip"
+} from "@brainz-group/ui/components/tooltip"
 
 /*
  * One story per section of kbd.mdx, in the order of the shadcn/ui page.

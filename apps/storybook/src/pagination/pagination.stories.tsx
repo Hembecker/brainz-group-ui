@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
 
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
-import { Field, FieldLabel } from "@hembecker/brainz-group-ui/components/field"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
+import { Field, FieldLabel } from "@brainz-group/ui/components/field"
 import {
   Pagination,
   PaginationContent,
@@ -11,7 +11,7 @@ import {
   PaginationLink,
   PaginationNext,
   PaginationPrevious,
-} from "@hembecker/brainz-group-ui/components/pagination"
+} from "@brainz-group/ui/components/pagination"
 import {
   Select,
   SelectContent,
@@ -19,7 +19,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@hembecker/brainz-group-ui/components/select"
+} from "@brainz-group/ui/components/select"
 
 /*
  * One story per section of pagination.mdx, in the order of the shadcn/ui

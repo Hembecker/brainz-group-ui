@@ -17,22 +17,16 @@ import {
   AttachmentDescription,
   AttachmentMedia,
   AttachmentTitle,
-} from "@hembecker/brainz-group-ui/components/attachment"
-import {
-  Avatar,
-  AvatarFallback,
-} from "@hembecker/brainz-group-ui/components/avatar"
+} from "@brainz-group/ui/components/attachment"
+import { Avatar, AvatarFallback } from "@brainz-group/ui/components/avatar"
 import {
   Bubble,
   BubbleContent,
   BubbleGroup,
   BubbleReactions,
-} from "@hembecker/brainz-group-ui/components/bubble"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import {
-  Marker,
-  MarkerContent,
-} from "@hembecker/brainz-group-ui/components/marker"
+} from "@brainz-group/ui/components/bubble"
+import { Button } from "@brainz-group/ui/components/button"
+import { Marker, MarkerContent } from "@brainz-group/ui/components/marker"
 import {
   Message,
   MessageAvatar,
@@ -40,7 +34,7 @@ import {
   MessageFooter,
   MessageGroup,
   MessageHeader,
-} from "@hembecker/brainz-group-ui/components/message"
+} from "@brainz-group/ui/components/message"
 
 /*
  * One story per section of message.mdx, in the order of the shadcn/ui page

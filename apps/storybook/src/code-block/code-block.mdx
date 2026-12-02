@@ -25,7 +25,7 @@ Para instalar à mão: `npm install shiki`, `npx shadcn add button` e copie os t
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente. O realce fica em `packages/ui/src/lib/highlighter.tsx` e `packages/ui/src/hooks/use-highlighted-code.ts`: reaplique também as cores corrigidas do `highlighter.tsx` (veja **Acessibilidade**) e o import relativo do hook.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/code-block.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/code-block.tsx`.
 
 ## Uso
 
@@ -41,7 +41,7 @@ O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/c
   CodeBlockHeader,
   CodeBlockLine,
   CodeBlockTitle,
-} from "@hembecker/brainz-group-ui/components/code-block"`}
+} from "@brainz-group/ui/components/code-block"`}
 />
 
 <Source
@@ -252,7 +252,7 @@ O `useHighlightedCode` realça com o [Shiki](https://shiki.style) e devolve um n
 <Source
   language="tsx"
   dark
-  code={`import { useHighlightedCode } from "@hembecker/brainz-group-ui/hooks/use-highlighted-code"
+  code={`import { useHighlightedCode } from "@brainz-group/ui/hooks/use-highlighted-code"
 
 const lines = useHighlightedCode(code, "json")
 
@@ -307,7 +307,7 @@ export async function ServerCode({ code }: { code: string }) {
 }`}
 />
 
-Neste pacote, o `exports` do `package.json` mapeia `lib/*` para `.ts`, e o realce é um `.tsx`: um import como `@hembecker/brainz-group-ui/lib/highlighter` não resolve. Por isso o hook importa o realce por caminho relativo.
+Neste pacote, o `exports` do `package.json` mapeia `lib/*` para `.ts`, e o realce é um `.tsx`: um import como `@brainz-group/ui/lib/highlighter` não resolve. Por isso o hook importa o realce por caminho relativo.
 
 ### Streaming
 

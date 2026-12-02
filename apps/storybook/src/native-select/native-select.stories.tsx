@@ -5,12 +5,12 @@ import {
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
+} from "@brainz-group/ui/components/field"
 import {
   NativeSelect,
   NativeSelectOptGroup,
   NativeSelectOption,
-} from "@hembecker/brainz-group-ui/components/native-select"
+} from "@brainz-group/ui/components/native-select"
 
 /*
  * One story per section of native-select.mdx, in the order of the shadcn/ui

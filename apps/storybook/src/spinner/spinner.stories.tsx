@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpIcon, LoaderIcon } from "lucide-react"
 
-import { Badge } from "@hembecker/brainz-group-ui/components/badge"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Badge } from "@brainz-group/ui/components/badge"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Empty,
   EmptyContent,
@@ -10,21 +10,21 @@ import {
   EmptyHeader,
   EmptyMedia,
   EmptyTitle,
-} from "@hembecker/brainz-group-ui/components/empty"
+} from "@brainz-group/ui/components/empty"
 import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
   InputGroupInput,
   InputGroupTextarea,
-} from "@hembecker/brainz-group-ui/components/input-group"
+} from "@brainz-group/ui/components/input-group"
 import {
   Item,
   ItemContent,
   ItemMedia,
   ItemTitle,
-} from "@hembecker/brainz-group-ui/components/item"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+} from "@brainz-group/ui/components/item"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 /*
  * One story per section of spinner.mdx, in the order of the shadcn/ui page.

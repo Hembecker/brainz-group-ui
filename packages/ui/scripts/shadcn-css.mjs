@@ -34,7 +34,7 @@ if (process.argv[2] === "sync") {
 } else if (current.slice(index + MARKER.length) !== source) {
   console.error(
     `shadcn-tailwind.css difere do shadcn/tailwind.css do shadcn ${version}. ` +
-      "Rode: npm run sync:shadcn-css -w @hembecker/brainz-group-ui"
+      "Rode: npm run sync:shadcn-css -w @brainz-group/ui"
   )
   process.exit(1)
 } else if (!header.includes(`\`shadcn\` ${version}`)) {

@@ -4,8 +4,8 @@ import Autoplay from "embla-carousel-autoplay"
 import { PauseIcon, PlayIcon } from "lucide-react"
 import { expect, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { Card, CardContent } from "@hembecker/brainz-group-ui/components/card"
+import { Button } from "@brainz-group/ui/components/button"
+import { Card, CardContent } from "@brainz-group/ui/components/card"
 import {
   Carousel,
   CarouselContent,
@@ -13,8 +13,8 @@ import {
   CarouselNext,
   CarouselPrevious,
   type CarouselApi,
-} from "@hembecker/brainz-group-ui/components/carousel"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/carousel"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 
 /*
  * One story per section of carousel.mdx, in the order of the shadcn/ui page.

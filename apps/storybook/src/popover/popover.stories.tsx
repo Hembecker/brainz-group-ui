@@ -1,15 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import { Button } from "@brainz-group/ui/components/button"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Field,
   FieldGroup,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+} from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   Popover,
   PopoverContent,
@@ -17,7 +17,7 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@hembecker/brainz-group-ui/components/popover"
+} from "@brainz-group/ui/components/popover"
 
 /*
  * One story per section of popover.mdx, in the order of the shadcn/ui page

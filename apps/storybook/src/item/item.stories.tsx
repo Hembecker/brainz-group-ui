@@ -11,18 +11,15 @@ import {
   ShieldAlertIcon,
 } from "lucide-react"
 
-import {
-  Avatar,
-  AvatarFallback,
-} from "@hembecker/brainz-group-ui/components/avatar"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Avatar, AvatarFallback } from "@brainz-group/ui/components/avatar"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@hembecker/brainz-group-ui/components/dropdown-menu"
+} from "@brainz-group/ui/components/dropdown-menu"
 import {
   Item,
   ItemActions,
@@ -33,7 +30,7 @@ import {
   ItemMedia,
   ItemSeparator,
   ItemTitle,
-} from "@hembecker/brainz-group-ui/components/item"
+} from "@brainz-group/ui/components/item"
 
 /*
  * One story per section of item.mdx, in the order of the shadcn/ui page.

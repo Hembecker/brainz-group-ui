@@ -61,7 +61,7 @@ acessibilidade da Brainz Group e do SESI. Só os tokens mudam.
 ```
 
 ```ts
-import { setBrand } from "@hembecker/brainz-group-ui/brand/use-brand"
+import { setBrand } from "@brainz-group/ui/brand/use-brand"
 setBrand("syncflow-s1")
 ```
 

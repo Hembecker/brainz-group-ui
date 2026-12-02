@@ -1,13 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Field,
   FieldDescription,
   FieldError,
   FieldLabel,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Textarea } from "@hembecker/brainz-group-ui/components/textarea"
+} from "@brainz-group/ui/components/field"
+import { Textarea } from "@brainz-group/ui/components/textarea"
 
 /*
  * One story per section of textarea.mdx, in the order of the shadcn/ui page.

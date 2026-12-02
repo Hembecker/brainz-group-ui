@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Checkbox } from "@hembecker/brainz-group-ui/components/checkbox"
+import { Checkbox } from "@brainz-group/ui/components/checkbox"
 import {
   Field,
   FieldContent,
@@ -11,8 +11,8 @@ import {
   FieldLegend,
   FieldSet,
   FieldTitle,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+} from "@brainz-group/ui/components/field"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   Table,
   TableBody,
@@ -20,7 +20,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@hembecker/brainz-group-ui/components/table"
+} from "@brainz-group/ui/components/table"
 
 /*
  * One story per section of checkbox.mdx, in the order of the shadcn/ui page.

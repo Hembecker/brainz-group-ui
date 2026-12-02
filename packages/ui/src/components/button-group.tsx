@@ -1,5 +1,5 @@
 import { mergeProps } from "@base-ui/react/merge-props"
-import { Separator } from "@hembecker/brainz-group-ui/components/separator"
+import { Separator } from "@brainz-group/ui/components/separator"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"

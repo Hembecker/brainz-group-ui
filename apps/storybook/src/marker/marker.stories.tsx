@@ -7,13 +7,13 @@ import {
   SearchIcon,
 } from "lucide-react"
 
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
-} from "@hembecker/brainz-group-ui/components/marker"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+} from "@brainz-group/ui/components/marker"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 /*
  * One story per section of marker.mdx, in the order of the shadcn/ui page

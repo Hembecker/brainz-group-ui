@@ -6,10 +6,10 @@ import {
   brands,
   defaultBrandId,
   type BrandId,
-} from "@hembecker/brainz-group-ui/brand/brands"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/brand/brands"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 
-import "@hembecker/brainz-group-ui/globals.css"
+import "@brainz-group/ui/globals.css"
 import "./docs.css"
 import { slimA11yReporter } from "./a11y-reporter"
 

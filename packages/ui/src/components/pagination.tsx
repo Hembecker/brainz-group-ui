@@ -4,7 +4,7 @@ import { cn } from "cn"
 import {
   buttonVariants,
   type ButtonProps,
-} from "@hembecker/brainz-group-ui/components/button"
+} from "@brainz-group/ui/components/button"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,

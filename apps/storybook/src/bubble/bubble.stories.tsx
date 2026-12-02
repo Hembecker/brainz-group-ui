@@ -7,13 +7,13 @@ import {
   BubbleContent,
   BubbleGroup,
   BubbleReactions,
-} from "@hembecker/brainz-group-ui/components/bubble"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+} from "@brainz-group/ui/components/bubble"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
-} from "@hembecker/brainz-group-ui/components/collapsible"
+} from "@brainz-group/ui/components/collapsible"
 import {
   Popover,
   PopoverContent,
@@ -21,12 +21,12 @@ import {
   PopoverHeader,
   PopoverTitle,
   PopoverTrigger,
-} from "@hembecker/brainz-group-ui/components/popover"
+} from "@brainz-group/ui/components/popover"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@hembecker/brainz-group-ui/components/tooltip"
+} from "@brainz-group/ui/components/tooltip"
 
 /*
  * One story per section of bubble.mdx, in the order of the shadcn/ui page

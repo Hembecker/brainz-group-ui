@@ -6,7 +6,7 @@
  * pacote publicado a ter o CLI do shadcn como dependência (com o Babel e
  * centenas de pacotes). O CLI agora é só devDependency do packages/ui, e o
  * arquivo vem copiado aqui. Depois de atualizar o `shadcn`, rode
- * `npm run sync:shadcn-css -w @hembecker/brainz-group-ui`; o CI reprova se a
+ * `npm run sync:shadcn-css -w @brainz-group/ui`; o CI reprova se a
  * cópia ficar diferente do node_modules (`check:shadcn-css`).
  * Fora do Prettier (.prettierignore), para a comparação ser byte a byte.
  *

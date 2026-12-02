@@ -11,8 +11,8 @@ import {
   AlertAction,
   AlertDescription,
   AlertTitle,
-} from "@hembecker/brainz-group-ui/components/alert"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+} from "@brainz-group/ui/components/alert"
+import { Button } from "@brainz-group/ui/components/button"
 
 /*
  * One story per section of alert.mdx, in the order of the shadcn/ui page,

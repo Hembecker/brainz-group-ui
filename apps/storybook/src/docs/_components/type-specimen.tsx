@@ -4,10 +4,10 @@
  * As classes ficam escritas por inteiro nos dados, porque o Tailwind só gera
  * as classes que aparecem literalmente no código.
  */
-import { brands, type BrandId } from "@hembecker/brainz-group-ui/brand/brands"
-import { FieldDescription } from "@hembecker/brainz-group-ui/components/field"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+import { brands, type BrandId } from "@brainz-group/ui/brand/brands"
+import { FieldDescription } from "@brainz-group/ui/components/field"
+import { Input } from "@brainz-group/ui/components/input"
+import { Label } from "@brainz-group/ui/components/label"
 
 import { DocsSurface } from "./color-scale"
 import { ScrollTable } from "./token-table"

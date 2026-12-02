@@ -14,7 +14,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
-} from "@hembecker/brainz-group-ui/components/navigation-menu"
+} from "@brainz-group/ui/components/navigation-menu"
 
 /*
  * One story per section of navigation-menu.mdx, in the order of the shadcn/ui

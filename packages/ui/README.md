@@ -1,4 +1,4 @@
-# @hembecker/brainz-group-ui
+# @brainz-group/ui
 
 Design System da Big Brain (Brainz Group UI): componentes shadcn/ui (versão
 Base UI), blocos, tokens e as marcas Brainz Group, SESI e SyncFlow S1, com modo
@@ -9,17 +9,10 @@ https://brainz-group-ui.vercel.app
 
 ## Instalar
 
-O pacote é privado, no GitHub Packages. Você precisa de acesso ao pacote e de
-um token clássico do GitHub com `read:packages`, guardado na variável
-`NPM_TOKEN`. No `.npmrc` do projeto:
-
-```ini
-@hembecker:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NPM_TOKEN}
-```
+O pacote é público no npm, sem token nem `.npmrc`:
 
 ```sh
-npm install @hembecker/brainz-group-ui react react-dom
+npm install @brainz-group/ui react react-dom
 npm install -D tailwindcss @tailwindcss/vite @vitejs/plugin-react vite
 ```
 
@@ -39,8 +32,8 @@ export default defineConfig({ plugins: [react(), tailwindcss()] })
 
 ```tsx
 // src/main.tsx
-import "@hembecker/brainz-group-ui/globals.css" // a entrada do Tailwind e os tokens
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import "@brainz-group/ui/globals.css" // a entrada do Tailwind e os tokens
+import { Button } from "@brainz-group/ui/components/button"
 ```
 
 O `globals.css` já traz o `@import "tailwindcss"`: não importe o Tailwind de
@@ -58,14 +51,18 @@ A marca e o modo ficam no `<html>`:
 
 ## Caminhos de import
 
-| Caminho                                   | Conteúdo                                        |
-| ----------------------------------------- | ----------------------------------------------- |
-| `@hembecker/brainz-group-ui/globals.css`  | tokens de todas as marcas e entrada do Tailwind |
-| `@hembecker/brainz-group-ui/components/*` | componentes (`button`, `dialog`, `sidebar`…)    |
-| `@hembecker/brainz-group-ui/blocks/*`     | blocos (`dashboard`, `login`, `signup`…)        |
-| `@hembecker/brainz-group-ui/brand/*`      | registro de marcas, logos e `use-brand`         |
-| `@hembecker/brainz-group-ui/hooks/*`      | hooks (`use-mobile`…)                           |
-| `@hembecker/brainz-group-ui/lib/*`        | utilitários (`utils`, `highlighter`)            |
+| Caminho                         | Conteúdo                                        |
+| ------------------------------- | ----------------------------------------------- |
+| `@brainz-group/ui/globals.css`  | tokens de todas as marcas e entrada do Tailwind |
+| `@brainz-group/ui/components/*` | componentes (`button`, `dialog`, `sidebar`…)    |
+| `@brainz-group/ui/blocks/*`     | blocos (`dashboard`, `login`, `signup`…)        |
+| `@brainz-group/ui/brand/*`      | registro de marcas, logos e `use-brand`         |
+| `@brainz-group/ui/hooks/*`      | hooks (`use-mobile`…)                           |
+| `@brainz-group/ui/lib/*`        | utilitários (`utils`, `highlighter`)            |
+
+Licença: todos os direitos reservados à Big Brain (`UNLICENSED`). O pacote é
+público para instalar, mas o uso fora dos projetos da Big Brain não está
+licenciado.
 
 Inclui uma cópia do `shadcn/tailwind.css` (MIT, Copyright (c) 2023 shadcn),
 com o aviso de licença no próprio arquivo (`styles/shadcn-tailwind.css`).

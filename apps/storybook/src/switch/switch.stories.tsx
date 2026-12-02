@@ -9,9 +9,9 @@ import {
   FieldGroup,
   FieldLabel,
   FieldTitle,
-} from "@hembecker/brainz-group-ui/components/field"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
-import { Switch } from "@hembecker/brainz-group-ui/components/switch"
+} from "@brainz-group/ui/components/field"
+import { Label } from "@brainz-group/ui/components/label"
+import { Switch } from "@brainz-group/ui/components/switch"
 
 /*
  * One story per section of switch.mdx, in the order of the shadcn/ui page.

@@ -19,7 +19,7 @@ O ToggleGroup usa os primitivos de toggle e de toggle group do Base UI e o Toggl
 
 Ele já está no pacote, mas, para reinstalar, rode o comando dentro de `packages/ui`. O CLI usa o `shadcn` local (versão fixa) e sobrescreve o arquivo com o estilo do preset: depois, reaplique as decisões anotadas no comentário do topo do componente.
 
-O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/components/toggle-group.tsx`.
+O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/toggle-group.tsx`.
 
 ## Uso
 
@@ -29,7 +29,7 @@ O componente está no pacote `@hembecker/brainz-group-ui`, em `packages/ui/src/c
   code={`import {
   ToggleGroup,
   ToggleGroupItem,
-} from "@hembecker/brainz-group-ui/components/toggle-group"
+} from "@brainz-group/ui/components/toggle-group"
 
 <ToggleGroup aria-label="Alinhamento">
   <ToggleGroupItem value="a">A</ToggleGroupItem>
@@ -58,7 +58,7 @@ Monte um `ToggleGroup` com esta composição:
 - **Nome de cada item:** um item só com ícone recebe `aria-label` ("Negrito"). Um item com texto visível não leva `aria-label`: o texto já é o nome, e o nome precisa conter o que aparece. O nome não muda com o estado.
 - **Estado:** cada item expõe `aria-pressed`. Mesmo no modo de seleção única, os itens são botões com `aria-pressed`, não opções de um radio.
 - **Ligado sem depender de uma cor fraca:** o item ligado é preenchido com `primary` (veja a seção de acessibilidade do Toggle: texto com 5,2:1, e 5,2:1 e 3,8:1 do preenchimento contra o fundo claro e o escuro). Filhos de um item não devem usar `text-muted-foreground`, que cairia abaixo de 4,5:1 sobre o preenchimento.
-- **Teclado:** Tab entra no grupo, Espaço ou Enter alterna o item focado e as setas movem o foco entre os itens (← e → na horizontal, ↑ e ↓ na vertical). Na horizontal, as setas **se invertem em RTL**; na vertical, não mudam com a direção. Para o RTL do teclado funcionar, o app precisa do `DirectionProvider` (de `@hembecker/brainz-group-ui/components/direction`; o preview do Storybook já tem um). Com `loopFocus` (padrão), o foco volta ao primeiro item depois do último.
+- **Teclado:** Tab entra no grupo, Espaço ou Enter alterna o item focado e as setas movem o foco entre os itens (← e → na horizontal, ↑ e ↓ na vertical). Na horizontal, as setas **se invertem em RTL**; na vertical, não mudam com a direção. Para o RTL do teclado funcionar, o app precisa do `DirectionProvider` (de `@brainz-group/ui/components/direction`; o preview do Storybook já tem um). Com `loopFocus` (padrão), o foco volta ao primeiro item depois do último.
 - **Ícones decorativos:** levam `aria-hidden="true"`.
 - **Foco:** anel sólido de 3px no token `--ring`, afastado 2px pela cor do fundo. O item focado sobe na pilha (`z-10`), para o anel não ficar sob o vizinho quando os itens estão juntos (`spacing={0}`).
 - **Descrição:** uma ajuda sobre o grupo (como no exemplo Personalizado) liga-se por `aria-describedby`.

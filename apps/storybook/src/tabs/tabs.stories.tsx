@@ -8,14 +8,14 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
+} from "@brainz-group/ui/components/card"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
 import {
   Tabs,
   TabsContent,
   TabsList,
   TabsTrigger,
-} from "@hembecker/brainz-group-ui/components/tabs"
+} from "@brainz-group/ui/components/tabs"
 
 /*
  * One story per section of tabs.mdx, in the order of the shadcn/ui page.

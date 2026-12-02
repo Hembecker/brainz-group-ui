@@ -1,6 +1,6 @@
 {
   // Compila o pacote publicado (npm run build:package): JS e .d.ts em dist/.
-  // Os imports do próprio pacote (@hembecker/brainz-group-ui/...) ficam como
+  // Os imports do próprio pacote (@brainz-group/ui/...) ficam como
   // estão e resolvem pelo "exports" do pacote instalado.
   "extends": "./tsconfig.json",
   "compilerOptions": {

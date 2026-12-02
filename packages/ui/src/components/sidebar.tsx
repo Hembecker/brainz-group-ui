@@ -4,24 +4,24 @@ import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
-import { useIsMobile } from "@hembecker/brainz-group-ui/hooks/use-mobile"
-import { Button } from "@hembecker/brainz-group-ui/components/button"
-import { useDirection } from "@hembecker/brainz-group-ui/components/direction"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
-import { Separator } from "@hembecker/brainz-group-ui/components/separator"
+import { useIsMobile } from "@brainz-group/ui/hooks/use-mobile"
+import { Button } from "@brainz-group/ui/components/button"
+import { useDirection } from "@brainz-group/ui/components/direction"
+import { Input } from "@brainz-group/ui/components/input"
+import { Separator } from "@brainz-group/ui/components/separator"
 import {
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle,
-} from "@hembecker/brainz-group-ui/components/sheet"
-import { Skeleton } from "@hembecker/brainz-group-ui/components/skeleton"
+} from "@brainz-group/ui/components/sheet"
+import { Skeleton } from "@brainz-group/ui/components/skeleton"
 import {
   Tooltip,
   TooltipContent,
   TooltipTrigger,
-} from "@hembecker/brainz-group-ui/components/tooltip"
+} from "@brainz-group/ui/components/tooltip"
 import { PanelLeftIcon } from "lucide-react"
 
 /*

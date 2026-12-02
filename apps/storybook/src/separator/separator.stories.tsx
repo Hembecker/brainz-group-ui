@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, within } from "storybook/test"
 
-import { Separator } from "@hembecker/brainz-group-ui/components/separator"
+import { Separator } from "@brainz-group/ui/components/separator"
 
 /*
  * One story per section of separator.mdx, in the order of the shadcn/ui page.

@@ -36,10 +36,10 @@ Na primeira vez, o Playwright precisa do Chromium. Se ele faltar, rode `npx.cmd 
 
 ## Usar em outro projeto
 
-A biblioteca é distribuída como o pacote privado `@hembecker/brainz-group-ui`, no GitHub Packages, compilada (JS e `.d.ts`). O acesso, o `.npmrc`, a instalação e a publicação de versões (tag `ui-v<versão>`, workflow `publicar-pacote.yml`) estão na página Instalação do Storybook e no [README do pacote](packages/ui/README.md).
+A biblioteca é distribuída como o pacote público [`@brainz-group/ui`](https://www.npmjs.com/package/@brainz-group/ui), no npm, compilada (JS e `.d.ts`): `npm install @brainz-group/ui`, sem token. A instalação e a publicação de versões (tag `ui-v<versão>`, workflow `publicar-pacote.yml`) estão na página Instalação do Storybook e no [README do pacote](packages/ui/README.md).
 
 ```sh
-npm run build:package -w @hembecker/brainz-group-ui   # monta packages/ui/dist
+npm run build:package -w @brainz-group/ui   # monta packages/ui/dist
 npm pack ./packages/ui/dist                           # gera o .tgz, sem publicar
 ```
 
@@ -47,7 +47,7 @@ npm pack ./packages/ui/dist                           # gera o .tgz, sem publica
 
 ```
 brand/                         material da marca (paleta primária, logo)
-packages/ui/                   @hembecker/brainz-group-ui: componentes e tokens
+packages/ui/                   @brainz-group/ui: componentes e tokens
   src/styles/globals.css       paleta --bb-*, papéis semânticos (claro e escuro) e Tailwind
   src/components/<nome>.tsx    componentes (estrutura plana, a do CLI do shadcn)
   src/blocks/                  templates Dashboard, Login e Cadastro, só com props
@@ -97,9 +97,9 @@ Estes valores ainda não estão no material da marca e precisam ser confirmados:
 A documentação completa de cada componente está na página Docs do Storybook.
 
 ```tsx
-import { Button, buttonVariants } from "@hembecker/brainz-group-ui/components/button"
-import { ButtonGroup, ButtonGroupSeparator } from "@hembecker/brainz-group-ui/components/button-group"
-import { Spinner } from "@hembecker/brainz-group-ui/components/spinner"
+import { Button, buttonVariants } from "@brainz-group/ui/components/button"
+import { ButtonGroup, ButtonGroupSeparator } from "@brainz-group/ui/components/button-group"
+import { Spinner } from "@brainz-group/ui/components/spinner"
 
 <Button>Salvar</Button>
 <Button variant="outline" size="sm"><PlusIcon data-icon="inline-start" aria-hidden="true" /> Novo</Button>

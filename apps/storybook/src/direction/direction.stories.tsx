@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
   CardAction,
@@ -9,10 +9,10 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
-import { DirectionProvider } from "@hembecker/brainz-group-ui/components/direction"
-import { Input } from "@hembecker/brainz-group-ui/components/input"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+} from "@brainz-group/ui/components/card"
+import { DirectionProvider } from "@brainz-group/ui/components/direction"
+import { Input } from "@brainz-group/ui/components/input"
+import { Label } from "@brainz-group/ui/components/label"
 
 /*
  * The shadcn/ui Direction page has one preview (its `card-rtl` example, in

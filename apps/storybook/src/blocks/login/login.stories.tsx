@@ -2,7 +2,7 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, fn, userEvent, waitFor, within } from "storybook/test"
 
-import { LoginForm, LoginPage } from "@hembecker/brainz-group-ui/blocks/login"
+import { LoginForm, LoginPage } from "@brainz-group/ui/blocks/login"
 
 /*
  * One story per section of login.mdx. The block is a full page

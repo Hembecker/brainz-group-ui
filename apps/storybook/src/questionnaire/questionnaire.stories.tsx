@@ -2,7 +2,7 @@ import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { expect, screen, userEvent, waitFor, within } from "storybook/test"
 
-import { Button } from "@hembecker/brainz-group-ui/components/button"
+import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
   CardAction,
@@ -11,7 +11,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@hembecker/brainz-group-ui/components/card"
+} from "@brainz-group/ui/components/card"
 import {
   Dialog,
   DialogClose,
@@ -21,8 +21,8 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@hembecker/brainz-group-ui/components/dialog"
-import { Label } from "@hembecker/brainz-group-ui/components/label"
+} from "@brainz-group/ui/components/dialog"
+import { Label } from "@brainz-group/ui/components/label"
 import {
   Questionnaire,
   QuestionnaireActions,
@@ -38,7 +38,7 @@ import {
   QuestionnaireSkip,
   QuestionnaireSubmit,
   QuestionnaireTitle,
-} from "@hembecker/brainz-group-ui/components/questionnaire"
+} from "@brainz-group/ui/components/questionnaire"
 
 /*
  * One story per section of questionnaire.mdx, in the order of the shadcn/ui
