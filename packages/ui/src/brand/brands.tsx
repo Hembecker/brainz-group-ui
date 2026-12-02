@@ -12,8 +12,9 @@ import * as React from "react"
 
 import { BrainzLogo, BrainzMark } from "./brainz-logo"
 import { SesiLogo, SesiMark } from "./sesi-logo"
+import { SyncflowLogo, SyncflowS1Mark } from "./syncflow-logo"
 
-export type BrandId = "brainz" | "sesi"
+export type BrandId = "brainz" | "sesi" | "syncflow-s1"
 
 type LogoComponent = React.ComponentType<
   React.ComponentProps<"svg"> & { title?: string }
@@ -64,6 +65,16 @@ export const brands: Record<BrandId, BrandDefinition> = {
     // O SESI aparece com o logo colorido completo nos cabeçalhos (pedido do
     // usuário em 2026-11-16); o favicon fica para a barra recolhida.
     headerLogo: "logo",
+  },
+  "syncflow-s1": {
+    id: "syncflow-s1",
+    name: "SyncFlow S1",
+    description:
+      "Tema do produto SyncFlow, módulo S1: uma cor só, o verde do S1 (500 = #BFE98D), sobre os neutros Olive do preset shadcn b6tOz1yMq, com os ajustes do SyncFlow S1 da Vitru (fundo da página, barra lateral e raio de 0.875rem). Logo e símbolo oficiais do SyncFlow (brand/syncflow-logo.svg e brand/syncflow-s1-simbolo.svg).",
+    illustrative: false,
+    Logo: SyncflowLogo,
+    Mark: SyncflowS1Mark,
+    headerLogo: "mark",
   },
 }
 

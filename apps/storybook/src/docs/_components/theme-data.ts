@@ -71,6 +71,24 @@ export const brandPrimitives: Record<BrandId, BrandPrimitives> = {
     source:
       "Oficial: SI Design System (Colors/Brand/SESI/100–900, Pure = 500 = #52AE32), lido no Figma em 2026-11-16. A escala não cumpre o contrato por passo (branco na 600 dá 3,96:1), por isso o SESI sobrescreve alguns papéis.",
   },
+  "syncflow-s1": {
+    primary: {
+      "100": "#f6fcf0",
+      "200": "#ecf9de",
+      "300": "#dff5c8",
+      "400": "#cfefab",
+      "500": "#bfe98d",
+      "600": "#a6cf7d",
+      "700": "#89b16b",
+      "800": "#6b9157",
+      "900": "#507646",
+    },
+    primaryBase: "500",
+    ink: "#373636",
+    fontSans: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
+    source:
+      "Oficial: a escala S1 do SyncFlow (50–950, 500 = #BFE98D), lida no SyncFlow S1 da Vitru em 2026-12-02. A escala é clara (lima) e não cumpre o contrato por passo (branco na 600 dá 1,8:1), por isso o S1 sobrescreve os papéis. O 950 (#3A5E37) entra só no bloco do S1 (hover e texto do secundário); o 50 não é usado.",
+  },
 }
 
 /** Qual passo da escala cada papel de marca usa, no claro e no escuro. */
@@ -266,6 +284,119 @@ export const sesiRoleOverrides: RoleMapping[] = [
     dark: "0.1389rem",
     usage:
       "4px nos campos e nos botões (rounded-2xl); o raio é um só, então o Card fica com ~5,8px.",
+  },
+]
+
+/**
+ * Papéis que o SyncFlow S1 sobrescreve no bloco dele (globals.css,
+ * "SyncFlow S1 — papéis"). Diferente do SESI, o S1 troca também todos os
+ * neutros (Olive do preset b6tOz1yMq, no lugar da mist), nos dois modos.
+ * "—" = igual à Brainz Group. Os contrastes vêm do script de conferência
+ * registrado no comentário do globals.css.
+ */
+export const syncflowRoleOverrides: RoleMapping[] = [
+  {
+    token: "--primary / --sidebar-primary",
+    light: "S1 900 (#507646), texto branco",
+    dark: "S1 500 (#BFE98D), texto grafite #373636",
+    usage:
+      "Como no SyncFlow S1. No claro, 5,22:1 com branco (a 600 daria 1,8:1); no escuro, 8,75:1 de texto e 12,3:1 do preenchimento no card.",
+  },
+  {
+    token: "--primary-hover / --primary-pressed",
+    light: "S1 950 / #304D2D",
+    dark: "S1 400 / S1 300",
+    usage:
+      "Os do SyncFlow, com a mistura de cor já aplicada (sem transparência). 7,40 e 9,44:1 com branco; 9,51 e 10,34:1 com o grafite.",
+  },
+  {
+    token: "--secondary / --secondary-foreground",
+    light: "S1 200 / S1 950",
+    dark: "#333D26 / S1 300",
+    usage:
+      "O secundário do escuro é o verde 500 a 22% sobre o fundo, como no SyncFlow, já misturado. 6,76:1 no claro e 9,82:1 no escuro.",
+  },
+  {
+    token: "--secondary-hover",
+    light: "S1 300",
+    dark: "#455333",
+    usage: "6,36:1 e 7,10:1 com o texto do secundário.",
+  },
+  {
+    token: "--ring / --sidebar-ring",
+    light: "S1 800 (#6B9157)",
+    dark: "S1 500",
+    usage:
+      "O foco do SyncFlow, sólido (lá é ring/30). No claro, 3,61:1 no branco, 3,49:1 na página e 3,28:1 no campo, na muted e na barra lateral; no escuro, 14,2:1 no fundo e 12,3:1 no card.",
+  },
+  {
+    token: "--link / --link-hover",
+    light: "S1 900 / S1 950",
+    dark: "S1 400 / S1 300",
+    usage: "5,05:1 na página no claro; 15,5:1 no fundo no escuro.",
+  },
+  {
+    token: "--chart-1 a --chart-5",
+    light: "S1 800, 900, 950, olive 500, olive 700",
+    dark: "S1 500, 300, 700, 800, olive 400",
+    usage:
+      "Só verdes e neutros. O SyncFlow mistura o ciano do S3 e o azul do S5 (o s5-300 tem 2,53:1 no branco); aqui cada marca tem uma cor só. Todas as séries passam de 3:1.",
+  },
+  {
+    token: "--page / --background",
+    light: "olive 50 / branco",
+    dark: "#0C0C09 / #0C0C09",
+    usage:
+      "O fundo da página do SyncFlow. No claro, cards, diálogos e controles continuam brancos.",
+  },
+  {
+    token: "Neutros (texto, cards, muted, accent, borda, popover)",
+    light: "olive 950, branco, olive 100, olive 200",
+    dark: "olive 50, olive 900, olive 800, branco a 8% (A11Y)",
+    usage:
+      "Os Olive do preset b6tOz1yMq no lugar da mist. Texto 18,9:1 na página nos dois modos.",
+  },
+  {
+    token: "--muted-foreground",
+    light: "olive 600 (A11Y)",
+    dark: "olive 400",
+    usage:
+      "A olive 500 do preset dá 4,26:1 no branco e 3,86:1 na muted; a 600, 6,91 e 6,27:1. No escuro, 8,43:1 no fundo.",
+  },
+  {
+    token: "--input",
+    light: "olive 500 (A11Y)",
+    dark: "branco a 40% (A11Y, o da Brainz)",
+    usage:
+      "Borda de controle (Button outline, Toggle, InputOTP): 4,26:1 no branco (a olive 200 do preset dá 1,23:1); 3,79:1 no escuro.",
+  },
+  {
+    token: "--field",
+    light: "olive 100",
+    dark: "olive 800",
+    usage:
+      "Campo preenchido, sem borda. Com a olive 100 o anel S1 800 do SyncFlow passa no campo (3,28:1); na olive 200 cairia para 2,94:1. O limite do campo tem 1,10:1, como o da Brainz (escolha do usuário).",
+  },
+  {
+    token: "--sidebar / --sidebar-accent",
+    light: "#F4F4F0 / branco",
+    dark: "olive 900 / olive 800",
+    usage:
+      "A barra lateral do SyncFlow, um pouco mais escura que a página, com o item ativo branco.",
+  },
+  {
+    token: "--destructive-foreground",
+    light: "—",
+    dark: "olive 950",
+    usage:
+      "O vermelho de erro é o mesmo das outras marcas; só o texto do escuro sai da mist para a olive 950 (6,77:1).",
+  },
+  {
+    token: "--radius",
+    light: "0.875rem",
+    dark: "0.875rem",
+    usage:
+      "O raio do preset luma: ~25px nos controles de 32px (rounded-2xl, quase pílula) e 24px no Card.",
   },
 ]
 

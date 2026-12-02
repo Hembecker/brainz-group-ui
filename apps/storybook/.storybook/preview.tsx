@@ -1,6 +1,12 @@
 import * as React from "react"
 import type { Decorator, Preview } from "@storybook/react-vite"
 
+import {
+  brandList,
+  brands,
+  defaultBrandId,
+  type BrandId,
+} from "@workspace/ui/brand/brands"
 import { DirectionProvider } from "@workspace/ui/components/direction"
 
 import "@workspace/ui/globals.css"
@@ -9,7 +15,27 @@ import { slimA11yReporter } from "./a11y-reporter"
 
 type Mode = "light" | "dark"
 type Direction = "ltr" | "rtl"
-type Brand = "brainz" | "sesi"
+type Brand = BrandId
+
+/** A registered brand id, or the default one (the toolbar only offers registered ids). */
+function toBrand(value: unknown): Brand {
+  return typeof value === "string" && Object.hasOwn(brands, value)
+    ? (value as Brand)
+    : defaultBrandId
+}
+
+/*
+ * The brand of a test run comes from Vite's `--mode`: `<brand-id>` or
+ * `<brand-id>-dark` (`sesi`, `sesi-dark`, `syncflow-s1`, `syncflow-s1-dark`).
+ * Any other mode (`development`, `dark`, `rtl`…) uses the default brand.
+ */
+function brandFromMode(mode: string): Brand {
+  return (
+    brandList.find(
+      (brand) => mode === brand.id || mode.startsWith(brand.id + "-")
+    )?.id ?? defaultBrandId
+  )
+}
 
 /*
  * The docs are in Portuguese (WCAG 3.1.1). Set once, at module scope, so the
@@ -75,7 +101,7 @@ const withSurface: Decorator = (Story, context) => (
   <Surface
     mode={context.globals.mode === "dark" ? "dark" : "light"}
     direction={context.globals.direction === "rtl" ? "rtl" : "ltr"}
-    brand={context.globals.brand === "sesi" ? "sesi" : "brainz"}
+    brand={toBrand(context.globals.brand)}
     fullscreen={context.parameters.layout === "fullscreen"}
   >
     <Story />
@@ -116,10 +142,11 @@ const preview: Preview = {
       toolbar: {
         title: "Marca",
         icon: "paintbrush",
-        items: [
-          { value: "brainz", title: "Brainz Group" },
-          { value: "sesi", title: "SESI" },
-        ],
+        // One item per registered brand (Brainz Group, SESI, SyncFlow S1).
+        items: brandList.map((brand) => ({
+          value: brand.id,
+          title: brand.name,
+        })),
         dynamicTitle: true,
       },
     },
@@ -152,12 +179,13 @@ const preview: Preview = {
   // times: light (`test:light`), then with Vite's `--mode dark` and
   // `--mode rtl` (`test:dark`, `test:rtl`), so axe also checks dark mode and
   // RTL. In `storybook dev` the mode is "development", so it opens in light/LTR.
-  // `--mode sesi` and `--mode sesi-dark` run the same suite under the second
-  // brand (test:sesi), to check that every component keeps its contrast.
+  // `--mode <brand>` and `--mode <brand>-dark` run the same suite under
+  // another brand (test:sesi, test:syncflow-s1), to check that every
+  // component keeps its contrast.
   initialGlobals: {
     mode: import.meta.env.MODE.endsWith("dark") ? "dark" : "light",
     direction: import.meta.env.MODE === "rtl" ? "rtl" : "ltr",
-    brand: import.meta.env.MODE.startsWith("sesi") ? "sesi" : "brainz",
+    brand: brandFromMode(import.meta.env.MODE),
   },
   decorators: [withSurface],
   parameters: {

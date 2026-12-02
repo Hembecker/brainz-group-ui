@@ -170,6 +170,7 @@ Os scripts abaixo estão nos `package.json` do monorepo. Rode-os da raiz, com `n
       <tr><td><code>npm.cmd run test</code></td><td>Cada story vira um teste no Chromium, com o axe como erro: qualquer violação reprova. Roda três vezes: claro, escuro e RTL.</td></tr>
       <tr><td><code>npm.cmd run test:light -w @workspace/storybook</code></td><td>Só o modo claro. Há também <code>test:dark</code> e <code>test:rtl</code>.</td></tr>
       <tr><td><code>npm.cmd run test:sesi -w @workspace/storybook</code></td><td>A mesma bateria com a marca SESI, no claro e no escuro, para conferir que todo componente mantém o contraste com outra marca.</td></tr>
+      <tr><td><code>npm.cmd run test:syncflow-s1 -w @workspace/storybook</code></td><td>A mesma bateria com a marca SyncFlow S1, no claro e no escuro.</td></tr>
       <tr><td><code>npm.cmd run typecheck</code></td><td>TypeScript em todos os pacotes: <code>packages/ui</code>, <code>apps/storybook</code> e <code>apps/web</code> (este pelo <code>tsconfig.app.json</code>, porque o <code>tsconfig.json</code> dele só tem referências).</td></tr>
       <tr><td><code>npm.cmd run lint</code></td><td>ESLint em todos os pacotes.</td></tr>
       <tr><td><code>npm.cmd run format</code></td><td>Prettier em todo o repositório (menos o MDX), com a ordenação das classes do Tailwind. Escreve nos arquivos.</td></tr>
@@ -187,7 +188,7 @@ Toda marca precisa cumprir o contrato anotado na camada de marca do `packages/ui
 
 A conferência tem duas partes:
 
-1. **Texto:** o axe mede o contraste de todo texto das stories. O `npm.cmd run test` confere a marca padrão e o `test:sesi` confere o SESI.
+1. **Texto:** o axe mede o contraste de todo texto das stories. O `npm.cmd run test` confere a marca padrão, o `test:sesi` confere o SESI e o `test:syncflow-s1` confere o SyncFlow S1.
 2. **O que não é texto:** o axe não mede anel de foco, gráficos nem limites de controles. Esses números são conferidos à mão, contra a lista do contrato, sempre que um valor de marca muda, e ficam anotados no comentário do bloco da marca.
 
 Não há um script que confira o contrato inteiro de forma automática.
@@ -201,7 +202,7 @@ Para mexer num componente com um assistente:
 3. o comentário do topo do componente em `packages/ui/src/components/`, com as decisões que precisam ser mantidas;
 4. a mudança, usando só papéis semânticos (`bg-primary`, `text-muted-foreground`…), nunca a paleta `--bb-*` nem cores fixas;
 5. `npm.cmd run typecheck` e `npm.cmd run lint`;
-6. `npm.cmd run test` e, quando a mudança mexe em cores, `npm.cmd run test:sesi -w @workspace/storybook`;
+6. `npm.cmd run test` e, quando a mudança mexe em cores, `npm.cmd run test:sesi -w @workspace/storybook` e `npm.cmd run test:syncflow-s1 -w @workspace/storybook`;
 7. a página no Storybook, só com o teclado, nos dois modos.
 
 ## Não suportado aqui

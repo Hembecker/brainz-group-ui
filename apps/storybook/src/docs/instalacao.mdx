@@ -257,18 +257,22 @@ E o `src/App.tsx`, com um componente, um bloco e o hook da marca:
   language="tsx"
   dark
   code={`import { LoginPage } from "@workspace/ui/blocks/login"
+import { brandList } from "@workspace/ui/brand/brands"
 import { setBrand, useBrand } from "@workspace/ui/brand/use-brand"
 import { Button } from "@workspace/ui/components/button"
 
 export function App() {
   const brand = useBrand()
+  // A próxima marca do registro (Brainz Group, SESI, SyncFlow S1…)
+  const next =
+    brandList[(brandList.findIndex((item) => item.id === brand.id) + 1) % brandList.length]
 
   return (
     <>
       <div className="flex justify-end p-4">
         <Button
           variant="outline"
-          onClick={() => setBrand(brand.id === "brainz" ? "sesi" : "brainz")}
+          onClick={() => setBrand(next.id)}
         >
           Trocar a marca (atual: {brand.name})
         </Button>
@@ -327,6 +331,13 @@ O `globals.css` já tem os tokens de todas as marcas. O app só diz qual vale, n
         </td>
         <td>Tokens oficiais do SI Design System (cores, neutros, raio e fundo da página).</td>
       </tr>
+      <tr>
+        <td>SyncFlow S1</td>
+        <td>
+          <code>syncflow-s1</code>
+        </td>
+        <td>Verde do S1 sobre os neutros Olive do preset shadcn <code>b6tOz1yMq</code>, com o fundo, a barra lateral e o raio do SyncFlow S1.</td>
+      </tr>
     </tbody>
   </table>
 </ScrollTable>
@@ -346,7 +357,7 @@ O `globals.css` já tem os tokens de todas as marcas. O app só diz qual vale, n
   dark
   code={`import { setBrand } from "@workspace/ui/brand/use-brand"
 
-setBrand("sesi")   // ou "brainz"`}
+setBrand("sesi")   // ou "brainz", ou "syncflow-s1"`}
 />
 
 **O modo** é a classe `dark` no `<html>`. O `ThemeProvider` copiado no passo 2 põe a classe sozinho, seguindo o sistema operacional. Os detalhes de cada um estão em [Modo escuro](#modo-escuro) e [Marca](#marca); a página [Temas](?path=/docs/temas--docs) mostra os tokens de cada marca e como adicionar uma nova.
@@ -482,7 +493,7 @@ Sem o `ThemeProvider`, basta pôr e tirar a classe: `document.documentElement.cl
 
 ## Marca
 
-A marca ativa é o atributo `data-brand` no `<html>`: `brainz` (a Brainz Group, padrão também sem o atributo) ou `sesi` (tokens e logo oficiais do SI Design System). As cores e a fonte trocam pelo CSS; os blocos leem o logo pelo `useBrand()`.
+A marca ativa é o atributo `data-brand` no `<html>`: `brainz` (a Brainz Group, padrão também sem o atributo), `sesi` (tokens e logo oficiais do SI Design System) ou `syncflow-s1` (o tema do SyncFlow no módulo S1). As cores e a fonte trocam pelo CSS; os blocos leem o logo pelo `useBrand()`.
 
 <Source
   language="tsx"

@@ -13,7 +13,8 @@
     "test:light": "vitest --project=storybook --run",
     "test:dark": "vitest --project=storybook --run --mode dark",
     "test:rtl": "vitest --project=storybook --run --mode rtl",
-    "test:sesi": "vitest --project=storybook --run --mode sesi && vitest --project=storybook --run --mode sesi-dark"
+    "test:sesi": "vitest --project=storybook --run --mode sesi && vitest --project=storybook --run --mode sesi-dark",
+    "test:syncflow-s1": "vitest --project=storybook --run --mode syncflow-s1 && vitest --project=storybook --run --mode syncflow-s1-dark"
   },
   "dependencies": {
     "@workspace/ui": "*",

@@ -159,9 +159,9 @@ export function GradientSwatch() {
       <p className="text-sm text-muted-foreground">
         <code className="font-mono">--bb-gradient</code>, de cima para baixo: na
         Brainz Group, o gradiente do logo (Primária 500 → #305BA3, o fim do
-        gradiente no SVG oficial); no SESI, Primária 500 (Pure) → 700.
-        Decorativo (não carrega texto); disponível para fundos, sem uso nos
-        componentes.
+        gradiente no SVG oficial); no SESI, Primária 500 (Pure) → 700; no
+        SyncFlow S1, S1 500 → 900, como o símbolo do módulo. Decorativo (não
+        carrega texto); disponível para fundos, sem uso nos componentes.
       </p>
     </DocsSurface>
   )

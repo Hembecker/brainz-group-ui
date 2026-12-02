@@ -311,7 +311,8 @@ export function TextRolesSpecimen() {
         </p>
         <code className="font-mono text-xs text-muted-foreground">
           Texto de apoio: text-sm text-muted-foreground (claro: 7,4:1 na Brainz
-          Group, 5,9:1 no SESI; escuro: 8,1:1)
+          Group, 5,9:1 no SESI, 6,9:1 no SyncFlow S1; escuro: 8,1:1 na Brainz e
+          no SESI, 8,4:1 no SyncFlow S1)
         </code>
       </div>
       <div className="grid gap-1">

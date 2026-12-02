@@ -6,7 +6,8 @@
  * link, chart e sidebar-primary) vêm da escala Primária da marca (--bb-*), no
  * lugar do azul do Tailwind. Cada marca tem uma cor só. Os ajustes de
  * acessibilidade escolhidos pelo usuário estão marcados com "A11Y".
- * Desde 2026-11-15, a marca é trocável: veja a "Camada de marca" abaixo.
+ * Desde 2026-11-15, a marca é trocável: veja a "Camada de marca" abaixo
+ * (Brainz Group, SESI e, desde 2026-12-02, SyncFlow S1).
  *
  * Convenção do shadcn (https://ui.shadcn.com/docs/theming): cada superfície
  * tem um par <papel> + <papel>-foreground (o texto e os ícones sobre ela).
@@ -120,6 +121,12 @@
  * Secundária. O papel `secondary` (Button e Badge secondary) é um tom claro da
  * própria Primária. O --bb-gradient de cada marca é decorativo e fica no bloco
  * dela.
+ *
+ * Marcas instaladas: `brainz` (padrão), `sesi` e `syncflow-s1` (desde
+ * 2026-12-02). O SESI e o SyncFlow S1 têm escalas oficiais que não cumprem o
+ * contrato por passo, então os blocos de papéis deles (no fim do arquivo)
+ * sobrescrevem os papéis que falham. O SyncFlow S1 sobrescreve também os
+ * neutros (Olive, no lugar da mist), nos dois modos.
  */
 
 /* Brainz Group (padrão). Fonte: brand/paleta-primaria.png (Primária; a
@@ -422,6 +429,192 @@
   --sidebar-primary-foreground: oklch(0.148 0.004 228.8); /* 7,0:1 */
   --ring: #fcc0da; /* Highlights/300: 12,9:1 no fundo, 11,3:1 no card */
   --sidebar-ring: #fcc0da; /* 11,3:1 na sidebar */
+}
+
+/*
+ * SyncFlow S1 — tema do produto SyncFlow, módulo S1 (pedido do usuário em
+ * 2026-12-02). Camada opcional: só vale com `data-brand="syncflow-s1"` no
+ * <html>; as outras marcas não mudam.
+ * Fontes:
+ * - neutros: os Olive do preset shadcn `b6tOz1yMq` (estilo luma, base olive,
+ *   raio 0.875rem), escritos direto em oklch, como os mist da Brainz Group;
+ * - verde e ajustes: o SyncFlow S1 da Vitru (worktree syncflow-vitru-s1-standalone,
+ *   src/styles/theme.css com data-module="s1" e src/styles/vitru-theme.css),
+ *   que troca, sobre o preset, o fundo da página (olive 50 no claro, #0C0C09
+ *   no escuro), a barra lateral clara (#F4F4F0, item ativo branco) e todos os
+ *   papéis de marca pelos verdes do S1.
+ * - Uma cor só na interface, o verde do S1. O gradiente do logo do SyncFlow
+ *   (verde, ciano do S3 e azul do S5) existe só no logo; nenhum token usa o
+ *   ciano nem o azul.
+ * - A escala oficial vai de 50 a 950 e é clara (lima): não cumpre o contrato
+ *   por passo (branco na 600 dá 1,8:1). Como o SESI, o S1 sobrescreve os
+ *   papéis: ação primária na 900 com branco no claro e na 500 com texto
+ *   grafite no escuro, como no SyncFlow. O 950 (#3A5E37) entra só neste bloco
+ *   (hover e texto do secundário, como no SyncFlow); as outras marcas
+ *   continuam com nove passos. O 50 (#FBFEF8) não é usado.
+ * - Fonte Inter e vermelho de erro: os mesmos da Brainz Group (feedback não
+ *   muda com a marca).
+ * Ajustes de contraste em relação ao SyncFlow (marcados com "A11Y"):
+ * - muted-foreground do claro na olive 600, e não na 500 do preset (4,26:1 no
+ *   branco; 3,86:1 na muted);
+ * - input do claro na olive 500 (4,26:1), e não na olive 200 do preset (1,23:1),
+ *   e input do escuro a 40% (o do .dark), e não a 15%: borda de controle;
+ * - campo do claro na olive 100 (o bg-input/50 do SyncFlow fica entre a 50 e a
+ *   200): com ele o anel s1-800 do SyncFlow passa (3,28:1); no campo olive 200
+ *   cairia para 2,94:1;
+ * - anel sólido (o SyncFlow usa ring/30, como o preset): 3px no --ring, com o
+ *   afastamento de 2px pela cor do fundo, como nas outras marcas;
+ * - gráficos do claro só com verdes que passam de 3:1 no branco (800, 900 e
+ *   950) e dois neutros Olive; o SyncFlow mistura o ciano do S3 e o azul do S5
+ *   (o s5-300 tem 2,53:1 no branco). No escuro, verdes de 300 a 800 e olive 400;
+ * - destructive (vermelho de erro) igual ao das outras marcas, com o texto do
+ *   escuro na olive 950 em vez da mist 950 (6,77:1 no red 400);
+ * - borda decorativa do escuro a 8%, e não a 10% (a do .dark): a olive 800 é
+ *   mais clara que a mist 800, e a linha realçada do CodeBlock deixaria o
+ *   realce de sintaxe em 4,44:1 (escolha do usuário, 2026-12-02);
+ * - o hover e o pressed da primária e o secundário do escuro, que no SyncFlow
+ *   são color-mix com transparência, viraram hex fixos (a mistura já aplicada
+ *   sobre o fundo), porque os componentes daqui não usam opacidade.
+ */
+:root[data-brand="syncflow-s1"] {
+  --bb-primary-100: #f6fcf0;
+  --bb-primary-200: #ecf9de;
+  --bb-primary-300: #dff5c8;
+  --bb-primary-400: #cfefab;
+  --bb-primary-500: #bfe98d; /* o verde do S1 */
+  --bb-primary-600: #a6cf7d;
+  --bb-primary-700: #89b16b;
+  --bb-primary-800: #6b9157;
+  --bb-primary-900: #507646;
+  --bb-primary-950: #3a5e37; /* só no S1: hover e texto do secundário */
+
+  /* O gradiente do símbolo do S1 (o do logo do SyncFlow passa pelo ciano e
+     pelo azul, que ficam só no logo). */
+  --bb-gradient: linear-gradient(
+    180deg,
+    var(--bb-primary-500) 17%,
+    var(--bb-primary-900) 82%
+  );
+  --bb-ink: #373636; /* grafite do SyncFlow (--sf-graphite) */
+  --bb-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --radius: 0.875rem; /* o do preset luma: ~25px nos controles (× 1,8) */
+}
+
+/* SyncFlow S1 — papéis, claro. Todos os papéis neutros e de marca, para nada
+   da mist nem do azul da Brainz Group vazar. O vermelho de erro e o
+   --field-border (transparente) seguem o :root. */
+:root[data-brand="syncflow-s1"]:not(.dark) {
+  --page: oklch(0.988 0.003 106.5); /* olive 50, o fundo do SyncFlow */
+  --background: oklch(1 0 0); /* controles, cards e o afastamento do anel */
+  --foreground: oklch(0.153 0.006 107.1); /* olive 950: 18,9:1 na página */
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.153 0.006 107.1);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.153 0.006 107.1);
+  --primary: var(--bb-primary-900); /* 5,22:1 com branco; 5,05:1 na página */
+  --primary-foreground: oklch(1 0 0);
+  --primary-hover: var(--bb-primary-950); /* 7,40:1 */
+  /* color-mix(#3A5E37 82%, preto) do SyncFlow: 9,44:1 */
+  --primary-pressed: #304d2d;
+  --secondary: var(--bb-primary-200);
+  --secondary-foreground: var(--bb-primary-950); /* 6,76:1 na 200 */
+  --secondary-hover: var(--bb-primary-300); /* 6,36:1 com o texto 950 */
+  --muted: oklch(0.966 0.005 106.5); /* olive 100 */
+  /* A11Y: olive 600 no lugar da 500 do preset. 6,91:1 no branco; 6,27:1 na
+     muted; 6,68:1 na página. */
+  --muted-foreground: oklch(0.466 0.025 107.3);
+  --accent: oklch(0.966 0.005 106.5);
+  --accent-foreground: oklch(0.228 0.013 107.4); /* olive 900: 15,4:1 */
+  --border: oklch(0.93 0.007 106.5); /* olive 200: decorativa */
+  /* A11Y: olive 500 no lugar da 200 do preset: borda de controle, 4,26:1. */
+  --input: oklch(0.58 0.031 107.3);
+  /* A11Y: o limite do campo tem 1,10:1 no branco (como o da Brainz Group);
+     texto 17,8:1, placeholder 6,27:1. */
+  --field: oklch(0.966 0.005 106.5); /* olive 100 */
+  /* O --focus do SyncFlow: 3,61:1 no branco, 3,49:1 na página, 3,28:1 no
+     campo, na muted e na sidebar. */
+  --ring: var(--bb-primary-800);
+  --link: var(--bb-primary-900); /* 5,05:1 na página; 4,74:1 na muted */
+  --link-hover: var(--bb-primary-950); /* 7,40:1 */
+  /* Gráficos no branco: 3,61 / 5,22 / 7,40 / 4,26 / 9,41. */
+  --chart-1: var(--bb-primary-800);
+  --chart-2: var(--bb-primary-900);
+  --chart-3: var(--bb-primary-950);
+  --chart-4: oklch(0.58 0.031 107.3); /* olive 500 */
+  --chart-5: oklch(0.394 0.023 107.4); /* olive 700 */
+  /* Barra lateral do SyncFlow: um pouco mais escura que a página, com o item
+     ativo branco. */
+  --sidebar: #f4f4f0; /* texto 17,8:1 */
+  --sidebar-foreground: oklch(0.153 0.006 107.1);
+  --sidebar-primary: var(--bb-primary-900); /* 5,22:1 com branco */
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-accent-foreground: oklch(0.228 0.013 107.4); /* 16,9:1 */
+  --sidebar-border: oklch(0.93 0.007 106.5);
+  --sidebar-ring: var(
+    --bb-primary-800
+  ); /* 3,28:1 na sidebar; 3,61:1 no item ativo */
+}
+
+/* SyncFlow S1 — papéis, escuro. Neutros Olive do preset, com o fundo #0C0C09
+   do SyncFlow. O input (branco a 40%, A11Y) e a borda da barra lateral
+   (branco a 10%) seguem o .dark. O segundo seletor cobre um `.dark` num
+   elemento interno. */
+:root[data-brand="syncflow-s1"].dark,
+:root[data-brand="syncflow-s1"] .dark {
+  --background: #0c0c09; /* o fundo escuro do SyncFlow */
+  --page: var(--background);
+  --foreground: oklch(0.988 0.003 106.5); /* olive 50: 18,9:1 no fundo */
+  --card: oklch(0.228 0.013 107.4); /* olive 900 */
+  --card-foreground: oklch(0.988 0.003 106.5); /* 16,4:1 */
+  --popover: oklch(0.228 0.013 107.4);
+  --popover-foreground: oklch(0.988 0.003 106.5);
+  /* Verde do S1 com texto grafite, como no SyncFlow: 8,75:1; o preenchimento
+     tem 14,2:1 no fundo, 12,3:1 no card e 10,4:1 na muted/campo. */
+  --primary: var(--bb-primary-500);
+  --primary-foreground: #373636; /* grafite do SyncFlow */
+  --primary-hover: var(--bb-primary-400); /* 9,51:1 */
+  --primary-pressed: var(--bb-primary-300); /* 10,34:1 */
+  /* O secundário do SyncFlow é o verde 500 a 22% sobre o fundo; aqui a
+     mistura já aplicada. Texto 300: 9,82:1 (7,10:1 no hover, a 32%). */
+  --secondary: #333d26;
+  --secondary-foreground: var(--bb-primary-300);
+  --secondary-hover: #455333;
+  --muted: oklch(0.286 0.016 107.4); /* olive 800 */
+  --muted-foreground: oklch(
+    0.737 0.021 106.9
+  ); /* olive 400: 8,43:1 no fundo; 6,14:1 na muted */
+  --accent: oklch(0.286 0.016 107.4);
+  --accent-foreground: oklch(0.988 0.003 106.5); /* 13,8:1 */
+  /* A11Y: branco a 8%, e não a 10% do .dark. A olive 800 é mais clara que a
+     mist 800, e a linha realçada do CodeBlock (bg-border sobre a muted) com
+     10% deixava o realce de sintaxe em 4,44:1; com 8%, 4,75:1 ou mais. A
+     linha continua distinta da muted (1,28:1) e a borda segue decorativa
+     (1,19:1 no fundo). */
+  --border: oklch(1 0 0 / 8%);
+  /* A11Y: limite do campo 1,19:1 no card (como o da Brainz Group); texto
+     13,8:1, placeholder 6,14:1. */
+  --field: oklch(0.286 0.016 107.4); /* olive 800 */
+  /* 14,2:1 no fundo, 12,3:1 no card. É a cor da primária: o afastamento de
+     2px pela cor do fundo separa os dois. */
+  --ring: var(--bb-primary-500);
+  --link: var(--bb-primary-400); /* 15,5:1 no fundo; 11,3:1 na muted */
+  --link-hover: var(--bb-primary-300); /* 14,6:1 no card */
+  /* Gráficos no fundo: 14,2 / 16,8 / 8,0 / 5,4 / 8,4. */
+  --chart-1: var(--bb-primary-500);
+  --chart-2: var(--bb-primary-300);
+  --chart-3: var(--bb-primary-700);
+  --chart-4: var(--bb-primary-800);
+  --chart-5: oklch(0.737 0.021 106.9); /* olive 400 */
+  --sidebar: oklch(0.228 0.013 107.4);
+  --sidebar-foreground: oklch(0.988 0.003 106.5);
+  --sidebar-primary: var(--bb-primary-500);
+  --sidebar-primary-foreground: #373636; /* 8,75:1 */
+  --sidebar-accent: oklch(0.286 0.016 107.4);
+  --sidebar-accent-foreground: oklch(0.988 0.003 106.5);
+  --sidebar-ring: var(--bb-primary-500); /* 12,3:1 na sidebar */
+  /* Texto no vermelho de erro: olive 950 no lugar da mist 950. 6,77:1. */
+  --destructive-foreground: oklch(0.153 0.006 107.1);
 }
 
 @layer base {

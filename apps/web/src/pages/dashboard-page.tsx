@@ -3,7 +3,7 @@ import { MoonIcon, PaletteIcon } from "lucide-react"
 
 import { authLinkClassName } from "@workspace/ui/blocks/auth-layout"
 import { DashboardLayout } from "@workspace/ui/blocks/dashboard"
-import { brands } from "@workspace/ui/brand/brands"
+import { brandList } from "@workspace/ui/brand/brands"
 import { setBrand, useBrandId } from "@workspace/ui/brand/use-brand"
 import { Button } from "@workspace/ui/components/button"
 import {
@@ -43,7 +43,9 @@ function CloseMobileSidebarOnNavigate({ path }: { path: string }) {
 function DemoControls() {
   const { setTheme } = useTheme()
   const brandId = useBrandId()
-  const nextBrand = brandId === "brainz" ? brands.sesi : brands.brainz
+  // Cycles through every registered brand (Brainz Group, SESI, SyncFlow S1).
+  const current = brandList.findIndex((brand) => brand.id === brandId)
+  const nextBrand = brandList[(current + 1) % brandList.length]
 
   return (
     <div className="flex flex-wrap items-center gap-2">

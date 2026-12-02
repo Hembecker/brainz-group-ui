@@ -1,0 +1,488 @@
+{
+  "syncflow-s1": {
+    "$description": "Brainz Group UI — marca SyncFlow S1 (data-brand=\"syncflow-s1\"). Gerado de packages/ui/src/styles/globals.css e conferido contra o CSS computado no navegador.",
+    "primitive": {
+      "$description": "Primitivas do SyncFlow S1. Os componentes nunca usam estas cores direto; usam os papéis semânticos (light e dark).",
+      "$type": "color",
+      "s1": {
+        "50": {
+          "$value": "#fbfef8",
+          "$description": "Escala oficial; não usado nos papéis."
+        },
+        "100": {
+          "$value": "#f6fcf0",
+          "$description": "CSS: --bb-primary-100."
+        },
+        "200": {
+          "$value": "#ecf9de",
+          "$description": "CSS: --bb-primary-200."
+        },
+        "300": {
+          "$value": "#dff5c8",
+          "$description": "CSS: --bb-primary-300."
+        },
+        "400": {
+          "$value": "#cfefab",
+          "$description": "CSS: --bb-primary-400."
+        },
+        "500": {
+          "$value": "#bfe98d",
+          "$description": "O verde do S1 (cor da marca). CSS: --bb-primary-500."
+        },
+        "600": {
+          "$value": "#a6cf7d",
+          "$description": "CSS: --bb-primary-600."
+        },
+        "700": {
+          "$value": "#89b16b",
+          "$description": "CSS: --bb-primary-700."
+        },
+        "800": {
+          "$value": "#6b9157",
+          "$description": "CSS: --bb-primary-800."
+        },
+        "900": {
+          "$value": "#507646",
+          "$description": "CSS: --bb-primary-900."
+        },
+        "950": {
+          "$value": "#3a5e37",
+          "$description": "Só no S1 (hover e texto do secundário). CSS: --bb-primary-950."
+        }
+      },
+      "olive": {
+        "50": {
+          "$value": "#fbfbf9",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.988 0.003 106.5)."
+        },
+        "100": {
+          "$value": "#f4f4f0",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.966 0.005 106.5)."
+        },
+        "200": {
+          "$value": "#e8e8e3",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.93 0.007 106.5)."
+        },
+        "300": {
+          "$value": "#d8d8d0",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.88 0.011 106.6)."
+        },
+        "400": {
+          "$value": "#abab9c",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.737 0.021 106.9)."
+        },
+        "500": {
+          "$value": "#7c7c67",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.58 0.031 107.3)."
+        },
+        "600": {
+          "$value": "#5b5b4b",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.466 0.025 107.3)."
+        },
+        "700": {
+          "$value": "#474739",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.394 0.023 107.4)."
+        },
+        "800": {
+          "$value": "#2b2b22",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.286 0.016 107.4)."
+        },
+        "900": {
+          "$value": "#1d1d16",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.228 0.013 107.4)."
+        },
+        "950": {
+          "$value": "#0c0c09",
+          "$description": "Neutro Olive do preset shadcn b6tOz1yMq: oklch(0.153 0.006 107.1)."
+        }
+      },
+      "extra": {
+        "graphite": {
+          "$value": "#373636",
+          "$description": "Grafite do SyncFlow (--sf-graphite): tinta do logo e texto sobre a primária no escuro. CSS: --bb-ink."
+        },
+        "white": {
+          "$value": "#ffffff",
+          "$description": "Branco."
+        },
+        "dark-background": {
+          "$value": "#0c0c09",
+          "$description": "Fundo escuro do SyncFlow S1 (vitru-theme.css)."
+        },
+        "light-sidebar": {
+          "$value": "#f4f4f0",
+          "$description": "Barra lateral clara do SyncFlow S1 (vitru-theme.css)."
+        },
+        "primary-pressed-light": {
+          "$value": "#304d2d",
+          "$description": "color-mix(in srgb, S1 950 82%, black) do SyncFlow, já aplicado."
+        },
+        "secondary-dark": {
+          "$value": "#333d26",
+          "$description": "S1 500 a 22% sobre o fundo escuro (o --brand-muted do SyncFlow), já misturado."
+        },
+        "secondary-hover-dark": {
+          "$value": "#455333",
+          "$description": "S1 500 a 32% sobre o fundo escuro."
+        },
+        "white-8": {
+          "$value": "#ffffff14",
+          "$description": "Branco a 8%: borda decorativa do escuro (A11Y: as outras marcas usam 10%; na olive 800 o realce de sintaxe do CodeBlock cairia para 4,44:1)."
+        },
+        "white-10": {
+          "$value": "#ffffff1a",
+          "$description": "Branco a 10%: borda da barra lateral no escuro (igual às outras marcas)."
+        },
+        "white-40": {
+          "$value": "#ffffff66",
+          "$description": "Branco a 40%: borda de controle do escuro (A11Y, igual às outras marcas)."
+        },
+        "destructive-light": {
+          "$value": "#e7000b",
+          "$description": "Vermelho de erro (red 600), o mesmo das outras marcas."
+        },
+        "destructive-hover-light": {
+          "$value": "#c10007",
+          "$description": "red 700, o mesmo das outras marcas."
+        },
+        "destructive-dark": {
+          "$value": "#ff6467",
+          "$description": "red 400, o mesmo das outras marcas."
+        },
+        "destructive-hover-dark": {
+          "$value": "#ffa2a2",
+          "$description": "red 300, o mesmo das outras marcas."
+        }
+      }
+    },
+    "semantic": {
+      "light": {
+        "$type": "color",
+        "$description": "Papéis semânticos do SyncFlow S1, modo claro. Cada nome é o papel do CSS (--<nome>).",
+        "page": {
+          "$value": "{syncflow-s1.primitive.olive.50}",
+          "$description": "Fundo da página (body, área principal, páginas de autenticação). CSS: --page."
+        },
+        "background": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Controles, cards e o afastamento do anel. CSS: --background."
+        },
+        "foreground": {
+          "$value": "{syncflow-s1.primitive.olive.950}",
+          "$description": "Texto principal: 18,9:1 na página."
+        },
+        "card": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Card."
+        },
+        "card-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.950}",
+          "$description": "Texto no card."
+        },
+        "popover": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Popover e menus."
+        },
+        "popover-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.950}",
+          "$description": "Texto no popover."
+        },
+        "primary": {
+          "$value": "{syncflow-s1.primitive.s1.900}",
+          "$description": "Ação primária: 5,22:1 com branco."
+        },
+        "primary-foreground": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Texto na primária."
+        },
+        "primary-hover": {
+          "$value": "{syncflow-s1.primitive.s1.950}",
+          "$description": "7,40:1 com branco."
+        },
+        "primary-pressed": {
+          "$value": "{syncflow-s1.primitive.extra.primary-pressed-light}",
+          "$description": "9,44:1 com branco."
+        },
+        "secondary": {
+          "$value": "{syncflow-s1.primitive.s1.200}",
+          "$description": "Superfície secundária."
+        },
+        "secondary-foreground": {
+          "$value": "{syncflow-s1.primitive.s1.950}",
+          "$description": "6,76:1 na secondary."
+        },
+        "secondary-hover": {
+          "$value": "{syncflow-s1.primitive.s1.300}",
+          "$description": "6,36:1 com o texto."
+        },
+        "muted": {
+          "$value": "{syncflow-s1.primitive.olive.100}",
+          "$description": "Superfície discreta."
+        },
+        "muted-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.600}",
+          "$description": "A11Y: olive 600 (a 500 do preset dá 4,26:1). 6,91:1 no branco."
+        },
+        "accent": {
+          "$value": "{syncflow-s1.primitive.olive.100}",
+          "$description": "Hover de itens."
+        },
+        "accent-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.900}",
+          "$description": "15,4:1."
+        },
+        "destructive": {
+          "$value": "{syncflow-s1.primitive.extra.destructive-light}",
+          "$description": "Vermelho de erro, igual às outras marcas."
+        },
+        "destructive-hover": {
+          "$value": "{syncflow-s1.primitive.extra.destructive-hover-light}",
+          "$description": "Igual às outras marcas."
+        },
+        "destructive-foreground": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Igual às outras marcas."
+        },
+        "border": {
+          "$value": "{syncflow-s1.primitive.olive.200}",
+          "$description": "Borda decorativa."
+        },
+        "input": {
+          "$value": "{syncflow-s1.primitive.olive.500}",
+          "$description": "A11Y: borda de controle, 4,26:1 (a olive 200 do preset dá 1,23:1)."
+        },
+        "field": {
+          "$value": "{syncflow-s1.primitive.olive.100}",
+          "$description": "Fundo do campo (sem borda). Com ele o anel S1 800 passa: 3,28:1."
+        },
+        "ring": {
+          "$value": "{syncflow-s1.primitive.s1.800}",
+          "$description": "Anel de foco sólido: 3,61:1 no branco, 3,28:1 no campo."
+        },
+        "link": {
+          "$value": "{syncflow-s1.primitive.s1.900}",
+          "$description": "5,05:1 na página."
+        },
+        "link-hover": {
+          "$value": "{syncflow-s1.primitive.s1.950}",
+          "$description": "7,40:1."
+        },
+        "chart-1": {
+          "$value": "{syncflow-s1.primitive.s1.800}",
+          "$description": "3,61:1 no branco."
+        },
+        "chart-2": {
+          "$value": "{syncflow-s1.primitive.s1.900}",
+          "$description": "5,22:1."
+        },
+        "chart-3": {
+          "$value": "{syncflow-s1.primitive.s1.950}",
+          "$description": "7,40:1."
+        },
+        "chart-4": {
+          "$value": "{syncflow-s1.primitive.olive.500}",
+          "$description": "4,26:1."
+        },
+        "chart-5": {
+          "$value": "{syncflow-s1.primitive.olive.700}",
+          "$description": "9,41:1."
+        },
+        "sidebar": {
+          "$value": "{syncflow-s1.primitive.extra.light-sidebar}",
+          "$description": "Barra lateral."
+        },
+        "sidebar-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.950}",
+          "$description": "17,8:1."
+        },
+        "sidebar-primary": {
+          "$value": "{syncflow-s1.primitive.s1.900}",
+          "$description": "5,22:1 com branco."
+        },
+        "sidebar-primary-foreground": {
+          "$value": "{syncflow-s1.primitive.extra.white}"
+        },
+        "sidebar-accent": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Item ativo da barra lateral."
+        },
+        "sidebar-accent-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.900}",
+          "$description": "16,9:1."
+        },
+        "sidebar-border": {
+          "$value": "{syncflow-s1.primitive.olive.200}"
+        },
+        "sidebar-ring": {
+          "$value": "{syncflow-s1.primitive.s1.800}",
+          "$description": "3,28:1 na barra lateral."
+        }
+      },
+      "dark": {
+        "$type": "color",
+        "$description": "Papéis semânticos do SyncFlow S1, modo escuro. Cada nome é o papel do CSS (--<nome>).",
+        "page": {
+          "$value": "{syncflow-s1.primitive.extra.dark-background}",
+          "$description": "Fundo da página."
+        },
+        "background": {
+          "$value": "{syncflow-s1.primitive.extra.dark-background}",
+          "$description": "Fundo."
+        },
+        "foreground": {
+          "$value": "{syncflow-s1.primitive.olive.50}",
+          "$description": "18,9:1 no fundo."
+        },
+        "card": {
+          "$value": "{syncflow-s1.primitive.olive.900}"
+        },
+        "card-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.50}",
+          "$description": "16,4:1."
+        },
+        "popover": {
+          "$value": "{syncflow-s1.primitive.olive.900}"
+        },
+        "popover-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.50}"
+        },
+        "primary": {
+          "$value": "{syncflow-s1.primitive.s1.500}",
+          "$description": "Verde do S1; 14,2:1 no fundo, 12,3:1 no card."
+        },
+        "primary-foreground": {
+          "$value": "{syncflow-s1.primitive.extra.graphite}",
+          "$description": "8,75:1."
+        },
+        "primary-hover": {
+          "$value": "{syncflow-s1.primitive.s1.400}",
+          "$description": "9,51:1 com o grafite."
+        },
+        "primary-pressed": {
+          "$value": "{syncflow-s1.primitive.s1.300}",
+          "$description": "10,34:1."
+        },
+        "secondary": {
+          "$value": "{syncflow-s1.primitive.extra.secondary-dark}"
+        },
+        "secondary-foreground": {
+          "$value": "{syncflow-s1.primitive.s1.300}",
+          "$description": "9,82:1."
+        },
+        "secondary-hover": {
+          "$value": "{syncflow-s1.primitive.extra.secondary-hover-dark}",
+          "$description": "7,10:1 com o texto."
+        },
+        "muted": {
+          "$value": "{syncflow-s1.primitive.olive.800}"
+        },
+        "muted-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.400}",
+          "$description": "8,43:1 no fundo; 6,14:1 na muted."
+        },
+        "accent": {
+          "$value": "{syncflow-s1.primitive.olive.800}"
+        },
+        "accent-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.50}",
+          "$description": "13,8:1."
+        },
+        "destructive": {
+          "$value": "{syncflow-s1.primitive.extra.destructive-dark}",
+          "$description": "Igual às outras marcas."
+        },
+        "destructive-hover": {
+          "$value": "{syncflow-s1.primitive.extra.destructive-hover-dark}",
+          "$description": "Igual às outras marcas."
+        },
+        "destructive-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.950}",
+          "$description": "Olive 950 no lugar da mist 950: 6,77:1."
+        },
+        "border": {
+          "$value": "{syncflow-s1.primitive.extra.white-8}",
+          "$description": "A11Y: branco a 8% (10% nas outras marcas); linha realçada do CodeBlock com 4,75:1 ou mais."
+        },
+        "input": {
+          "$value": "{syncflow-s1.primitive.extra.white-40}",
+          "$description": "A11Y: 3,79:1."
+        },
+        "field": {
+          "$value": "{syncflow-s1.primitive.olive.800}",
+          "$description": "Fundo do campo."
+        },
+        "ring": {
+          "$value": "{syncflow-s1.primitive.s1.500}",
+          "$description": "14,2:1 no fundo, 12,3:1 no card."
+        },
+        "link": {
+          "$value": "{syncflow-s1.primitive.s1.400}",
+          "$description": "15,5:1 no fundo."
+        },
+        "link-hover": {
+          "$value": "{syncflow-s1.primitive.s1.300}"
+        },
+        "chart-1": {
+          "$value": "{syncflow-s1.primitive.s1.500}",
+          "$description": "14,2:1 no fundo."
+        },
+        "chart-2": {
+          "$value": "{syncflow-s1.primitive.s1.300}",
+          "$description": "16,8:1."
+        },
+        "chart-3": {
+          "$value": "{syncflow-s1.primitive.s1.700}",
+          "$description": "8,0:1."
+        },
+        "chart-4": {
+          "$value": "{syncflow-s1.primitive.s1.800}",
+          "$description": "5,4:1."
+        },
+        "chart-5": {
+          "$value": "{syncflow-s1.primitive.olive.400}",
+          "$description": "8,4:1."
+        },
+        "sidebar": {
+          "$value": "{syncflow-s1.primitive.olive.900}"
+        },
+        "sidebar-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.50}"
+        },
+        "sidebar-primary": {
+          "$value": "{syncflow-s1.primitive.s1.500}"
+        },
+        "sidebar-primary-foreground": {
+          "$value": "{syncflow-s1.primitive.extra.graphite}",
+          "$description": "8,75:1."
+        },
+        "sidebar-accent": {
+          "$value": "{syncflow-s1.primitive.olive.800}"
+        },
+        "sidebar-accent-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.50}"
+        },
+        "sidebar-border": {
+          "$value": "{syncflow-s1.primitive.extra.white-10}"
+        },
+        "sidebar-ring": {
+          "$value": "{syncflow-s1.primitive.s1.500}",
+          "$description": "12,3:1 na barra lateral."
+        }
+      }
+    },
+    "dimension": {
+      "$type": "dimension",
+      "radius": {
+        "$value": "0.875rem",
+        "$description": "--radius do S1 (preset luma). Controles: × 1,8 (~25px); Card: min(× 2,6, 24px)."
+      }
+    },
+    "typography": {
+      "font-sans": {
+        "$type": "fontFamily",
+        "$value": "Inter Variable",
+        "$description": "Inter, a mesma das outras marcas (--bb-font-sans)."
+      }
+    }
+  }
+}

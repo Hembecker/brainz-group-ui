@@ -24,6 +24,11 @@ import {
 } from "lucide-react"
 
 import { DashboardLayout } from "@workspace/ui/blocks/dashboard"
+import {
+  brands,
+  defaultBrandId,
+  type BrandId,
+} from "@workspace/ui/brand/brands"
 import { Button } from "@workspace/ui/components/button"
 import {
   Card,
@@ -122,11 +127,15 @@ function rotacao(elemento: HTMLElement) {
   return getComputedStyle(elemento.querySelector("svg") as SVGElement).rotate
 }
 
-// The name of the active brand (the Marca toolbar, or `--mode sesi`).
+// The name of the active brand (the Marca toolbar, or `--mode <brand>`),
+// read from the registry so every brand works.
 function marcaAtiva() {
-  return document.documentElement.getAttribute("data-brand") === "sesi"
-    ? /SESI/
-    : /Brainz Group/
+  const id = document.documentElement.getAttribute("data-brand")
+  const brand =
+    id && Object.hasOwn(brands, id)
+      ? brands[id as BrandId]
+      : brands[defaultBrandId]
+  return new RegExp(brand.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
 }
 
 // Opens a menu from its trigger, closes it with Escape (the focus goes back
