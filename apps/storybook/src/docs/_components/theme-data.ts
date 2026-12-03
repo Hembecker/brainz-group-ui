@@ -91,12 +91,17 @@ export const brandPrimitives: Record<BrandId, BrandPrimitives> = {
   },
 }
 
-/** Qual passo da escala cada papel de marca usa, no claro e no escuro. */
+/**
+ * Qual valor cada papel usa, no claro e no escuro. `token` pode ser uma
+ * lista (um por linha na tabela); `dark` fica de fora numa marca sem modo
+ * escuro (SESI); `group` abre um subtítulo na tabela.
+ */
 export interface RoleMapping {
-  token: string
+  token: string | string[]
   light: string
-  dark: string
+  dark?: string
   usage: string
+  group?: string
 }
 
 export const brandRoleMap: RoleMapping[] = [
@@ -179,111 +184,105 @@ export const brandRoleMap: RoleMapping[] = [
 
 /**
  * Papéis que o SESI sobrescreve no bloco dele (globals.css, "SESI — papéis").
- * Os demais seguem as tabelas acima. "—" = igual à Brainz Group.
+ * Só o claro: o SI Design System não tem modo escuro. Os demais papéis seguem
+ * as tabelas da Brainz Group.
  */
 export const sesiRoleOverrides: RoleMapping[] = [
   {
-    token: "--primary / --sidebar-primary",
+    group: "Ação e foco",
+    token: ["--primary", "--sidebar-primary"],
     light: "Primária 700, texto branco",
-    dark: "Primária 500 (Pure), texto mist 950",
-    usage:
-      "No claro, branco na Pure dá 2,8:1 e na 600 3,96:1; na 700, 6,17:1. No escuro, a 700 teria só 2,82:1 no card (Checkbox, Switch, dia do Calendar); a Pure com texto escuro dá 7,0:1 de texto e 6,17:1 no card.",
+    usage: "Branco na Pure (500) dá 2,8:1 e na 600, 3,96:1; na 700, 6,17:1.",
   },
   {
-    token: "--primary-hover / --primary-pressed",
+    group: "Ação e foco",
+    token: ["--primary-hover", "--primary-pressed"],
     light: "Primária 800 / 900",
-    dark: "Primária 400 / 600",
-    usage:
-      "No claro, 8,46:1 e 10,52:1 com branco; no escuro, 9,2:1 e 4,98:1 com o texto mist 950.",
+    usage: "8,46:1 e 10,52:1 com branco.",
   },
   {
-    token: "--primary-foreground / --sidebar-primary-foreground",
-    light: "—",
-    dark: "mist 950",
-    usage:
-      "Texto escuro sobre a Pure, como o --destructive-foreground do escuro.",
-  },
-  {
-    token: "--ring / --sidebar-ring",
+    group: "Ação e foco",
+    token: ["--ring", "--sidebar-ring"],
     light: "rosa Highlights/600 (#CA588A)",
-    dark: "rosa Highlights/300 (#FCC0DA)",
     usage:
-      "Rosa, como o foco do SI DS (o #F673AD oficial tem 2,63:1). No claro, 3,92:1 na página e 3,98:1 no card; no escuro, 12,9:1 no fundo e 11,3:1 no card.",
+      "Rosa, como o foco do SI DS, num tom que passa: 3,92:1 na página e 3,98:1 no card (o #F673AD oficial tem 2,63:1).",
   },
   {
-    token: "--link / --link-hover",
+    group: "Ação e foco",
+    token: ["--link", "--link-hover"],
     light: "Primária 700 / 900",
-    dark: "—",
     usage: "6,17:1 e 10,52:1 no branco.",
   },
   {
-    token: "--chart-1 a --chart-5",
-    light: "Primária 600 a 900 e Neutral/600",
-    dark: "—",
-    usage:
-      "Só 600 a 900 passam de 3:1 no branco; a quinta série é o cinza #646464.",
-  },
-  {
-    token:
-      "--foreground, --card-foreground, --popover-foreground, --accent-foreground, --sidebar-foreground, --sidebar-accent-foreground",
-    light: "Neutral 900 (#262626)",
-    dark: "—",
-    usage:
-      "Texto principal: 14,9:1 na página; 15,1:1 no branco; 13,5:1 na Neutral 200.",
-  },
-  {
-    token: "--muted, --accent, --sidebar-accent",
-    light: "Neutral 200 (#F2F2F2)",
-    dark: "—",
-    usage: "Superfícies discretas.",
-  },
-  {
-    token: "--muted-foreground",
-    light: "Neutral 600 (#646464)",
-    dark: "—",
-    usage:
-      "Texto de apoio e placeholder: 5,8:1 na página; 5,9:1 no branco; 5,3:1 na muted.",
-  },
-  {
-    token: "--border, --sidebar-border",
-    light: "Neutral 300 (#DFDFDF)",
-    dark: "—",
-    usage: "Bordas decorativas (1,33:1), como no SI DS.",
-  },
-  {
-    token: "--page",
-    light: "Background/SESI/500 (#F9FFF9)",
-    dark: "—",
-    usage:
-      "Só o fundo da página (body, área principal do Dashboard, páginas do Login e do Cadastro). O --background, os cards, os diálogos e os controles continuam brancos.",
-  },
-  {
-    token: "--field / --field-border",
-    light: "branco / Neutral 300 (#DFDFDF)",
-    dark: "—",
-    usage:
-      "Campo branco com a borda oficial do SI DS: 1,33:1 no branco, abaixo dos 3:1 de um limite de campo (escolha do usuário, como o campo da Brainz).",
-  },
-  {
-    token: "--input",
-    light: "Neutral 600 (#646464)",
-    dark: "—",
-    usage:
-      "Borda de controle (Button outline, Toggle, InputOTP): 5,8:1 na página.",
-  },
-  {
-    token: "--destructive / --destructive-hover",
+    group: "Ação e foco",
+    token: ["--destructive", "--destructive-hover"],
     light: "Error 700 / 800",
-    dark: "—",
     usage:
       "A Error/Dark do SI DS (#FC4242) dá 3,5:1 com branco; a 700, 4,69:1.",
   },
   {
+    group: "Ação e foco",
+    token: "--chart-1 a --chart-5",
+    light: "Primária 600 a 900 e #646464",
+    usage:
+      "Só a 600 a 900 passam de 3:1 no branco; a quinta série é o cinza Neutral/600.",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: [
+      "--foreground",
+      "--card-foreground",
+      "--popover-foreground",
+      "--accent-foreground",
+      "--sidebar-foreground",
+      "--sidebar-accent-foreground",
+    ],
+    light: "Neutral 900 (#262626)",
+    usage: "Texto principal: 14,9:1 na página e 15,1:1 no branco.",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: "--muted-foreground",
+    light: "Neutral 600 (#646464)",
+    usage: "Texto de apoio e placeholder: 5,8:1 na página e 5,3:1 na muted.",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: ["--muted", "--accent", "--sidebar-accent"],
+    light: "Neutral 200 (#F2F2F2)",
+    usage: "Superfícies discretas.",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: ["--border", "--sidebar-border"],
+    light: "Neutral 300 (#DFDFDF)",
+    usage: "Bordas decorativas, como no SI DS (1,33:1).",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: "--input",
+    light: "Neutral 600 (#646464)",
+    usage: "Borda de controle (Button outline, Toggle, InputOTP): 5,8:1.",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: "--page",
+    light: "#F9FFF9 (Background/SESI/500)",
+    usage:
+      "Só o fundo da página. Cards, diálogos e controles continuam brancos.",
+  },
+  {
+    group: "Neutros, página e campo",
+    token: ["--field", "--field-border"],
+    light: "branco / #DFDFDF",
+    usage:
+      "O campo contornado do SI DS. A borda oficial tem 1,33:1, aceita como o limite do campo da Brainz Group.",
+  },
+  {
+    group: "Forma",
     token: "--radius",
     light: "0.1389rem",
-    dark: "0.1389rem",
-    usage:
-      "4px nos campos e nos botões (rounded-2xl); o raio é um só, então o Card fica com ~5,8px.",
+    usage: "4px nos campos e nos botões; o Card fica com ~5,8px.",
   },
 ]
 
@@ -291,112 +290,150 @@ export const sesiRoleOverrides: RoleMapping[] = [
  * Papéis que o SyncFlow S1 sobrescreve no bloco dele (globals.css,
  * "SyncFlow S1 — papéis"). Diferente do SESI, o S1 troca também todos os
  * neutros (Olive do preset b6tOz1yMq, no lugar da mist), nos dois modos.
- * "—" = igual à Brainz Group. Os contrastes vêm do script de conferência
- * registrado no comentário do globals.css.
+ * Os contrastes vêm do script de conferência registrado no globals.css.
  */
 export const syncflowRoleOverrides: RoleMapping[] = [
   {
-    token: "--primary / --sidebar-primary",
+    group: "Ação e foco",
+    token: ["--primary", "--sidebar-primary"],
     light: "S1 900 (#507646), texto branco",
-    dark: "S1 500 (#BFE98D), texto grafite #373636",
+    dark: "S1 500 (#BFE98D), texto #373636",
     usage:
-      "Como no SyncFlow S1. No claro, 5,22:1 com branco (a 600 daria 1,8:1); no escuro, 8,75:1 de texto e 12,3:1 do preenchimento no card.",
+      "A escala S1 é clara (branco na 600 dá 1,8:1). Claro: 5,22:1 com branco. Escuro: 8,75:1 de texto.",
   },
   {
-    token: "--primary-hover / --primary-pressed",
+    group: "Ação e foco",
+    token: ["--primary-hover", "--primary-pressed"],
     light: "S1 950 / #304D2D",
     dark: "S1 400 / S1 300",
-    usage:
-      "Os do SyncFlow, com a mistura de cor já aplicada (sem transparência). 7,40 e 9,44:1 com branco; 9,51 e 10,34:1 com o grafite.",
+    usage: "Os do SyncFlow, já sem transparência. Todos acima de 7:1.",
   },
   {
-    token: "--secondary / --secondary-foreground",
+    group: "Ação e foco",
+    token: ["--secondary", "--secondary-foreground"],
     light: "S1 200 / S1 950",
     dark: "#333D26 / S1 300",
-    usage:
-      "O secundário do escuro é o verde 500 a 22% sobre o fundo, como no SyncFlow, já misturado. 6,76:1 no claro e 9,82:1 no escuro.",
+    usage: "Texto 6,76:1 no claro e 9,82:1 no escuro.",
   },
   {
+    group: "Ação e foco",
     token: "--secondary-hover",
     light: "S1 300",
     dark: "#455333",
     usage: "6,36:1 e 7,10:1 com o texto do secundário.",
   },
   {
-    token: "--ring / --sidebar-ring",
+    group: "Ação e foco",
+    token: "--ring",
     light: "S1 800 (#6B9157)",
     dark: "S1 500",
     usage:
-      "O foco do SyncFlow, sólido (lá é ring/30). No claro, 3,61:1 no branco, 3,49:1 na página e 3,28:1 no campo, na muted e na barra lateral; no escuro, 14,2:1 no fundo e 12,3:1 no card.",
+      "O foco do SyncFlow, sólido (lá é ring/30). Claro: 3,28:1 na página, 3,05:1 no campo. Escuro: 12,3:1 no card.",
   },
   {
-    token: "--link / --link-hover",
+    group: "Ação e foco",
+    token: "--sidebar-ring",
+    light: "S1 900 (A11Y)",
+    dark: "S1 500",
+    usage: "No item ativo da barra, a 800 daria 2,81:1; a 900 dá 4,06:1.",
+  },
+  {
+    group: "Ação e foco",
+    token: ["--link", "--link-hover"],
     light: "S1 900 / S1 950",
     dark: "S1 400 / S1 300",
-    usage: "5,05:1 na página no claro; 15,5:1 no fundo no escuro.",
+    usage: "4,74:1 na página no claro; 15,5:1 no fundo no escuro.",
   },
   {
+    group: "Ação e foco",
+    token: ["--destructive", "--destructive-foreground"],
+    light: "red 700 (A11Y) / branco",
+    dark: "red 400 / olive 950",
+    usage:
+      "No claro, o red 600 das outras marcas tem 4,32:1 na página; o 700, 5,82:1.",
+  },
+  {
+    group: "Ação e foco",
     token: "--chart-1 a --chart-5",
-    light: "S1 800, 900, 950, olive 500, olive 700",
+    light: "S1 800, 900, 950, olive 500 e 700",
     dark: "S1 500, 300, 700, 800, olive 400",
     usage:
-      "Só verdes e neutros. O SyncFlow mistura o ciano do S3 e o azul do S5 (o s5-300 tem 2,53:1 no branco); aqui cada marca tem uma cor só. Todas as séries passam de 3:1.",
+      "Só verdes e neutros, todos acima de 3:1. O SyncFlow mistura o ciano do S3 e o azul do S5; aqui a marca tem uma cor só.",
   },
   {
-    token: "--page / --background",
-    light: "olive 50 / branco",
-    dark: "#0C0C09 / #0C0C09",
+    group: "Página, barra lateral e campo",
+    token: "--page",
+    light: "#F4F4F0",
+    dark: "#0C0C09",
     usage:
       "O fundo da página do SyncFlow. No claro, cards, diálogos e controles continuam brancos.",
   },
   {
-    token: "Neutros (texto, cards, muted, accent, borda, popover)",
-    light: "olive 950, branco, olive 100, olive 200",
-    dark: "olive 50, olive 900, olive 800, branco a 8% (A11Y)",
+    group: "Página, barra lateral e campo",
+    token: ["--sidebar", "--sidebar-accent"],
+    light: "olive 50 / olive 0.915",
+    dark: "olive 900 / olive 800",
     usage:
-      "Os Olive do preset b6tOz1yMq no lugar da mist. Texto 18,9:1 na página nos dois modos.",
+      "Barra lateral mais clara que a página, com o item ativo num tom de trilha, sem sombra.",
   },
   {
+    group: "Página, barra lateral e campo",
+    token: ["--field", "--rail"],
+    light: "#ECECE7",
+    dark: "olive 800",
+    usage:
+      "Campo preenchido e trilha das Tabs e do Skeleton: a olive 200 a 65% na página, já composta.",
+  },
+  {
+    group: "Neutros (Olive no lugar da mist)",
+    token: ["--background", "--card", "--popover"],
+    light: "branco",
+    dark: "#0C0C09 / olive 900",
+    usage: "No escuro, o fundo é o da página; cards e menus na olive 900.",
+  },
+  {
+    group: "Neutros (Olive no lugar da mist)",
+    token: "--foreground",
+    light: "olive 950",
+    dark: "olive 50",
+    usage: "17,8:1 na página no claro; 18,9:1 no escuro.",
+  },
+  {
+    group: "Neutros (Olive no lugar da mist)",
     token: "--muted-foreground",
     light: "olive 600 (A11Y)",
     dark: "olive 400",
-    usage:
-      "A olive 500 do preset dá 4,26:1 no branco e 3,86:1 na muted; a 600, 6,91 e 6,27:1. No escuro, 8,43:1 no fundo.",
+    usage: "A olive 500 do preset dá 4,26:1 no branco; a 600, 6,91:1.",
   },
   {
-    token: "--input",
-    light: "olive 500 (A11Y)",
-    dark: "branco a 40% (A11Y, o da Brainz)",
-    usage:
-      "Borda de controle (Button outline, Toggle, InputOTP): 4,26:1 no branco (a olive 200 do preset dá 1,23:1); 3,79:1 no escuro.",
-  },
-  {
-    token: "--field",
+    group: "Neutros (Olive no lugar da mist)",
+    token: ["--muted", "--accent"],
     light: "olive 100",
     dark: "olive 800",
-    usage:
-      "Campo preenchido, sem borda. Com a olive 100 o anel S1 800 do SyncFlow passa no campo (3,28:1); na olive 200 cairia para 2,94:1. O limite do campo tem 1,10:1, como o da Brainz (escolha do usuário).",
+    usage: "Superfícies discretas e hovers.",
   },
   {
-    token: "--sidebar / --sidebar-accent",
-    light: "#F4F4F0 / branco",
-    dark: "olive 900 / olive 800",
+    group: "Neutros (Olive no lugar da mist)",
+    token: "--border",
+    light: "olive 200",
+    dark: "branco a 8% (A11Y)",
     usage:
-      "A barra lateral do SyncFlow, um pouco mais escura que a página, com o item ativo branco.",
+      "No escuro, 8% e não 10%, para o realce de sintaxe do Code Block manter 4,5:1 na linha realçada.",
   },
   {
-    token: "--destructive-foreground",
-    light: "—",
-    dark: "olive 950",
+    group: "Neutros (Olive no lugar da mist)",
+    token: "--input",
+    light: "olive 500 (A11Y)",
+    dark: "branco a 40%",
     usage:
-      "O vermelho de erro é o mesmo das outras marcas; só o texto do escuro sai da mist para a olive 950 (6,77:1).",
+      "Borda de controle: 3,86:1 na página (a olive 200 do preset dá 1,23:1).",
   },
   {
+    group: "Forma",
     token: "--radius",
     light: "0.875rem",
     dark: "0.875rem",
-    usage:
-      "O raio do preset luma: ~25px nos controles de 32px (rounded-2xl, quase pílula) e 24px no Card.",
+    usage: "~25px nos controles de 32px (quase pílula) e 24px no Card.",
   },
 ]
 
@@ -421,13 +458,20 @@ export const neutralRoleMap: RoleMapping[] = [
       "Fundo da página (body, área principal do Dashboard, Login e Cadastro). Na Brainz Group é o próprio fundo; uma marca de fundo tingido troca só este valor, e os controles e os cards continuam no --background.",
   },
   {
-    token: "--card / --popover",
+    token: "--rail",
+    light: "= --muted",
+    dark: "= --muted",
+    usage:
+      "Trilha das Tabs, osso do Skeleton e blocos de exemplo do Dashboard. Na Brainz Group é a própria --muted; uma marca cuja página tem o tom da --muted (SyncFlow S1) troca só este valor.",
+  },
+  {
+    token: ["--card", "--popover"],
     light: "branco",
     dark: "mist 900",
     usage: "Cartões, menus e diálogos.",
   },
   {
-    token: "--muted / --accent",
+    token: ["--muted", "--accent"],
     light: "mist 100",
     dark: "mist 800",
     usage: "Superfícies discretas e destaque de itens de menu.",
@@ -468,6 +512,13 @@ export const neutralRoleMap: RoleMapping[] = [
     light: "red 600",
     dark: "red 400",
     usage: "Ações destrutivas e erros (PROVISÓRIO).",
+  },
+  {
+    token: ["--success", "--success-foreground"],
+    light: "green 700 / branco",
+    dark: "green 400 / mist 950",
+    usage:
+      "Sucesso e variação favorável (KPI). Igual em todas as marcas, como o vermelho de erro: 5,0:1 no branco no claro, 11,3:1 no fundo no escuro.",
   },
   {
     token: "--sidebar",
@@ -606,6 +657,13 @@ export const contrastPairs: ContrastPair[] = [
     label: "texto de erro no fundo (FieldError)",
     min: 4.5,
     notes: "4,8:1 / 6,8:1",
+  },
+  {
+    token: "--success",
+    against: "--background",
+    label: "texto de sucesso no fundo (KPI)",
+    min: 4.5,
+    notes: "5,0:1 / 11,3:1",
   },
   {
     token: "--chart-1",

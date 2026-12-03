@@ -64,7 +64,7 @@ import { useHighlightedCode } from "@brainz-group/ui/hooks/use-highlighted-code"
  * a title, the story names it: `role="region"` and `aria-labelledby`.
  */
 const meta = {
-  title: "Componentes/Code Block",
+  title: "Componentes/IA/Code Block",
   component: CodeBlock,
 } satisfies Meta<typeof CodeBlock>
 

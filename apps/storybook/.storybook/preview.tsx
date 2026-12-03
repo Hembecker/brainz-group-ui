@@ -57,17 +57,32 @@ if (typeof document !== "undefined") document.documentElement.lang = "pt-BR"
  * The brand (`data-brand`) must be on <html>: the roles are declared on :root
  * and resolve the brand primitives there (see globals.css).
  */
+/*
+ * Brands whose components always sit on white cards in their product
+ * (SyncFlow S1, user's request on 2026-12-02: the #F4F4F0 page is never the
+ * surface of a chat bubble or a calendar there). Their component examples are
+ * painted on the card colour instead of the page: the wrapper redeclares
+ * `--page` as `--background`, so the parts that blend into the page (loose
+ * Calendar, FieldSeparator) follow it too. Only an illustration: the brand's
+ * tokens do not change, and the Blocks (Dashboard, Login, Sign-up) and the
+ * fullscreen stories (Sidebar) keep the real page colour, because they show
+ * the page itself.
+ */
+const cardSurfaceBrands = new Set<Brand>(["syncflow-s1"])
+
 function Surface({
   mode,
   direction,
   brand,
   fullscreen,
+  cardSurface,
   children,
 }: {
   mode: Mode
   direction: Direction
   brand: Brand
   fullscreen: boolean
+  cardSurface: boolean
   children: React.ReactNode
 }) {
   React.useEffect(() => {
@@ -83,6 +98,9 @@ function Surface({
       dir={direction}
       className={mode === "dark" ? "dark" : undefined}
       style={{
+        ...(cardSurface
+          ? ({ "--page": "var(--background)" } as React.CSSProperties)
+          : {}),
         background: "var(--page)",
         color: "var(--foreground)",
         fontFamily: "var(--font-sans)",
@@ -97,16 +115,24 @@ function Surface({
   )
 }
 
-const withSurface: Decorator = (Story, context) => (
-  <Surface
-    mode={context.globals.mode === "dark" ? "dark" : "light"}
-    direction={context.globals.direction === "rtl" ? "rtl" : "ltr"}
-    brand={toBrand(context.globals.brand)}
-    fullscreen={context.parameters.layout === "fullscreen"}
-  >
-    <Story />
-  </Surface>
-)
+const withSurface: Decorator = (Story, context) => {
+  const brand = toBrand(context.globals.brand)
+  return (
+    <Surface
+      mode={context.globals.mode === "dark" ? "dark" : "light"}
+      direction={context.globals.direction === "rtl" ? "rtl" : "ltr"}
+      brand={brand}
+      fullscreen={context.parameters.layout === "fullscreen"}
+      cardSurface={
+        cardSurfaceBrands.has(brand) &&
+        !context.title.startsWith("Blocks/") &&
+        context.parameters.layout !== "fullscreen"
+      }
+    >
+      <Story />
+    </Surface>
+  )
+}
 
 /*
  * "Show code" for section stories: keep only the JSX returned by
@@ -193,17 +219,19 @@ const preview: Preview = {
     // Sidebar order, inspired by the shadcn/ui docs navigation.
     options: {
       storySort: {
+        // Guides first; Componentes (with the AI group last, under "IA") and
+        // Blocks at the end (user's request, 2026-12-02).
         order: [
           "Introdução",
           "Instalação",
-          "Componentes",
-          ["Visão geral", "*"],
-          "Componentes de IA",
-          "Blocks",
-          ["Visão geral", "*"],
           "Temas",
           "Tipografia",
+          "Motion",
           "Skills",
+          "Componentes",
+          ["Visão geral", "*", "IA", ["Visão geral", "*"]],
+          "Blocks",
+          ["Visão geral", "*"],
           "*",
         ],
       },

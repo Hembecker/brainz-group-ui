@@ -13,7 +13,7 @@ Mostra conteúdo de conversa num balão: variantes, alinhamento, agrupamento, re
 
 O `Bubble` mostra o conteúdo de conversa com moldura. Use para o texto do chat, uma saída estruturada curta, respostas citadas, sugestões e reações.
 
-Para uma interface de chat completa, use o [`Message`](?path=/docs/componentes-message--docs). O `Bubble` cuida só da superfície do balão: avatar, nome, horário, metadados e ações da mensagem ficam no `Message`.
+Para uma interface de chat completa, use o [`Message`](?path=/docs/componentes-ia-message--docs). O `Bubble` cuida só da superfície do balão: avatar, nome, horário, metadados e ações da mensagem ficam no `Message`.
 
 ## Instalação
 
@@ -83,7 +83,7 @@ Use o `BubbleGroup` para agrupar balões seguidos do mesmo autor:
 
 O `Bubble` é só a superfície. A estrutura da conversa fica no contêiner em volta, e o balão cuida do contraste, do foco e dos controles que ele recebe.
 
-- **Estrutura da conversa:** uma lista de balões é uma conversa, então agrupe-a num elemento com `role="log"` e um nome (`aria-label="Conversa com a Lia"`). O `log` é uma região `polite`: mensagens novas são anunciadas sem interromper a leitura. Numa conversa que rola, o `MessageScrollerContent` já é esse `log` (veja o [`MessageScroller`](?path=/docs/componentes-message-scroller--docs)).
+- **Estrutura da conversa:** uma lista de balões é uma conversa, então agrupe-a num elemento com `role="log"` e um nome (`aria-label="Conversa com a Lia"`). O `log` é uma região `polite`: mensagens novas são anunciadas sem interromper a leitura. Numa conversa que rola, o `MessageScrollerContent` já é esse `log` (veja o [`MessageScroller`](?path=/docs/componentes-ia-message-scroller--docs)).
 - **Autor de cada mensagem:** o balão não diz quem escreveu. Com um `Message`, o nome vem do `MessageHeader` ou do avatar. Sem ele, ponha um texto `sr-only` dentro do balão (`<span className="sr-only">Você: </span>`), para o leitor de tela dizer o autor antes do texto.
 - **Reações:** uma fileira de emoji é lida glifo a glifo, e um contador como `+8` vira "mais oito". Dê à fileira `role="img"` e `aria-label` ("Reações: joinha, fogo e mais 8"): ela passa a ser uma imagem só, com um nome, e os emoji de dentro ficam escondidos do leitor de tela. O `aria-label` sozinho, num `div` sem papel, é ignorado: o `role="img"` é obrigatório. Reações que são botões ficam fora do `role="img"`, e cada botão precisa de nome (`aria-label="Joinha"`), com o ícone `aria-hidden="true"`.
 - **Balões interativos:** um balão clicável é um `<button type="button">` (ação) ou um `<a href>` (navegação), passado ao `BubbleContent` pela prop `render`, sem `div` envolvendo. O nome vem do próprio texto do balão, então não precisa de `aria-label`.

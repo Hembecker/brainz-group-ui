@@ -109,9 +109,17 @@
           "$value": "#0c0c09",
           "$description": "Fundo escuro do SyncFlow S1 (vitru-theme.css)."
         },
-        "light-sidebar": {
+        "light-page": {
           "$value": "#f4f4f0",
-          "$description": "Barra lateral clara do SyncFlow S1 (vitru-theme.css)."
+          "$description": "Fundo da página clara do SyncFlow S1 (vitru-theme.css). Até 2026-12-02 era o tom da barra lateral; o SyncFlow trocou os dois."
+        },
+        "light-field": {
+          "$value": "#ecece7",
+          "$description": "Campos e trilha das Tabs do SyncFlow S1: olive 200 a 65% sobre a página, já composto. O anel S1 800 tem 3,05:1 nele."
+        },
+        "light-sidebar-accent": {
+          "$value": "#e3e3dd",
+          "$description": "Item ativo da barra lateral clara do SyncFlow S1: oklch(0.915 0.008 106.5)."
         },
         "primary-pressed-light": {
           "$value": "#304d2d",
@@ -138,12 +146,12 @@
           "$description": "Branco a 40%: borda de controle do escuro (A11Y, igual às outras marcas)."
         },
         "destructive-light": {
-          "$value": "#e7000b",
-          "$description": "Vermelho de erro (red 600), o mesmo das outras marcas."
+          "$value": "#c10007",
+          "$description": "A11Y: red 700 no claro do S1. O red 600 das outras marcas tem 4,32:1 na página #F4F4F0; o 700 tem 5,82:1."
         },
         "destructive-hover-light": {
-          "$value": "#c10007",
-          "$description": "red 700, o mesmo das outras marcas."
+          "$value": "#9f0712",
+          "$description": "red 800 (8,37:1 com branco)."
         },
         "destructive-dark": {
           "$value": "#ff6467",
@@ -152,6 +160,14 @@
         "destructive-hover-dark": {
           "$value": "#ffa2a2",
           "$description": "red 300, o mesmo das outras marcas."
+        },
+        "success-light": {
+          "$value": "#15803d",
+          "$description": "green 700, igual em todas as marcas: 5,0:1 no branco, 4,55:1 na página."
+        },
+        "success-dark": {
+          "$value": "#4ade80",
+          "$description": "green 400, igual em todas as marcas: 11,2:1 no fundo, 9,7:1 no card."
         }
       }
     },
@@ -160,8 +176,8 @@
         "$type": "color",
         "$description": "Papéis semânticos do SyncFlow S1, modo claro. Cada nome é o papel do CSS (--<nome>).",
         "page": {
-          "$value": "{syncflow-s1.primitive.olive.50}",
-          "$description": "Fundo da página (body, área principal, páginas de autenticação). CSS: --page."
+          "$value": "{syncflow-s1.primitive.extra.light-page}",
+          "$description": "Fundo da página (body, área principal, páginas de autenticação). CSS: --page. Desde 2026-12-02 o #F4F4F0."
         },
         "background": {
           "$value": "{syncflow-s1.primitive.extra.white}",
@@ -169,7 +185,7 @@
         },
         "foreground": {
           "$value": "{syncflow-s1.primitive.olive.950}",
-          "$description": "Texto principal: 18,9:1 na página."
+          "$description": "Texto principal: 17,8:1 na página."
         },
         "card": {
           "$value": "{syncflow-s1.primitive.extra.white}",
@@ -233,11 +249,11 @@
         },
         "destructive": {
           "$value": "{syncflow-s1.primitive.extra.destructive-light}",
-          "$description": "Vermelho de erro, igual às outras marcas."
+          "$description": "A11Y: red 700 (o red 600 das outras marcas tem 4,32:1 na página)."
         },
         "destructive-hover": {
           "$value": "{syncflow-s1.primitive.extra.destructive-hover-light}",
-          "$description": "Igual às outras marcas."
+          "$description": "red 800."
         },
         "destructive-foreground": {
           "$value": "{syncflow-s1.primitive.extra.white}",
@@ -252,16 +268,16 @@
           "$description": "A11Y: borda de controle, 4,26:1 (a olive 200 do preset dá 1,23:1)."
         },
         "field": {
-          "$value": "{syncflow-s1.primitive.olive.100}",
-          "$description": "Fundo do campo (sem borda). Com ele o anel S1 800 passa: 3,28:1."
+          "$value": "{syncflow-s1.primitive.extra.light-field}",
+          "$description": "Fundo do campo (sem borda): o tom do SyncFlow. Anel S1 800 3,05:1; placeholder 5,83:1."
         },
         "ring": {
           "$value": "{syncflow-s1.primitive.s1.800}",
-          "$description": "Anel de foco sólido: 3,61:1 no branco, 3,28:1 no campo."
+          "$description": "Anel de foco sólido: 3,61:1 no branco, 3,28:1 na página, 3,05:1 no campo."
         },
         "link": {
           "$value": "{syncflow-s1.primitive.s1.900}",
-          "$description": "5,05:1 na página."
+          "$description": "4,74:1 na página e na muted."
         },
         "link-hover": {
           "$value": "{syncflow-s1.primitive.s1.950}",
@@ -288,12 +304,12 @@
           "$description": "9,41:1."
         },
         "sidebar": {
-          "$value": "{syncflow-s1.primitive.extra.light-sidebar}",
-          "$description": "Barra lateral."
+          "$value": "{syncflow-s1.primitive.olive.50}",
+          "$description": "Barra lateral (mais clara que a página desde 2026-12-02)."
         },
         "sidebar-foreground": {
           "$value": "{syncflow-s1.primitive.olive.950}",
-          "$description": "17,8:1."
+          "$description": "18,9:1."
         },
         "sidebar-primary": {
           "$value": "{syncflow-s1.primitive.s1.900}",
@@ -303,19 +319,31 @@
           "$value": "{syncflow-s1.primitive.extra.white}"
         },
         "sidebar-accent": {
-          "$value": "{syncflow-s1.primitive.extra.white}",
-          "$description": "Item ativo da barra lateral."
+          "$value": "{syncflow-s1.primitive.extra.light-sidebar-accent}",
+          "$description": "Item ativo e hover da barra lateral, sem sombra."
         },
         "sidebar-accent-foreground": {
           "$value": "{syncflow-s1.primitive.olive.900}",
-          "$description": "16,9:1."
+          "$description": "13,2:1 no item ativo."
         },
         "sidebar-border": {
           "$value": "{syncflow-s1.primitive.olive.200}"
         },
         "sidebar-ring": {
-          "$value": "{syncflow-s1.primitive.s1.800}",
-          "$description": "3,28:1 na barra lateral."
+          "$value": "{syncflow-s1.primitive.s1.900}",
+          "$description": "A11Y: S1 900 (a 800 tem 2,81:1 no item ativo). 4,06:1 no item ativo, 5,05:1 na barra."
+        },
+        "rail": {
+          "$value": "{syncflow-s1.primitive.extra.light-field}",
+          "$description": "Trilha das Tabs e osso do Skeleton: o tom do campo (a muted tem o tom da página). CSS: --rail."
+        },
+        "success": {
+          "$value": "{syncflow-s1.primitive.extra.success-light}",
+          "$description": "Sucesso e variação favorável do KPI. CSS: --success."
+        },
+        "success-foreground": {
+          "$value": "{syncflow-s1.primitive.extra.white}",
+          "$description": "Texto no verde de sucesso: 5,0:1."
         }
       },
       "dark": {
@@ -467,6 +495,18 @@
         "sidebar-ring": {
           "$value": "{syncflow-s1.primitive.s1.500}",
           "$description": "12,3:1 na barra lateral."
+        },
+        "rail": {
+          "$value": "{syncflow-s1.primitive.olive.800}",
+          "$description": "Trilha das Tabs e osso do Skeleton: a própria muted."
+        },
+        "success": {
+          "$value": "{syncflow-s1.primitive.extra.success-dark}",
+          "$description": "Sucesso e variação favorável do KPI."
+        },
+        "success-foreground": {
+          "$value": "{syncflow-s1.primitive.olive.950}",
+          "$description": "Texto no verde de sucesso."
         }
       }
     },

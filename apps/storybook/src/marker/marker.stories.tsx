@@ -25,7 +25,7 @@ import { Spinner } from "@brainz-group/ui/components/spinner"
  * presentational, as the shadcn page asks.
  */
 const meta = {
-  title: "Componentes/Marker",
+  title: "Componentes/IA/Marker",
   component: Marker,
 } satisfies Meta<typeof Marker>
 

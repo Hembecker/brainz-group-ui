@@ -1,0 +1,127 @@
+import { Meta, Source } from "@storybook/addon-docs/blocks";
+
+<Meta title="Motion" />
+
+# Motion
+
+As animações dos produtos da Big Brain usam o **Motion** como base: a biblioteca que se chamava **Framer Motion**. Esta página diz quando usar, como instalar, a curva e as durações comuns e as regras de acessibilidade.
+
+## A biblioteca
+
+- **Nome:** Motion, antes Framer Motion. O endereço antigo da documentação (`framer.com/motion`) redireciona para [motion.dev](https://motion.dev), que é a documentação atual.
+- **Pacote:** `motion`. Em React, o import é `motion/react`, e não mais `framer-motion`.
+- **Licença:** MIT.
+- **Referência na Big Brain:** o SyncFlow S1 já anima com o Motion as gavetas, os gráficos e os números dos indicadores.
+
+<Source language="bash" dark code="npm install motion" />
+
+<Source
+  language="tsx"
+  dark
+  code={`import { motion } from "motion/react"
+
+<motion.div
+  initial={{ opacity: 0, y: 8 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.28, ease: [0.32, 0.72, 0, 1] }}
+/>`}
+/>
+
+## O que fica com cada um
+
+- **Componentes do pacote `@brainz-group/ui`:** continuam com as animações em CSS do shadcn/ui (abrir e fechar de Dialog, Sheet, Popover, Accordion…), feitas com o `tw-animate-css` e os estados do Base UI. O Motion **não** é dependência do pacote: um app que só usa os componentes não precisa instalá-lo.
+- **Movimento novo nos apps:** usa o Motion. Por exemplo: transição entre telas, lista que entra item a item, gráfico que se desenha, número de KPI que conta até o valor, troca de painel com `layout`.
+- **Componente novo no pacote** que precise de movimento além do CSS: o Motion entra como dependência só com pedido, e a decisão fica registrada no comentário do topo do componente.
+
+## Curva e durações
+
+Uma curva e uma escala de duração para tudo, para o movimento parecer de um sistema só. São os valores que o SyncFlow S1 já usa:
+
+<Source
+  language="ts"
+  dark
+  code={`// Uma "ease-out" suave: começa rápido e assenta devagar.
+export const MOTION_EASE = [0.32, 0.72, 0, 1] as const
+
+// Em segundos.
+export const MOTION_DURATION = {
+  fast: 0.18, // hover, troca de ícone, pequenos estados
+  base: 0.28, // gavetas, painéis, entrada de itens
+  slow: 0.6, // gráficos e números que contam
+} as const`}
+/>
+
+Recomendações para começar (ainda não são regra; ajuste com o time de produto):
+
+- **Entrar:** opacidade com um deslocamento curto (8px), nunca de fora da tela.
+- **Sair:** mais rápido que a entrada (`fast`).
+- **Repetir:** um gráfico ou número só anima de novo quando o dado muda (outro período, outro filtro), nunca a cada render.
+- **Carregando:** nada anima por baixo de um Skeleton. A animação começa quando o conteúdo aparece.
+
+## Acessibilidade
+
+- **Movimento reduzido:** coloque um `MotionConfig` com `reducedMotion="user"` na raiz do app. Com a preferência "reduzir movimento" do sistema ligada, o Motion desliga sozinho as animações de posição, escala e layout, e mantém as de opacidade e cor.
+- **Casos especiais:** o `useReducedMotion()` diz se a preferência está ligada. Use-o para pular uma animação inteira: o número já aparece no valor final e o gráfico já aparece desenhado.
+- **Leitor de tela:** o valor que muda na tela é decoração. O texto lido é o valor final: os dígitos que contam ficam com `aria-hidden="true"` e o valor final fica num `sr-only`. Nada que anima fica numa região `aria-live`.
+- **Nada que pisca:** nenhum elemento pisca mais de 3 vezes por segundo.
+- **Movimento que dura:** uma animação que roda sozinha por mais de 5 segundos (carrossel, fundo animado) precisa de um botão para pausar, como o do [Carousel](?path=/docs/componentes-carousel--docs).
+- **Foco:** uma animação nunca tira o foco do lugar nem esconde o anel de foco.
+
+<Source
+  language="tsx"
+  dark
+  code={`import { MotionConfig } from "motion/react"
+
+export function App() {
+  return (
+    <MotionConfig reducedMotion="user">
+      <Rotas />
+    </MotionConfig>
+  )
+}`}
+/>
+
+## Exemplo: o número de um KPI
+
+Um número que conta até o valor, dentro do [KPI](?path=/docs/componentes-kpi--docs). O leitor de tela lê só o valor final.
+
+<Source
+  language="tsx"
+  dark
+  code={`import { useEffect } from "react"
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react"
+import { Kpi, KpiHeader, KpiLabel, KpiValue } from "@brainz-group/ui/components/kpi"
+
+const formato = new Intl.NumberFormat("pt-BR")
+
+function NumeroAnimado({ value }: { value: number }) {
+  const reduzir = useReducedMotion()
+  const atual = useMotionValue(reduzir ? value : 0)
+  const texto = useTransform(atual, (v) => formato.format(Math.round(v)))
+
+  useEffect(() => {
+    if (reduzir) {
+      atual.set(value)
+      return
+    }
+    const controles = animate(atual, value, { duration: 0.6, ease: [0.32, 0.72, 0, 1] })
+    return () => controles.stop()
+  }, [value, reduzir, atual])
+
+  return (
+    <>
+      <motion.span aria-hidden="true">{texto}</motion.span>
+      <span className="sr-only">{formato.format(value)}</span>
+    </>
+  )
+}
+
+<Kpi>
+  <KpiHeader>
+    <KpiLabel>Registros hoje</KpiLabel>
+  </KpiHeader>
+  <KpiValue>
+    <NumeroAnimado value={12406} />
+  </KpiValue>
+</Kpi>`}
+/>

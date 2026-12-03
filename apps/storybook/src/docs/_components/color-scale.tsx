@@ -66,6 +66,11 @@ export function ActiveTheme() {
           <Badge variant="outline">Marca ilustrativa</Badge>
         ) : null}
       </p>
+      {brand.id === "sesi" && mode === "dark" ? (
+        <p className="w-full text-sm">
+          O SESI não tem modo escuro: o SI Design System define só o claro.
+        </p>
+      ) : null}
       <p className="w-full text-sm text-muted-foreground">
         Troque a marca em{" "}
         <strong className="font-medium text-foreground">Marca</strong> e o modo

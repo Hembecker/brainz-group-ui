@@ -73,7 +73,7 @@ import {
  * `dir="rtl"`.
  */
 const meta = {
-  title: "Componentes/Message Scroller",
+  title: "Componentes/IA/Message Scroller",
   component: MessageScroller,
 } satisfies Meta<typeof MessageScroller>
 

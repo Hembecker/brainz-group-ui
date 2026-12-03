@@ -1,0 +1,222 @@
+import { Canvas, Meta, Source } from "@storybook/addon-docs/blocks";
+
+import * as KpiStories from "./kpi.stories";
+import { ScrollTable } from "../docs/_components/token-table";
+
+<Meta of={KpiStories} />
+
+# KPI
+
+Mostra um indicador: um rótulo, o valor, a variação contra um período anterior e, se houver, uma série curta em mini-barras.
+
+<Canvas of={KpiStories.Demo} />
+
+O KPI é um componente da Big Brain, feito para todas as marcas (Brainz Group, SESI e SyncFlow S1). Ele não existe no shadcn/ui, por isso segue a composição do [Card](?path=/docs/componentes-card--docs): partes pequenas, cada uma com `data-slot`, e o conteúdo escrito em JSX. As cores vêm só dos papéis do tema, então o mesmo código muda de marca pelo `data-brand` do `<html>`. Experimente o seletor **Marca** na barra de ferramentas.
+
+## Instalação
+
+O KPI não tem dependências além do `cn` e do `lucide-react`, que o pacote já traz. Ele não está no registro do shadcn: o código fica só no pacote `@brainz-group/ui`, em `packages/ui/src/components/kpi.tsx`.
+
+<Source language="bash" dark code="npm install @brainz-group/ui" />
+
+## Uso
+
+<Source
+  language="tsx"
+  dark
+  code={`import {
+  Kpi,
+  KpiFooter,
+  KpiHeader,
+  KpiLabel,
+  KpiTrend,
+  KpiValue,
+} from "@brainz-group/ui/components/kpi"
+
+<Kpi>
+  <KpiHeader>
+    <KpiLabel>Receita</KpiLabel>
+  </KpiHeader>
+  <KpiValue>R$ 48,2 mil</KpiValue>
+  <KpiFooter>
+    <KpiTrend direction="up" tone="positive" value="12,5%">
+      vs. mês anterior
+    </KpiTrend>
+  </KpiFooter>
+</Kpi>`}
+/>
+
+O valor e a variação chegam já formatados, no idioma da página (por exemplo, com `Intl.NumberFormat("pt-BR")`). O componente não formata números.
+
+## Composição
+
+<Source
+  language="text"
+  dark
+  code={`KpiGroup
+└── Kpi
+    ├── KpiHeader
+    │   ├── KpiLabel
+    │   └── KpiAction
+    ├── KpiValue
+    │   └── KpiUnit
+    └── KpiFooter
+        ├── KpiTrend ou KpiDescription
+        └── KpiBars`}
+/>
+
+## Acessibilidade
+
+- **Nome:** cada `Kpi` é um grupo (`role="group"`) com o nome do `KpiLabel`, ligado sozinho por `aria-labelledby`. O leitor de tela anuncia "Receita, grupo" e lê o valor e a variação em seguida. Sem `KpiLabel`, dê o nome com `aria-label`.
+- **Variação:** a seta e a cor nunca são o único sinal. O `KpiTrend` escreve, só para o leitor de tela, a direção e o sentido antes do número: "Alta, favorável: 12,5% vs. mês anterior". As palavras vêm da prop `labels`, para outros idiomas (veja **RTL**). Uma variação neutra (`tone="neutral"`) diz só a direção.
+- **Cor:** só papéis do tema, sem opacidade. O sentido favorável usa o papel `success` (5,0:1 no branco no claro, 9,7:1 ou mais no escuro) e o desfavorável o `destructive` (4,8:1 no branco). O rótulo e o contexto usam `muted-foreground` (5,9:1 ou mais no branco, conforme a marca).
+- **Mini-barras:** o `KpiBars` é uma imagem (`role="img"`) cujo nome lê a série inteira: "Últimos 6 meses: jul R$ 31,4 mil, ago R$ 35,0 mil…". As barras em si não são lidas. Um ponto sem dado (`value: null`) fica como um espaço vazio e é lido como "sem dado" (`emptyLabel`). Passe o `text` de cada ponto formatado no idioma da página: sem ele, o número é lido cru (`31.4`).
+- **Ação:** o card não é clicável nem recebe foco. Uma ação vai num botão dentro do `KpiAction`, com nome específico, que diz a ação e o alvo ("Ampliar Taxa de sucesso"). O tooltip só repete o nome. Para navegar, use um `<a>` com `buttonVariants`.
+- **Grupo:** dê nome ao `KpiGroup` com `aria-label` ou `aria-labelledby` (o título da seção). Com nome, ele vira um `role="group"`; sem nome, é só a grade.
+- **Carregando:** quem avisa é o contêiner: `aria-busy="true"` nele e um texto `sr-only` com `role="status"` (veja **Carregando**).
+- **Zoom e reflow:** o card não tem altura fixa e não corta texto. O rótulo e o valor quebram linha, e a grade do `KpiGroup` passa a uma coluna em telas estreitas (320px ou zoom de 200%).
+
+## Variação
+
+`direction` diz para onde o número foi (`up`, `down` ou `flat`). `tone` diz se isso é bom para a métrica: `positive` (verde), `negative` (vermelho) ou `neutral`, o padrão. Os dois são independentes: a evasão que sobe é `direction="up"` com `tone="negative"`, e o tempo de resposta que cai é `direction="down"` com `tone="positive"`.
+
+`value` é a variação sem sinal ("8,3%", "1,2 p.p."), porque a seta dá a direção. O texto dentro do `KpiTrend` é o contexto da comparação ("vs. 2026.1").
+
+<Canvas of={KpiStories.Variacao} />
+
+## Sem comparação
+
+Quando não há uma comparação honesta (primeiro período, dado novo), não invente uma variação: use o `KpiDescription` com uma linha de contexto.
+
+<Canvas of={KpiStories.SemComparacao} />
+
+## Mini-barras
+
+O `KpiBars` mostra a série da própria métrica. Ele fica no fim do rodapé, numa coluna só dele, e desce para a linha de baixo quando o card é estreito.
+
+- `variant="history"` (padrão): períodos, do mais antigo ao mais recente. A última barra fica em destaque (`chart-1`), e as outras na cor `input`, a das bordas de controle (3:1 ou mais).
+- `variant="distribution"`: a divisão de um momento (por turno, por status), todas as barras em `chart-1`.
+
+Cada item tem `label`, `value` e, opcionalmente, `text` (o valor lido, com unidade). `label` (no `KpiBars`) é o nome da série. A escala vai de zero ao maior valor, e uma barra maior que zero tem no mínimo 6% da altura.
+
+<Canvas of={KpiStories.Barras} />
+
+## Ação
+
+Coloque um botão no `KpiAction`, no canto do fim do cabeçalho (à direita em LTR, à esquerda em RTL). O exemplo usa um botão só com ícone, `aria-label` e um tooltip.
+
+<Canvas of={KpiStories.Acao} />
+
+## Grupo
+
+O `KpiGroup` é uma grade com 8px entre os cards. As colunas têm no mínimo 12rem (192px) e se ajustam à largura (`auto-fit`), então uma linha nunca fica com um buraco quando um KPI opcional some. Para um número fixo de colunas, troque pela `className` (`grid-cols-2 lg:grid-cols-4`).
+
+<Canvas of={KpiStories.Grupo} />
+
+## Carregando
+
+Use o `Skeleton` no lugar do conteúdo, dentro do próprio `Kpi`, para o card manter o tamanho. O contêiner leva `aria-busy="true"` e um `role="status"` com o texto lido; o card de esqueleto leva `aria-hidden="true"`.
+
+<Canvas of={KpiStories.Carregando} />
+
+## RTL
+
+Os recuos e as margens são lógicos (`ms`, `me`), então o KPI segue a direção de um ancestral com `dir="rtl"`: a ação vai para a esquerda e as barras correm da direita para a esquerda, com a mais recente à esquerda. As setas para cima e para baixo não mudam com a direção. As palavras lidas do `KpiTrend` vêm da prop `labels`.
+
+Num app em RTL, coloque `dir="rtl"` e o `lang` no `<html>`. O exemplo usa um `div` com `dir` e `lang` porque esta página é LTR. Para ver a página inteira em RTL, use o seletor **Direção** na barra de ferramentas.
+
+<Canvas of={KpiStories.Rtl} />
+
+## Referência da API
+
+### Kpi
+
+O card. Aceita todas as props de um `<div>`. Recebe `data-slot="kpi"` e `role="group"`, com o nome do `KpiLabel`.
+
+### KpiHeader
+
+A linha de cima: o `KpiLabel` no início e o `KpiAction` no fim.
+
+### KpiLabel
+
+O nome do indicador, um `<p>`. O `id` dele é gerado pelo `Kpi` e liga o nome do grupo: não passe outro `id`.
+
+### KpiAction
+
+O lugar de um botão ou link, no canto do fim do cabeçalho.
+
+### KpiValue e KpiUnit
+
+O valor, um `<p>` grande com `tabular-nums`. O `KpiUnit` vai dentro dele, depois do número, menor e em `muted-foreground` ("%", "h", "min").
+
+### KpiFooter
+
+A linha de baixo: a variação ou a descrição no início e as mini-barras no fim.
+
+### KpiTrend
+
+<ScrollTable label="Referência da API do KpiTrend">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Tipo</th><th>Padrão</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>direction</code></td><td><code>{'"up" | "down" | "flat"'}</code></td><td>—</td></tr>
+      <tr><td><code>tone</code></td><td><code>{'"positive" | "negative" | "neutral"'}</code></td><td><code>{'"neutral"'}</code></td></tr>
+      <tr><td><code>value</code></td><td><code>ReactNode</code></td><td>—</td></tr>
+      <tr><td><code>labels</code></td><td><code>{'Partial<KpiTrendLabels>'}</code></td><td>em português</td></tr>
+      <tr><td><code>children</code></td><td><code>ReactNode</code></td><td>—</td></tr>
+    </tbody>
+  </table>
+</ScrollTable>
+
+`labels` tem `up` ("Alta"), `down` ("Queda"), `flat` ("Estável"), `positive` ("favorável") e `negative` ("desfavorável"). O elemento recebe `data-direction` e `data-tone`.
+
+### KpiDescription
+
+Uma linha de contexto em `muted-foreground`, no lugar do `KpiTrend` quando não há comparação.
+
+### KpiBars
+
+<ScrollTable label="Referência da API do KpiBars">
+  <table>
+    <thead>
+      <tr><th>Prop</th><th>Tipo</th><th>Padrão</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>data</code></td><td><code>{'{ label: string; value: number | null; text?: string }[]'}</code></td><td>—</td></tr>
+      <tr><td><code>label</code></td><td><code>string</code></td><td>—</td></tr>
+      <tr><td><code>emptyLabel</code></td><td><code>string</code></td><td><code>{'"sem dado"'}</code></td></tr>
+      <tr><td><code>variant</code></td><td><code>{'"history" | "distribution"'}</code></td><td><code>{'"history"'}</code></td></tr>
+    </tbody>
+  </table>
+</ScrollTable>
+
+O elemento recebe `data-variant` e `role="img"`, com o nome montado de `label` e `data`. Os valores vão de zero para cima: um negativo vira uma barra vazia.
+
+### KpiGroup
+
+A grade dos cards. Com `aria-label` ou `aria-labelledby`, recebe `role="group"`.
+
+<ScrollTable label="KPI: partes">
+  <table>
+    <thead>
+      <tr><th>Parte</th><th>Elemento</th><th>data-slot</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>Kpi</code></td><td><code>{'<div role="group">'}</code></td><td><code>kpi</code></td></tr>
+      <tr><td><code>KpiHeader</code></td><td><code>{'<div>'}</code></td><td><code>kpi-header</code></td></tr>
+      <tr><td><code>KpiLabel</code></td><td><code>{'<p>'}</code></td><td><code>kpi-label</code></td></tr>
+      <tr><td><code>KpiAction</code></td><td><code>{'<div>'}</code></td><td><code>kpi-action</code></td></tr>
+      <tr><td><code>KpiValue</code></td><td><code>{'<p>'}</code></td><td><code>kpi-value</code></td></tr>
+      <tr><td><code>KpiUnit</code></td><td><code>{'<span>'}</code></td><td><code>kpi-unit</code></td></tr>
+      <tr><td><code>KpiFooter</code></td><td><code>{'<div>'}</code></td><td><code>kpi-footer</code></td></tr>
+      <tr><td><code>KpiTrend</code></td><td><code>{'<p>'}</code></td><td><code>kpi-trend</code></td></tr>
+      <tr><td><code>KpiDescription</code></td><td><code>{'<p>'}</code></td><td><code>kpi-description</code></td></tr>
+      <tr><td><code>KpiBars</code></td><td><code>{'<div role="img">'}</code></td><td><code>kpi-bars</code></td></tr>
+      <tr><td><code>KpiGroup</code></td><td><code>{'<div>'}</code></td><td><code>kpi-group</code></td></tr>
+    </tbody>
+  </table>
+</ScrollTable>
+
+<Canvas of={KpiStories.Playground} />

@@ -98,7 +98,9 @@ import {
  *   grupo é controlado e abre quando passa a conter a página atual. Ele não
  *   fecha sozinho quando a página sai dele.
  * - Placeholder: sem `children`, a área mostra a grade neutra do sidebar-08
- *   (três blocos e um painel) em `bg-muted` cheio, no lugar de `bg-muted/50`.
+ *   (três blocos e um painel) em `bg-rail` cheio, no lugar de `bg-muted/50`
+ *   (o `rail` é a `muted` na Brainz Group e no SESI; no SyncFlow S1, a página
+ *   tem o tom da `muted` e os blocos sumiriam nela).
  * - Classes lógicas (`-ms-1`, `me-2`, `ms-auto`, `text-start`) no lugar de
  *   `-ml-1` e `mr-2`. Os menus abrem em `inline-end` (ao lado da barra, do
  *   lado da página) e embaixo no celular, no lugar de `right`; o item aberto
@@ -947,11 +949,11 @@ export function DashboardPlaceholder() {
   return (
     <>
       <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-        <div className="aspect-video rounded-xl bg-muted" />
-        <div className="aspect-video rounded-xl bg-muted" />
-        <div className="aspect-video rounded-xl bg-muted" />
+        <div className="aspect-video rounded-xl bg-rail" />
+        <div className="aspect-video rounded-xl bg-rail" />
+        <div className="aspect-video rounded-xl bg-rail" />
       </div>
-      <div className="min-h-screen flex-1 rounded-xl bg-muted md:min-h-min" />
+      <div className="min-h-screen flex-1 rounded-xl bg-rail md:min-h-min" />
     </>
   )
 }

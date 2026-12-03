@@ -17,7 +17,9 @@ import { cn } from "cn"
  * - O `orientation` precisa chegar ao Base UI (`orientation={orientation}` na raiz):
  *   o registro o separava das props sem repassar, e as abas verticais seguiam
  *   as setas horizontais e ficavam sem `aria-orientation`.
- * - Variantes `default` (fundo `muted`) e `line` (sublinhado); `orientation`
+ * - Variantes `default` (trilha `rail`: a própria `muted` na Brainz Group e no
+ *   SESI, o tom do campo no SyncFlow S1, cuja página tem o tom da `muted`) e
+ *   `line` (sublinhado); `orientation`
  *   horizontal ou vertical, exposta em `data-orientation`.
  * - Texto das abas: o registro usava `text-foreground/60`. Agora é
  *   `text-muted-foreground` (mist 600): 6,6:1 sobre `muted` e 7,4:1 sobre o
@@ -81,7 +83,7 @@ const tabsListVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-muted",
+        default: "bg-rail",
         line: "gap-1 bg-transparent",
       },
     },

@@ -114,11 +114,11 @@ import { Spinner } from "@brainz-group/ui/components/spinner"
 </ButtonGroup>
 ```
 
-A biblioteca tem os 63 componentes do registro do shadcn (estilo `base-rhea`), instalados com `shadcn add --all` e revisados um a um: cores dos tokens da Big Brain (sem opacidade, exceto o véu de fundo dos diálogos, o outline do Button no escuro e a linha removida do CodeBlock), anel de foco sólido, textos fixos em português, contrastes anotados no comentário do topo de cada arquivo e uma página Docs com uma story por seção da página do shadcn.
+A biblioteca tem os 63 componentes do registro do shadcn (estilo `base-rhea`), instalados com `shadcn add --all` e revisados um a um: cores dos tokens da Big Brain (sem opacidade, exceto o véu de fundo dos diálogos, o outline do Button no escuro e a linha removida do CodeBlock), anel de foco sólido, textos fixos em português, contrastes anotados no comentário do topo de cada arquivo e uma página Docs com uma story por seção da página do shadcn. Além deles, o KPI (`components/kpi`) é um componente da Big Brain, para todas as marcas.
 
 - **Formulários:** Button, ButtonGroup, Input, InputGroup, InputOTP, Textarea, Label, Field, Checkbox, RadioGroup, Switch, Slider, Select, NativeSelect, Combobox, Toggle, ToggleGroup, Calendar e Questionnaire.
 - **Sobreposições e menus:** Dialog, AlertDialog, Sheet, Drawer, Popover, HoverCard, Tooltip, DropdownMenu, ContextMenu, Menubar, Command, NavigationMenu e Toast.
-- **Exibição:** Card, Alert, Badge, Kbd, Avatar, AspectRatio, Skeleton, Spinner, Empty, Item, Table, Progress, Separator, ScrollArea, Resizable, Accordion, Collapsible, Tabs, Carousel e Chart.
+- **Exibição:** Card, KPI, Alert, Badge, Kbd, Avatar, AspectRatio, Skeleton, Spinner, Empty, Item, Table, Progress, Separator, ScrollArea, Resizable, Accordion, Collapsible, Tabs, Carousel e Chart.
 - **Navegação e layout:** Breadcrumb, Pagination, Sidebar e Direction (o `DirectionProvider`).
 - **Conversa e IA:** Message, MessageScroller, Bubble, Attachment, CodeBlock, Marker e Trace.
 

@@ -48,7 +48,7 @@ import {
  * because axe cannot see closed content. Ids are prefixed with the story name.
  */
 const meta = {
-  title: "Componentes/Bubble",
+  title: "Componentes/IA/Bubble",
   component: Bubble,
 } satisfies Meta<typeof Bubble>
 

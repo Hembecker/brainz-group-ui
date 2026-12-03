@@ -66,14 +66,31 @@ const th =
   "border-b border-border px-3 py-2 text-start font-medium whitespace-nowrap"
 const td = "border-b border-border px-3 py-2 align-top"
 
-/** Papel → passo da escala no claro e no escuro. */
+/**
+ * Papel → valor no claro e no escuro. Um token por linha, sem quebrar o nome:
+ * o docs.css quebra o código em linha em qualquer ponto (reflow a 320px), e
+ * aqui isso picotava `--sidebar-primary` letra a letra. A tabela rola dentro
+ * do ScrollTable quando não cabe. `modes="light"` mostra só a coluna do claro
+ * (o SESI, que não tem modo escuro). Linhas com `group` formam um grupo com subtítulo.
+ */
 export function RoleMapTable({
   rows,
   caption,
+  modes = "both",
 }: {
   rows: RoleMapping[]
   caption: string
+  modes?: "both" | "light"
 }) {
+  const columns = modes === "both" ? 4 : 3
+  // Linhas seguidas do mesmo `group` formam um <tbody>, com o subtítulo como
+  // cabeçalho do grupo de linhas (scope="rowgroup").
+  const sections: { group?: string; rows: RoleMapping[] }[] = []
+  for (const row of rows) {
+    const last = sections.at(-1)
+    if (last && last.group === row.group) last.rows.push(row)
+    else sections.push({ group: row.group, rows: [row] })
+  }
   return (
     <DocsSurface className="p-0 sm:p-0">
       <ScrollTable label={caption}>
@@ -90,32 +107,64 @@ export function RoleMapTable({
                 Papel
               </th>
               <th scope="col" className={th}>
-                Claro
+                {modes === "both" ? "Claro" : "Valor"}
               </th>
+              {modes === "both" ? (
+                <th scope="col" className={th}>
+                  Escuro
+                </th>
+              ) : null}
               <th scope="col" className={th}>
-                Escuro
-              </th>
-              <th scope="col" className={th}>
-                Uso
+                Por quê
               </th>
             </tr>
           </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.token}>
-                <th scope="row" className={cn(td, "text-start font-normal")}>
-                  <code className="font-mono text-xs whitespace-nowrap">
-                    {row.token}
-                  </code>
-                </th>
-                <td className={cn(td, "whitespace-nowrap")}>{row.light}</td>
-                <td className={cn(td, "whitespace-nowrap")}>{row.dark}</td>
-                <td className={cn(td, "min-w-56 text-muted-foreground")}>
-                  {row.usage}
-                </td>
-              </tr>
-            ))}
-          </tbody>
+          {sections.map((section) => (
+            <tbody key={section.group ?? "rows"}>
+              {section.group ? (
+                <tr>
+                  <th
+                    scope="rowgroup"
+                    colSpan={columns}
+                    className="border-b border-border bg-muted px-3 py-1.5 text-start text-xs font-semibold text-muted-foreground"
+                  >
+                    {section.group}
+                  </th>
+                </tr>
+              ) : null}
+              {section.rows.map((row) => {
+                const tokens = Array.isArray(row.token)
+                  ? row.token
+                  : [row.token]
+                return (
+                  <tr key={tokens.join()}>
+                    <th
+                      scope="row"
+                      className={cn(td, "text-start font-normal")}
+                    >
+                      <span className="flex flex-col gap-1">
+                        {tokens.map((token) => (
+                          <code
+                            key={token}
+                            className="font-mono text-xs wrap-normal! whitespace-nowrap!"
+                          >
+                            {token}
+                          </code>
+                        ))}
+                      </span>
+                    </th>
+                    <td className={cn(td, "min-w-32")}>{row.light}</td>
+                    {modes === "both" ? (
+                      <td className={cn(td, "min-w-32")}>{row.dark}</td>
+                    ) : null}
+                    <td className={cn(td, "min-w-56 text-muted-foreground")}>
+                      {row.usage}
+                    </td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          ))}
         </table>
       </ScrollTable>
     </DocsSurface>

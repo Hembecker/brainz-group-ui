@@ -56,7 +56,7 @@ import { Spinner } from "@brainz-group/ui/components/spinner"
  * the card trigger) before the test runs axe.
  */
 const meta = {
-  title: "Componentes/Attachment",
+  title: "Componentes/IA/Attachment",
   component: Attachment,
 } satisfies Meta<typeof Attachment>
 

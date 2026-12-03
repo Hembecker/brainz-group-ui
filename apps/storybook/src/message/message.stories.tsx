@@ -57,7 +57,7 @@ import {
  * story with `dir="rtl"` on <html>. Ids are prefixed with the story name.
  */
 const meta = {
-  title: "Componentes/Message",
+  title: "Componentes/IA/Message",
   component: Message,
 } satisfies Meta<typeof Message>
 

@@ -73,7 +73,7 @@ import {
  * they are queried with `screen`.
  */
 const meta = {
-  title: "Componentes/Trace",
+  title: "Componentes/IA/Trace",
   component: Trace,
 } satisfies Meta<typeof Trace>
 

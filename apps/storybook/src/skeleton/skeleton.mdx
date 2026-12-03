@@ -38,7 +38,7 @@ O componente está no pacote `@brainz-group/ui`, em `packages/ui/src/components/
 - **Rótulo de carregamento:** dentro do contêiner, coloque um texto só para o leitor de tela, `<span role="status" className="sr-only">Carregando o perfil</span>`. Seja específico: diga o que carrega ("Carregando a tabela de faturas"), e não só "Carregando".
 - **Região viva sempre montada:** o `role="status"` é uma região `aria-live="polite"`. Mantenha-a montada e troque só o texto ("Perfil carregado") quando o conteúdo chegar, em vez de remover e recriar o elemento. Assim o anúncio é confiável.
 - **Sem armadilha de foco:** não coloque nada focável dentro de um bloco de Skeleton nem use um botão como se fosse um Skeleton. Um controle que ainda não funciona deve estar `disabled`.
-- **Contraste:** o Skeleton usa o papel `muted`, sem opacidade. Ele é decorativo e não carrega texto, então não precisa dos 4,5:1 do texto. O contraste do conteúdo que o substitui é o do próprio conteúdo.
+- **Contraste:** o Skeleton usa o papel `rail` (a própria `muted` na Brainz Group e no SESI; no SyncFlow S1 claro, o `#ECECE7`, porque a página tem o tom da `muted`), sem opacidade. Ele é decorativo e não carrega texto, então não precisa dos 4,5:1 do texto. O contraste do conteúdo que o substitui é o do próprio conteúdo.
 - **Movimento:** o pulso para quando o sistema pede movimento reduzido (`prefers-reduced-motion`): o componente já traz `motion-reduce:animate-none`, como o Spinner.
 
 <Source
@@ -111,4 +111,4 @@ Um espaço reservado para o conteúdo que carrega. Aceita todas as props de um `
   </table>
 </ScrollTable>
 
-O elemento recebe `data-slot="skeleton"`. O padrão é `animate-pulse rounded-2xl bg-muted motion-reduce:animate-none`; a `className` é mesclada por cima.
+O elemento recebe `data-slot="skeleton"`. O padrão é `animate-pulse rounded-2xl bg-rail motion-reduce:animate-none`; a `className` é mesclada por cima.

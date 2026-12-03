@@ -7,9 +7,9 @@ import * as InputStories from "../input/input.stories";
 
 # Componentes
 
-Os 63 componentes da biblioteca, organizados por categoria. Cada um tem uma página com exemplos, variantes, estados e código para copiar.
+Os 64 componentes da biblioteca, organizados por categoria. Cada um tem uma página com exemplos, variantes, estados e código para copiar.
 
-São os componentes do registro do shadcn/ui (estilo `base-rhea`), menos dois: o Sonner, que não foi instalado (as notificações usam o [Toast](?path=/docs/componentes-toast--docs), feito sobre o Toast do Base UI), e o `form`, um item vazio no registro. Todos foram revisados um a um com os tokens da Big Brain: cores dos papéis semânticos, anel de foco sólido, textos fixos em português e contrastes anotados no comentário do topo de cada arquivo.
+São os componentes do registro do shadcn/ui (estilo `base-rhea`), menos dois: o Sonner, que não foi instalado (as notificações usam o [Toast](?path=/docs/componentes-toast--docs), feito sobre o Toast do Base UI), e o `form`, um item vazio no registro. O [KPI](?path=/docs/componentes-kpi--docs) é o único que não vem do shadcn/ui: é um componente da Big Brain, feito em 2026-12-02 para todas as marcas, na composição do Card. Todos foram revisados um a um com os tokens da Big Brain: cores dos papéis semânticos, anel de foco sólido, textos fixos em português e contrastes anotados no comentário do topo de cada arquivo.
 
 Todos ficam no pacote `@brainz-group/ui` e são importados pelo caminho `components/<nome>`:
 
@@ -81,6 +81,7 @@ E um exemplo de estado, o campo inválido do [Input](?path=/docs/componentes-inp
 ## Exibição
 
 - [Card](?path=/docs/componentes-card--docs): Mostra um card com cabeçalho, conteúdo e rodapé.
+- [KPI](?path=/docs/componentes-kpi--docs): Mostra um indicador, com o valor, a variação e uma série curta em mini-barras.
 - [Alert](?path=/docs/componentes-alert--docs): Mostra um destaque para chamar a atenção do usuário.
 - [Badge](?path=/docs/componentes-badge--docs): Mostra um selo, ou um componente com a aparência de um selo.
 - [Kbd](?path=/docs/componentes-kbd--docs): Mostra uma tecla do teclado, ou um atalho.
@@ -110,14 +111,14 @@ E um exemplo de estado, o campo inválido do [Input](?path=/docs/componentes-inp
 
 ## Conversa e IA
 
-- [Message](?path=/docs/componentes-message--docs): Mostra uma mensagem de uma conversa, com avatar, cabeçalho, rodapé e alinhamento opcionais.
-- [Message Scroller](?path=/docs/componentes-message-scroller--docs): Um contêiner de rolagem para chat: ancora os turnos, abre conversas salvas, acompanha respostas em streaming, carrega o histórico sem pular e leva a qualquer mensagem.
-- [Bubble](?path=/docs/componentes-bubble--docs): Mostra conteúdo de conversa num balão: variantes, alinhamento, agrupamento, reações e conteúdo recolhível.
-- [Attachment](?path=/docs/componentes-attachment--docs): Mostra um arquivo ou uma imagem anexada, com a mídia, o nome e os metadados, o estado do envio e as ações.
-- [Code Block](?path=/docs/componentes-code-block--docs): Mostra código, saída de terminal e diffs, com um cabeçalho opcional, números de linha e um botão de copiar.
-- [Marker](?path=/docs/componentes-marker--docs): Mostra um status em linha, uma nota do sistema, uma linha com borda ou um separador com rótulo numa conversa.
-- [Trace](?path=/docs/componentes-trace--docs): O bloco de construção para raciocínio, chamadas de ferramenta, fontes e mais.
+- [Message](?path=/docs/componentes-ia-message--docs): Mostra uma mensagem de uma conversa, com avatar, cabeçalho, rodapé e alinhamento opcionais.
+- [Message Scroller](?path=/docs/componentes-ia-message-scroller--docs): Um contêiner de rolagem para chat: ancora os turnos, abre conversas salvas, acompanha respostas em streaming, carrega o histórico sem pular e leva a qualquer mensagem.
+- [Bubble](?path=/docs/componentes-ia-bubble--docs): Mostra conteúdo de conversa num balão: variantes, alinhamento, agrupamento, reações e conteúdo recolhível.
+- [Attachment](?path=/docs/componentes-ia-attachment--docs): Mostra um arquivo ou uma imagem anexada, com a mídia, o nome e os metadados, o estado do envio e as ações.
+- [Code Block](?path=/docs/componentes-ia-code-block--docs): Mostra código, saída de terminal e diffs, com um cabeçalho opcional, números de linha e um botão de copiar.
+- [Marker](?path=/docs/componentes-ia-marker--docs): Mostra um status em linha, uma nota do sistema, uma linha com borda ou um separador com rótulo numa conversa.
+- [Trace](?path=/docs/componentes-ia-trace--docs): O bloco de construção para raciocínio, chamadas de ferramenta, fontes e mais.
 
 ## Blocos de aplicação
 
-Os componentes também compõem modelos de tela inteira, documentados na seção **Blocks**: [Dashboard](?path=/docs/blocks-dashboard--docs), [Login](?path=/docs/blocks-login--docs) e [Cadastro](?path=/docs/blocks-cadastro--docs). Para os componentes de conversa e de agentes reunidos por padrão de uso, veja [Componentes de IA](?path=/docs/componentes-de-ia--docs).
+Os componentes também compõem modelos de tela inteira, documentados na seção **Blocks**: [Dashboard](?path=/docs/blocks-dashboard--docs), [Login](?path=/docs/blocks-login--docs) e [Cadastro](?path=/docs/blocks-cadastro--docs). Para os componentes de conversa e de agentes reunidos por padrão de uso, veja [Componentes de IA](?path=/docs/componentes-ia-visão-geral--docs).
