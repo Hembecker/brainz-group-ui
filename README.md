@@ -30,7 +30,7 @@ Na raiz, os scripts rodam pelo Turbo em todos os workspaces:
 | `format`    | Prettier em todo o repositório (menos o MDX), com a ordenação de classes do Tailwind; escreve nos arquivos                                                     |
 | `test`      | Roda cada story como teste no Chromium (Vitest e Playwright), com o axe, três vezes: claro, escuro e RTL. Qualquer violação de acessibilidade reprova o teste. |
 
-As marcas SESI e SyncFlow S1 têm baterias à parte, fora do Turbo: `npm.cmd run test:sesi -w @workspace/storybook` e `npm.cmd run test:syncflow-s1 -w @workspace/storybook` rodam as mesmas stories com o axe, com a marca no claro e no escuro.
+As marcas SESI e SyncFlow S1 têm baterias à parte, fora do Turbo: `npm.cmd run test:sesi -w @workspace/storybook` e `npm.cmd run test:syncflow-s1 -w @workspace/storybook` rodam as mesmas stories com o axe, com a marca ativa.
 
 Na primeira vez, o Playwright precisa do Chromium. Se ele faltar, rode `npx.cmd playwright install chromium` (ou `npx` fora do PowerShell).
 
