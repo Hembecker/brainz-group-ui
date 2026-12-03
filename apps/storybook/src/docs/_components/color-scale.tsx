@@ -8,14 +8,21 @@
  */
 import * as React from "react"
 
+import { ChevronRightIcon } from "lucide-react"
+
 import { Badge } from "@brainz-group/ui/components/badge"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@brainz-group/ui/components/collapsible"
 import {
   brandList,
   brands,
   defaultBrandId,
   type BrandId,
 } from "@brainz-group/ui/brand/brands"
-import { useBrand } from "@brainz-group/ui/brand/use-brand"
+import { useBrand, useBrandId } from "@brainz-group/ui/brand/use-brand"
 import { cn } from "@brainz-group/ui/lib/utils"
 
 import { brandPrimitives, scaleSteps } from "./theme-data"
@@ -173,92 +180,142 @@ export function GradientSwatch() {
 }
 
 function PrimaryRow({ id }: { id: BrandId }) {
-  const { primary: values, primaryBase: base, source } = brandPrimitives[id]
+  const { primary: values, primaryBase: base } = brandPrimitives[id]
   return (
-    <div className="grid gap-2">
-      <p className="text-sm font-medium">Primária</p>
-      <ul className="grid grid-cols-[repeat(auto-fill,minmax(3.75rem,1fr))] gap-2">
-        {scaleSteps.map((step) => (
-          <li key={step} className="grid gap-1 text-xs">
-            <span
-              aria-hidden="true"
-              className="h-9 rounded-md border border-border"
-              style={{ background: values[step] }}
-            />
-            <span className="font-medium">
-              {step}
-              {step === base ? " (base)" : ""}
-            </span>
-            <code className="font-mono text-muted-foreground">
-              {values[step]}
-            </code>
-          </li>
-        ))}
-      </ul>
-      <p className="text-xs text-muted-foreground">{source}</p>
-    </div>
+    <ul
+      aria-label="Escala Primária"
+      className="grid grid-cols-[repeat(auto-fit,minmax(4.25rem,1fr))] gap-2"
+    >
+      {scaleSteps.map((step) => (
+        <li key={step} className="grid gap-1 text-xs">
+          <span
+            aria-hidden="true"
+            className="h-10 rounded-lg border border-border"
+            style={{ background: values[step] }}
+          />
+          <span className="font-medium">
+            {step}
+            {step === base ? " · base" : ""}
+          </span>
+          <span className="text-muted-foreground tabular-nums">
+            {values[step]}
+          </span>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+/** O nome da primeira família da pilha ("Inter Variable"). */
+function fontName(stack: string) {
+  return (
+    stack
+      .split(",")[0]
+      ?.trim()
+      .replace(/^["']|["']$/g, "") ?? stack
   )
 }
 
 /**
- * Todas as marcas instaladas lado a lado, com os hex copiados do globals.css
- * (uma marca inativa não pode ser lida do CSS, porque os papéis resolvem no
- * :root).
+ * Todas as marcas instaladas, uma por linha, com os hex copiados do
+ * globals.css (uma marca inativa não pode ser lida do CSS, porque os papéis
+ * resolvem no :root). A marca ativa fica aberta e em destaque; as outras
+ * ficam recolhidas. Trocar a marca na barra abre a nova e recolhe as demais,
+ * e cada uma abre e fecha à mão pelo cabeçalho.
  */
 export function BrandScales() {
+  const activeId = useBrandId()
+  const [open, setOpen] = React.useState<Partial<Record<BrandId, boolean>>>(
+    () => ({ [activeId]: true })
+  )
+  // A troca de marca na barra abre a nova e recolhe as outras. Ajuste de
+  // estado durante o render, como pede o React, em vez de um efeito.
+  const [openedFor, setOpenedFor] = React.useState(activeId)
+  if (openedFor !== activeId) {
+    setOpenedFor(activeId)
+    setOpen({ [activeId]: true })
+  }
+
   return (
-    <div className="sb-unstyled my-6 grid gap-4 font-sans lg:grid-cols-2">
+    <div className="sb-unstyled my-6 grid gap-3 font-sans">
       {brandList.map((brand) => {
         const primitives = brandPrimitives[brand.id]
+        const active = brand.id === activeId
+        const isOpen = open[brand.id] ?? false
         return (
-          <section
+          <Collapsible
             key={brand.id}
-            aria-labelledby={`marca-${brand.id}`}
-            className="grid content-start gap-4 rounded-2xl border border-border bg-background p-4 text-foreground"
+            open={isOpen}
+            onOpenChange={(next) =>
+              setOpen((current) => ({ ...current, [brand.id]: next }))
+            }
+            render={
+              <section
+                aria-labelledby={`marca-${brand.id}`}
+                className={cn(
+                  "rounded-2xl border bg-background text-foreground",
+                  active ? "border-primary shadow-sm" : "border-border"
+                )}
+              />
+            }
           >
-            <div className="grid gap-1">
-              <div className="flex flex-wrap items-center gap-2">
-                <h3
-                  id={`marca-${brand.id}`}
-                  className="text-base font-semibold"
-                >
-                  {brand.name}
-                </h3>
-                <code className="font-mono text-xs text-muted-foreground">
-                  data-brand="{brand.id}"
-                </code>
+            <h3 id={`marca-${brand.id}`} className="text-base">
+              <CollapsibleTrigger className="group/trigger flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl p-4 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
+                <ChevronRightIcon
+                  aria-hidden="true"
+                  className="size-4 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/trigger:rotate-90 motion-reduce:transition-none rtl:rotate-180 rtl:group-data-[panel-open]/trigger:rotate-90"
+                />
+                <span className="font-semibold">{brand.name}</span>
+                <span className="text-xs text-muted-foreground">
+                  {brand.id}
+                </span>
+                {active ? <Badge>Ativa</Badge> : null}
                 {brand.id === defaultBrandId ? (
                   <Badge variant="secondary">Padrão</Badge>
                 ) : null}
                 {brand.illustrative ? (
                   <Badge variant="outline">Ilustrativo</Badge>
                 ) : null}
-              </div>
-              <p className="text-sm text-muted-foreground">
-                {brand.description}
-              </p>
-            </div>
-            <PrimaryRow id={brand.id} />
-            <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1 text-xs">
-              <dt className="font-medium">--bb-ink</dt>
-              <dd className="flex items-center gap-2">
                 <span
                   aria-hidden="true"
-                  className="size-3 rounded-sm border border-border"
-                  style={{ background: primitives.ink }}
-                />
-                <code className="font-mono text-muted-foreground">
-                  {primitives.ink}
-                </code>
-              </dd>
-              <dt className="font-medium">--bb-font-sans</dt>
-              <dd>
-                <code className="font-mono break-all text-muted-foreground">
-                  {primitives.fontSans}
-                </code>
-              </dd>
-            </dl>
-          </section>
+                  className="ms-auto hidden h-4 overflow-hidden rounded-sm border border-border sm:flex"
+                >
+                  {scaleSteps.map((step) => (
+                    <span
+                      key={step}
+                      className="w-3"
+                      style={{ background: primitives.primary[step] }}
+                    />
+                  ))}
+                </span>
+              </CollapsibleTrigger>
+            </h3>
+            <CollapsibleContent className="grid gap-4 px-4 pb-4">
+              <p className="text-sm text-muted-foreground">
+                {primitives.source}
+              </p>
+              <PrimaryRow id={brand.id} />
+              <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
+                <div className="flex items-center gap-2">
+                  <dt className="text-muted-foreground">Tinta do logo</dt>
+                  <dd className="flex items-center gap-1.5 tabular-nums">
+                    <span
+                      aria-hidden="true"
+                      className="size-3 rounded-sm border border-border"
+                      style={{ background: primitives.ink }}
+                    />
+                    {primitives.ink}
+                  </dd>
+                </div>
+                <div className="flex items-center gap-2">
+                  <dt className="text-muted-foreground">Fonte</dt>
+                  <dd style={{ fontFamily: primitives.fontSans }}>
+                    {fontName(primitives.fontSans)}
+                  </dd>
+                </div>
+              </dl>
+            </CollapsibleContent>
+          </Collapsible>
         )
       })}
     </div>

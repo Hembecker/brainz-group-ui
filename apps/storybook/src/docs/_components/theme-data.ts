@@ -30,7 +30,7 @@ export interface BrandPrimitives {
   primaryBase: ScaleStep
   ink: string
   fontSans: string
-  /** Observação sobre a origem da escala. */
+  /** De onde vem a escala, numa linha. */
   source: string
 }
 
@@ -50,8 +50,7 @@ export const brandPrimitives: Record<BrandId, BrandPrimitives> = {
     primaryBase: "500",
     ink: "#1d1d1b",
     fontSans: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
-    source:
-      "Oficial: brand/paleta-primaria.png (base 500 = #4787F0). Uma cor só; o #305BA3 aparece apenas como fim do gradiente do logo.",
+    source: "Paleta oficial da Brainz Group (brand/paleta-primaria.png).",
   },
   sesi: {
     primary: {
@@ -68,8 +67,7 @@ export const brandPrimitives: Record<BrandId, BrandPrimitives> = {
     primaryBase: "500",
     ink: "#262626",
     fontSans: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
-    source:
-      "Oficial: SI Design System (Colors/Brand/SESI/100–900, Pure = 500 = #52AE32), lido no Figma em 2026-11-16. A escala não cumpre o contrato por passo (branco na 600 dá 3,96:1), por isso o SESI sobrescreve alguns papéis.",
+    source: "Tokens oficiais do SI Design System. Só modo claro.",
   },
   "syncflow-s1": {
     primary: {
@@ -86,8 +84,7 @@ export const brandPrimitives: Record<BrandId, BrandPrimitives> = {
     primaryBase: "500",
     ink: "#373636",
     fontSans: '"Inter Variable", ui-sans-serif, system-ui, sans-serif',
-    source:
-      "Oficial: a escala S1 do SyncFlow (50–950, 500 = #BFE98D), lida no SyncFlow S1 da Vitru em 2026-12-02. A escala é clara (lima) e não cumpre o contrato por passo (branco na 600 dá 1,8:1), por isso o S1 sobrescreve os papéis. O 950 (#3A5E37) entra só no bloco do S1 (hover e texto do secundário); o 50 não é usado.",
+    source: "Escala S1 oficial do SyncFlow, sobre os neutros olive.",
   },
 }
 
