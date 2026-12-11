@@ -535,10 +535,10 @@ export const neutralRoleMap: RoleMapping[] = [
   },
   {
     token: ["--sidebar-accent", "--sidebar-accent-foreground"],
-    light: "Primária 100 / 800",
+    light: "Primária 100 / mist 900",
     dark: "mist 800 / mist 50",
     usage:
-      "Item ativo e hover da barra lateral. No claro fica no tom da marca: 7,7:1 de texto, e o anel tem 4,3:1 nele.",
+      "Item ativo e hover da barra lateral. No claro o fundo fica no tom da marca e o texto na escala neutra, como no SyncFlow S1: 14,3:1 de texto, e o anel tem 4,3:1 nele.",
   },
 ]
 

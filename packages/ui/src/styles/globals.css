@@ -225,7 +225,13 @@
   --radius: 0.104rem; /* ~4px nos controles: botões (rounded-4xl, × 2,6) 4,3px e campos (rounded-3xl, × 2,2) 3,7px */
 }
 
-/* Papéis — modo claro. Neutros mist; cores da marca Brainz Group. */
+/* Papéis — modo claro. Neutros mist; cores da marca Brainz Group.
+   Texto (regra confirmada pelo usuário em 2026-12-11): todo papel de texto
+   neutro (foreground, card, popover, muted, accent, sidebar e o item ativo
+   da barra) vem da escala neutra do tema, como o SyncFlow S1 faz com a olive:
+   mist na Brainz Group, olive no S1, Neutral do SI DS no SESI. Só os papéis
+   de marca (link, secondary-foreground, texto sobre a primária) usam a
+   Primária ou o branco. */
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.148 0.004 228.8); /* mist 950: 19,7:1 no branco */
@@ -302,7 +308,9 @@
   --sidebar-primary: var(--bb-primary-600);
   --sidebar-primary-foreground: oklch(1 0 0); /* 5,2:1 */
   --sidebar-accent: var(--bb-primary-100);
-  --sidebar-accent-foreground: var(--bb-primary-800); /* 7,7:1 */
+  /* Texto do item ativo na mist 900, como a olive 900 do S1 (regra do texto
+     acima): 14,3:1 na Primária 100. Era a Primária 800 (7,7:1). */
+  --sidebar-accent-foreground: oklch(0.218 0.008 223.9); /* mist 900 */
   --sidebar-border: oklch(0.925 0.005 214.3);
   --sidebar-ring: var(--bb-primary-600); /* 5,0:1 na sidebar */
 
