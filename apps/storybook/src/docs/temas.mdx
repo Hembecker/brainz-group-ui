@@ -272,7 +272,7 @@ A marca, o estilo e o modo são independentes e se combinam: o modo escuro é a 
 
 ### No SyncFlow
 
-Um app do SyncFlow escolhe o estilo com `data-style="syncflow-s1"` no `<html>` (a marca é a Brainz Group, a padrão, então o `data-brand` pode ficar de fora), importando o `globals.css` da biblioteca. O modo escuro continua independente: a classe `.dark` no `<html>`, a mesma que o SyncFlow já usa. O atributo `data-module` do SyncFlow não é lido pela biblioteca; quem adota o estilo passa a gravar o `data-style` (a adoção no app fica fora desta biblioteca). Até a versão 0.1.0 do pacote, o SyncFlow S1 era uma marca (`data-brand="syncflow-s1"`). O `data-style` e o `setStyle` chegam na versão seguinte à 0.1.0: um app que ainda instala a 0.1.0 continua com `data-brand="syncflow-s1"` até atualizar o pacote.
+Um app do SyncFlow escolhe o estilo com `data-style="syncflow-s1"` no `<html>` (a marca é a Brainz Group, a padrão, então o `data-brand` pode ficar de fora), importando o `globals.css` da biblioteca. O modo escuro continua independente: a classe `.dark` no `<html>`, a mesma que o SyncFlow já usa. O atributo `data-module` do SyncFlow não é lido pela biblioteca; quem adota o estilo passa a gravar o `data-style` (a adoção no app fica fora desta biblioteca). Até a versão 0.1.0 do pacote, o SyncFlow S1 era uma marca (`data-brand="syncflow-s1"`). O `data-style` e o `setStyle` chegam na 0.2.0: um app que ainda instala a 0.1.0 continua com `data-brand="syncflow-s1"` até atualizar o pacote.
 
 <Source
   language="html"

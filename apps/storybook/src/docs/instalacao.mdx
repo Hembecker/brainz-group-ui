@@ -485,7 +485,7 @@ Regras que valem nos três casos:
 - **O estilo pertence a uma marca.** O `data-style="syncflow-s1"` só vale na Brainz Group (com `data-brand="brainz"` ou sem o `data-brand`). No SESI ele é ignorado, e o `useBrand()` devolve o SESI. Por isso um seletor mostra só os estilos da marca ativa (`useBrand().brand.styles`), e a troca de marca passa pelo `setBrand`, que tira o estilo quando a marca nova não o tem.
 - **Logo e nome saem do `useBrand()`.** No estilo SyncFlow S1 ele devolve o logo, o símbolo e o nome do SyncFlow; os blocos (Dashboard, Login, Cadastro) já usam isso quando você não passa a prop `brand`.
 - **O modo é independente.** A classe `dark`, posta pelo `ThemeProvider`, combina com qualquer marca e estilo. O SESI não tem modo escuro.
-- **Quem vem da 0.1.0:** na 0.1.0 do pacote npm, o SyncFlow S1 é a marca `data-brand="syncflow-s1"`, e o `data-style` e o `setStyle` não existem. Eles chegam na versão seguinte à 0.1.0: ao atualizar o pacote, troque `data-brand="syncflow-s1"` por `data-style="syncflow-s1"` (e `setBrand("syncflow-s1")` por `setStyle("syncflow-s1")`). Enquanto o app instalar a 0.1.0, mantenha o `data-brand`.
+- **Quem vem da 0.1.0:** na 0.1.0 do pacote npm, o SyncFlow S1 é a marca `data-brand="syncflow-s1"`, e o `data-style` e o `setStyle` não existem. Eles chegam na 0.2.0: ao atualizar o pacote para a 0.2.0, troque `data-brand="syncflow-s1"` por `data-style="syncflow-s1"` (e `setBrand("syncflow-s1")` por `setStyle("syncflow-s1")`). Enquanto o app instalar a 0.1.0, mantenha o `data-brand`.
 
 Para conferir, abra o console do navegador no app: `document.documentElement.dataset` mostra a marca e o estilo gravados, e `getComputedStyle(document.documentElement).getPropertyValue("--primary")` mostra a cor da ação primária que está valendo.
 
@@ -702,7 +702,7 @@ createRoot(document.getElementById("root")!).render(
 )`}
 />
 
-A marca e o modo ficam no `<html>`, como no monorepo ([passo 6](#6-escolher-a-marca-o-estilo-e-o-modo)): `data-brand="sesi"` (sem o atributo, vale a Brainz Group), `data-style="syncflow-s1"` para o estilo SyncFlow S1 da Brainz Group e a classe `dark` para o modo escuro. O `data-style` vale a partir da versão seguinte à 0.1.0; na 0.1.0, o SyncFlow S1 ainda é `data-brand="syncflow-s1"`. Os caminhos de import são os da tabela [Como importar](#como-importar).
+A marca e o modo ficam no `<html>`, como no monorepo ([passo 6](#6-escolher-a-marca-o-estilo-e-o-modo)): `data-brand="sesi"` (sem o atributo, vale a Brainz Group), `data-style="syncflow-s1"` para o estilo SyncFlow S1 da Brainz Group e a classe `dark` para o modo escuro. O `data-style` vale a partir da 0.2.0; na 0.1.0, o SyncFlow S1 ainda é `data-brand="syncflow-s1"`. Os caminhos de import são os da tabela [Como importar](#como-importar).
 
 ### Atualizar
 
