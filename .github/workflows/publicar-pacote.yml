@@ -14,6 +14,10 @@
 #   o id-token: write. O publicador confiável fica em npmjs.com › @brainz-group/ui
 #   › Settings › Trusted Publisher: GitHub Actions, Hembecker/brainz-group-ui,
 #   arquivo publicar-pacote.yml (o nome tem de bater; não renomeie este arquivo).
+# - Publicação em etapa (decisão do usuário em 2026-12-11, a recomendada pelo
+#   npm): o workflow só roda `npm stage publish`, e a versão vai ao ar quando o
+#   dono aprova com o 2FA, em npmjs.com ou com `npm stage approve <id>`. O
+#   publicador confiável fica com "Allow npm publish" desmarcado.
 #   Pede npm 11.5.1 ou mais novo, que o Node 26 já traz. A procedência
 #   (provenance) é gerada sozinha.
 # - A primeira versão (0.1.0) foi publicada à mão, porque o publicador confiável
@@ -21,7 +25,6 @@
 # - O setup-node segue o exemplo da documentação do npm (registry-url do npmjs e
 #   sem cache no build de publicação). O npm CLI usa o OIDC antes de qualquer
 #   token; nenhum NODE_AUTH_TOKEN é passado.
-# - O OIDC só é exercitado de verdade na primeira tag depois da 0.1.0.
 # - Actions fixas pelo SHA, como no testes.yml.
 name: Publicar pacote
 
@@ -68,5 +71,5 @@ jobs:
       - name: Montar o pacote
         run: npm run build:package -w @brainz-group/ui
 
-      - name: Publicar
-        run: npm publish ./packages/ui/dist
+      - name: Enviar para aprovação (stage)
+        run: npm stage publish ./packages/ui/dist
