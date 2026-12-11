@@ -63,8 +63,8 @@ import { SearchIcon, CheckIcon } from "lucide-react"
  *   na página com o diálogo fechado), com padrão em português ("Paleta de
  *   comandos"). Passe `title` e `description` específicos. O resto vem do
  *   `Dialog` (véu `bg-black/30`, contorno `ring-border`).
- * - Escala do estilo rhea: campo `h-8`, itens `rounded-xl` (`rounded-2xl` no
- *   diálogo), paddings e margens lógicos, então funciona em RTL (passe `dir`
+ * - Escala do estilo luma: campo `h-9`, conteúdo e diálogo `rounded-4xl`,
+ *   paddings e margens lógicos, então funciona em RTL (passe `dir`
  *   ao `Command` e ao `CommandInput`).
  */
 
@@ -81,7 +81,7 @@ function Command({
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-3xl bg-popover p-1 text-popover-foreground",
+        "flex size-full flex-col overflow-hidden rounded-4xl bg-popover p-1 text-popover-foreground",
         className
       )}
       {...props}
@@ -118,7 +118,7 @@ function CommandDialog({
     <Dialog {...props}>
       <DialogContent
         className={cn(
-          "top-1/3 translate-y-0 overflow-hidden rounded-3xl! p-0",
+          "top-1/3 translate-y-0 overflow-hidden rounded-4xl! p-0",
           className
         )}
         showCloseButton={showCloseButton}
@@ -139,7 +139,8 @@ function CommandInput({
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
     <div data-slot="command-input-wrapper" className="p-1 pb-0">
-      <InputGroup className="h-8! bg-field has-[[data-slot=command-input]:focus-visible]:border-ring has-[[data-slot=command-input]:focus-visible]:ring-3 has-[[data-slot=command-input]:focus-visible]:ring-ring has-[[data-slot=command-input]:focus-visible]:ring-offset-2 has-[[data-slot=command-input]:focus-visible]:ring-offset-background">
+      <InputGroup className="h-9! bg-field has-[[data-slot=command-input]:focus-visible]:border-ring has-[[data-slot=command-input]:focus-visible]:ring-3 has-[[data-slot=command-input]:focus-visible]:ring-ring has-[[data-slot=command-input]:focus-visible]:ring-offset-2 has-[[data-slot=command-input]:focus-visible]:ring-offset-background">
+        {" "}
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
@@ -206,7 +207,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
+        "overflow-hidden p-1.5 text-foreground **:[[cmdk-group-heading]]:px-3 **:[[cmdk-group-heading]]:py-2 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
         className
       )}
       {...props}
@@ -227,7 +228,7 @@ function CommandSeparator({
     <div
       data-slot="command-separator"
       role="presentation"
-      className={cn("my-1 h-px bg-border", className)}
+      className={cn("my-1.5 h-px bg-border", className)}
       {...props}
     />
   )
@@ -242,7 +243,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex min-h-7 cursor-default items-center gap-2 rounded-xl px-2 py-1.5 text-sm outline-hidden select-none in-data-[slot=dialog-content]:rounded-2xl data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[selected=true]:*:[svg]:text-accent-foreground",
+        "group/command-item relative flex cursor-default items-center gap-2 rounded-2xl px-3 py-2 text-sm font-medium outline-hidden select-none in-data-[slot=dialog-content]:rounded-3xl data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-[selected=true]:bg-accent data-[selected=true]:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-[selected=true]:*:[svg]:text-accent-foreground",
         className
       )}
       {...props}

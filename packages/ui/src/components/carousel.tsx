@@ -276,7 +276,7 @@ function CarouselPrevious({
       variant={variant}
       size={size}
       className={cn(
-        "absolute touch-manipulation rounded-2xl",
+        "absolute touch-manipulation rounded-4xl",
         orientation === "horizontal"
           ? "inset-y-0 -start-12 my-auto"
           : "start-1/2 -top-12 -translate-x-1/2 rotate-90 rtl:translate-x-1/2",
@@ -310,7 +310,7 @@ function CarouselNext({
       variant={variant}
       size={size}
       className={cn(
-        "absolute touch-manipulation rounded-2xl",
+        "absolute touch-manipulation rounded-4xl",
         orientation === "horizontal"
           ? "inset-y-0 -end-12 my-auto"
           : "start-1/2 -bottom-12 -translate-x-1/2 rotate-90 rtl:translate-x-1/2",

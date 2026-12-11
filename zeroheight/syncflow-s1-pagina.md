@@ -12,11 +12,13 @@
 - **Styleguide:** o do Brainz Group UI (ainda não identificado, porque o MCP
   não lista nenhum styleguide). O styleguide 77902 ("SI Design System") é do
   cliente SESI e **não** é o destino.
-- **Seletor de marca:** onde a página de temas lista "Brainz Group" e "SESI",
-  acrescente a terceira opção, **SyncFlow S1** (`data-brand="syncflow-s1"`). Se a
-  página usa um embed do Storybook, troque a URL do embed por
-  `https://brainz-group-ui.vercel.app/?path=/docs/temas--docs&globals=brand:syncflow-s1`
-  (claro) e `…&globals=brand:syncflow-s1;mode:dark` (escuro). Esse endereço
+- **Marca e estilo:** desde 2026-12-11 o SyncFlow S1 é um **estilo da marca
+  Brainz Group** (`data-style="syncflow-s1"`), e não uma terceira marca. Onde a
+  página de temas lista as marcas "Brainz Group" e "SESI", o SyncFlow S1 entra
+  dentro da Brainz Group, como o estilo dela ao lado do padrão. Se a página usa
+  um embed do Storybook, troque a URL do embed por
+  `https://brainz-group-ui.vercel.app/?path=/docs/temas--docs&globals=style:syncflow-s1`
+  (claro) e `…&globals=style:syncflow-s1;mode:dark` (escuro). Esse endereço
   só funciona depois do push desta branch para a `master`.
 - **Token Manager** (o caminho da importação por JSON):
   1. Tokens › **Create token set** › nome: `SyncFlow S1`;
@@ -34,7 +36,7 @@
 
 ### SyncFlow S1
 
-O tema do produto SyncFlow no módulo S1. Ele usa os mesmos componentes, as
+O estilo do produto SyncFlow no módulo S1, dentro da marca Brainz Group. Ele usa os mesmos componentes, as
 mesmas stories, a mesma tipografia (Inter) e as mesmas regras de
 acessibilidade da Brainz Group e do SESI. Só os tokens mudam.
 
@@ -54,22 +56,21 @@ acessibilidade da Brainz Group e do SESI. Só os tokens mudam.
 #### Como usar
 
 ```html
-<html lang="pt-BR" data-brand="syncflow-s1">
-  <!-- claro -->
-  <html lang="pt-BR" data-brand="syncflow-s1" class="dark">
-    <!-- escuro -->
-  </html>
-</html>
+<!-- claro -->
+<html lang="pt-BR" data-style="syncflow-s1"></html>
+<!-- escuro -->
+<html lang="pt-BR" data-style="syncflow-s1" class="dark"></html>
 ```
 
 ```ts
-import { setBrand } from "@brainz-group/ui/brand/use-brand"
-setBrand("syncflow-s1")
+import { setStyle } from "@brainz-group/ui/brand/use-brand"
+setStyle("syncflow-s1")
 ```
 
-A marca (`data-brand`) e o modo (`.dark`) são independentes.
+O estilo (`data-style`) e o modo (`.dark`) são independentes. A marca
+(`data-brand`) é a Brainz Group, a padrão; no SESI, o estilo não muda nada.
 
-- **Voltar à marca padrão:** tire o atributo ou passe `"brainz"`.
+- **Voltar ao estilo padrão:** tire o atributo ou passe `"default"`.
 - **`data-module`:** o do SyncFlow não é lido aqui.
 - **Fora do escopo:** a adoção no app do SyncFlow.
 

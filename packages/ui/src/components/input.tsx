@@ -11,7 +11,7 @@ import { cn } from "cn"
  *   use `Field` + `FieldLabel` (ou `Label`) com `htmlFor`/`id`. O placeholder
  *   nunca é o rótulo.
  * - Preenchimento pelo papel `field` e borda pelo token `--field-border`
- *   (`border-field-border`), como no rhea. Na Brainz Group o campo é
+ *   (`border-field-border`), como no rhea e no luma. Na Brainz Group o campo é
  *   preenchido (mist 200 no claro e 800 no escuro) e a borda é transparente:
  *   o limite tem 1,25:1 no claro e 1,33:1 no escuro, abaixo dos 3:1 de uma
  *   borda, escolha do usuário (veja os tokens). No SESI claro o campo é branco
@@ -19,8 +19,8 @@ import { cn } from "cn"
  *   O foco (`border-ring`) e o inválido (`border-destructive`) ficam por cima.
  *   Placeholder em `muted-foreground` (na Brainz, 5,9:1 e 6,1:1 sobre o
  *   `field`).
- * - Escala do estilo rhea: `h-8` (32px) e `rounded-2xl` (~13px). Paddings
- *   simétricos, então o campo funciona em RTL.
+ * - Escala do estilo luma: `h-9` (36px) e `rounded-3xl` (pílula na Brainz
+ *   Group). Paddings simétricos, então o campo funciona em RTL.
  * - Anel de foco sólido, 3px, no `ring`, afastado 2px pela cor do fundo, como
  *   no Button. Nunca o `ring/30` do preset.
  * - Inválido (`aria-invalid`): borda `destructive` cheia e o anel de foco passa
@@ -42,7 +42,7 @@ function Input({ className, type, ...props }: React.ComponentProps<"input">) {
       type={type}
       data-slot="input"
       className={cn(
-        "h-8 w-full min-w-0 rounded-2xl border border-field-border bg-field px-2.5 py-1 text-base text-foreground transition-[color,box-shadow] duration-200 outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive md:text-sm",
+        "h-9 w-full min-w-0 rounded-3xl border border-field-border bg-field px-3 py-1 text-base text-foreground transition-[color,box-shadow,background-color] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive md:text-sm",
         className
       )}
       {...props}

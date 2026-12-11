@@ -17,7 +17,7 @@ import { cn } from "cn"
  *   claro e 7,1:1 no escuro). Uma variante com fundo precisa de um papel
  *   cheio e de um quadrado de ícone que se distinga dele (o exemplo usa um
  *   gradiente de `muted` para `background`, não `bg-muted/30`).
- * - Escala rhea: `rounded-3xl` no contêiner e `rounded-xl` no ícone; não mexa.
+ * - Escala do preset: `rounded-3xl` no contêiner e `rounded-xl` no ícone; não mexa.
  * - Links na descrição: sublinhados em `muted-foreground` (não dependem só da
  *   cor); o hover já usa `text-link-hover` (na Brainz, Primária 800 no claro,
  *   9,3:1, e Primária 200 no escuro, 13,3:1), no lugar do `text-primary` do
@@ -31,7 +31,7 @@ function Empty({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="empty"
       className={cn(
-        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-3xl border-dashed p-12 text-center text-balance",
+        "flex w-full min-w-0 flex-1 flex-col items-center justify-center gap-4 rounded-2xl border-dashed p-12 text-center text-balance",
         className
       )}
       {...props}

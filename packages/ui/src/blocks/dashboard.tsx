@@ -35,6 +35,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@brainz-group/ui/components/dropdown-menu"
+import { ScrollArea } from "@brainz-group/ui/components/scroll-area"
 import { Separator } from "@brainz-group/ui/components/separator"
 import {
   Sidebar,
@@ -76,7 +77,8 @@ import {
  *   tooltip nos itens. No celular (< 768px) a barra vira o Sheet da Sidebar.
  *   Ctrl/⌘+B alterna (atalho do SidebarProvider).
  * - Marca: sem a prop `brand`, o cabeçalho mostra a marca ativa
- *   (`useBrand()`, o `data-brand` do <html>): o símbolo (`Mark`) e o nome,
+ *   (`useBrand()`, o `data-brand` e o `data-style` do <html>; um estilo de
+ *   produto, como o SyncFlow S1, traz o próprio): o símbolo (`Mark`) e o nome,
  *   ou o logo completo quando o registro da marca pede (`headerLogo: "logo"`,
  *   o SESI), com o nome em `sr-only` e o símbolo de volta com a barra
  *   recolhida; se a marca é ilustrativa, o subtítulo diz isso. O símbolo já tem as cores da
@@ -243,6 +245,8 @@ export interface DashboardLabels {
   sidebar: string
   /** Descrição do Sheet da barra no celular. */
   sidebarDescription: string
+  /** Nome da área rolável do conteúdo (a partir de md). */
+  content: string
 }
 
 export const defaultDashboardLabels: DashboardLabels = {
@@ -258,6 +262,7 @@ export const defaultDashboardLabels: DashboardLabels = {
   sidebarToggle: "Alternar barra lateral",
   sidebar: "Barra lateral",
   sidebarDescription: "Exibe a barra lateral no celular.",
+  content: "Conteúdo",
 }
 
 const defaultRenderLink: DashboardRenderLink = ({ href }) => <a href={href} />
@@ -944,6 +949,36 @@ export function DashboardContent({
   )
 }
 
+/**
+ * A rolagem do conteúdo (2026-12-11, pedido do usuário). A partir de md, o
+ * DashboardLayout tem a altura da tela (`md:h-svh` no SidebarProvider; quem
+ * põe o layout numa caixa menor troca pela `className`) e o SidebarInset não
+ * rola: o cabeçalho fica fixo e só o conteúdo rola, dentro do card
+ * arredondado, pela barra fina do ScrollArea (polegar `bg-input`, 3:1), no
+ * lugar de uma barra nativa por cima do canto do card. No celular a página
+ * rola inteira, como antes.
+ * A11Y: o Viewport recebe foco só quando há o que rolar, como região com
+ * nome (`labels.content`); o anel é interno (`ring-inset`, sem afastamento),
+ * porque o card corta o que passa da borda.
+ */
+export function DashboardScroll({
+  className,
+  ...props
+}: React.ComponentProps<typeof ScrollArea>) {
+  const { labels } = useDashboard()
+  return (
+    <ScrollArea
+      role="region"
+      aria-label={labels.content}
+      className={cn(
+        "**:data-[slot=scroll-area-scrollbar]:py-2 **:data-[slot=scroll-area-viewport]:focus-visible:ring-offset-0 **:data-[slot=scroll-area-viewport]:focus-visible:ring-inset md:min-h-0 md:flex-1",
+        className
+      )}
+      {...props}
+    />
+  )
+}
+
 /** A grade neutra do sidebar-08, mostrada quando não há conteúdo. */
 export function DashboardPlaceholder() {
   return (
@@ -964,7 +999,7 @@ export interface DashboardLayoutProps extends Omit<
   React.ComponentProps<typeof SidebarProvider>,
   "children"
 > {
-  /** Marca do cabeçalho. Padrão: a marca ativa (`data-brand`). */
+  /** Marca do cabeçalho. Padrão: a marca e o estilo ativos (`data-brand`, `data-style`). */
   brand?: DashboardBrand
   navMain: DashboardNavItem[]
   /** Rótulo da navegação principal. Padrão: "Plataforma". */
@@ -1006,7 +1041,10 @@ export function DashboardLayout({
 }: DashboardLayoutProps) {
   return (
     <DashboardProvider renderLink={renderLink} labels={labels}>
-      <SidebarProvider {...props}>
+      <SidebarProvider
+        {...props}
+        className={cn("md:h-svh md:min-h-0", props.className)}
+      >
         <DashboardSidebar
           brand={brand}
           navMain={navMain}
@@ -1019,11 +1057,13 @@ export function DashboardLayout({
           userMenu={userMenu}
           collapsible={collapsible}
         />
-        <SidebarInset>
+        <SidebarInset className="md:min-h-0 md:overflow-hidden">
           <DashboardHeader breadcrumbs={breadcrumbs} actions={headerActions} />
-          <DashboardContent>
-            {children ?? <DashboardPlaceholder />}
-          </DashboardContent>
+          <DashboardScroll>
+            <DashboardContent className="min-h-full">
+              {children ?? <DashboardPlaceholder />}
+            </DashboardContent>
+          </DashboardScroll>
         </SidebarInset>
       </SidebarProvider>
     </DashboardProvider>

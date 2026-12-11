@@ -17,7 +17,7 @@ O design system chega ao app em três partes, e nenhuma delas é um comando de i
 
 - **Componentes e blocos:** vêm do pacote `@brainz-group/ui`, importados pelo caminho de cada um ([Como importar](#como-importar)).
 - **Tema (os tokens):** vem inteiro num import só, o `@brainz-group/ui/globals.css` ([passo 5](#5-estilos-e-entrada)). Ele traz as cores, a fonte, o raio e os papéis de **todas** as marcas, no claro e no escuro. Não há `shadcn init` nem tema do shadcn para instalar, e o `shadcn apply` não deve ser usado.
-- **Marca e modo:** são escolhidos no `<html>` do app, pelo atributo `data-brand` e pela classe `dark` ([passo 6](#6-escolher-a-marca-e-o-modo)). Sem o atributo, vale a Brainz Group.
+- **Marca, estilo e modo:** são escolhidos no `<html>` do app, pelos atributos `data-brand` e `data-style` e pela classe `dark` ([passo 6](#6-escolher-a-marca-o-estilo-e-o-modo)). Sem os atributos, vale a Brainz Group no estilo padrão.
 
 Nesta página o app novo se chama `meu-app`. Troque o nome da pasta e o `name` do `package.json` pelo nome do seu projeto. Os comandos são do PowerShell, no Windows, e rodam na raiz do repositório.
 
@@ -227,7 +227,7 @@ O `typecheck` passa o `-p tsconfig.app.json` porque o `tsconfig.json` tem `"file
 </html>`}
 />
 
-O `lang="pt-BR"` faz o leitor de tela ler em português. O `data-brand` (a marca) e a classe `dark` (o modo) também ficam no `<html>`, como explicam as seções [Modo escuro](#modo-escuro) e [Marca](#marca).
+O `lang="pt-BR"` faz o leitor de tela ler em português. O `data-brand` (a marca), o `data-style` (o estilo) e a classe `dark` (o modo) também ficam no `<html>`, como explicam o [passo 6](#6-escolher-a-marca-o-estilo-e-o-modo) e as seções [Modo escuro](#modo-escuro) e [Marca e estilo](#marca-e-estilo).
 
 ## 5. Estilos e entrada
 
@@ -302,18 +302,16 @@ O Tailwind 4 só gera as classes que encontra nos arquivos que ele lê. Elas vê
 
 O `globals.css` tem mais duas linhas `@source`, presentes desde o primeiro commit do repositório: `"../../../apps/**/*.{ts,tsx,mdx}"` e `"../../../components/**/*.{ts,tsx}"`. Relativas ao `globals.css`, elas apontam para `packages/apps` e `packages/components`, pastas que não existem, e hoje não cobrem nada. Por isso cada app gera só as classes dele: uma classe usada só no Storybook não entra no CSS do `apps/web`.
 
-## 6. Escolher a marca e o modo
+## 6. Escolher a marca, o estilo e o modo
 
-O `globals.css` já tem os tokens de todas as marcas. O app só diz qual vale, no `<html>`:
+O `globals.css` já tem os tokens de todas as marcas e estilos. O app só diz qual vale, no `<html>`. As marcas são a Brainz Group e o SESI; um produto da marca, como o SyncFlow S1 da Brainz Group, é um **estilo** dela (atributo `data-style`), e não uma marca à parte:
 
-<ScrollTable label="Marcas disponíveis">
+<ScrollTable label="Marcas e estilos disponíveis">
   <table>
     <thead>
       <tr>
-        <th>Marca</th>
-        <th>
-          Valor de <code>data-brand</code>
-        </th>
+        <th>Marca e estilo</th>
+        <th>Atributos</th>
         <th>Tokens</th>
       </tr>
     </thead>
@@ -321,21 +319,21 @@ O `globals.css` já tem os tokens de todas as marcas. O app só diz qual vale, n
       <tr>
         <td>Brainz Group (padrão)</td>
         <td>
-          <code>brainz</code>, ou sem o atributo
+          <code>data-brand="brainz"</code>, ou sem o atributo
         </td>
         <td>Escala Primária da Brainz Group.</td>
       </tr>
       <tr>
         <td>SESI</td>
         <td>
-          <code>sesi</code>
+          <code>data-brand="sesi"</code>
         </td>
         <td>Tokens oficiais do SI Design System (cores, neutros, raio e fundo da página).</td>
       </tr>
       <tr>
-        <td>SyncFlow S1</td>
+        <td>Brainz Group, estilo SyncFlow S1</td>
         <td>
-          <code>syncflow-s1</code>
+          <code>data-style="syncflow-s1"</code> (com <code>data-brand="brainz"</code> ou sem ele)
         </td>
         <td>Verde do S1 sobre os neutros Olive do preset shadcn <code>b6tOz1yMq</code>, com o fundo, a barra lateral e o raio do SyncFlow S1.</td>
       </tr>
@@ -351,17 +349,147 @@ O `globals.css` já tem os tokens de todas as marcas. O app só diz qual vale, n
   code={`<html lang="pt-BR" data-brand="sesi">`}
 />
 
-**Um app que troca de marca** chama o `setBrand`, que grava o atributo no `<html>`. Os componentes não mudam: só os tokens trocam, e os blocos leem o logo da marca ativa pelo `useBrand()`.
+Um app do SyncFlow fixa o estilo da mesma forma: `<html lang="pt-BR" data-style="syncflow-s1">`.
+
+**Um app que troca de marca ou de estilo** chama o `setBrand` ou o `setStyle`, que gravam os atributos no `<html>`. Os componentes não mudam: só os tokens trocam, e os blocos leem o logo ativo pelo `useBrand()` (o SyncFlow S1 traz o próprio logo e nome).
 
 <Source
   language="tsx"
   dark
-  code={`import { setBrand } from "@brainz-group/ui/brand/use-brand"
+  code={`import { setBrand, setStyle } from "@brainz-group/ui/brand/use-brand"
 
-setBrand("sesi")   // ou "brainz", ou "syncflow-s1"`}
+setBrand("sesi")         // ou "brainz"
+setStyle("syncflow-s1")  // estilo da Brainz Group; "default" volta ao padrão`}
 />
 
-**O modo** é a classe `dark` no `<html>`. O `ThemeProvider` copiado no passo 2 põe a classe sozinho, seguindo o sistema operacional. Os detalhes de cada um estão em [Modo escuro](#modo-escuro) e [Marca](#marca); a página [Temas](?path=/docs/temas--docs) mostra os tokens de cada marca e como adicionar uma nova.
+### Como estruturar no app
+
+Marca e estilo formam dois níveis: a **marca** (`data-brand`) é o cliente ou a empresa, e o **estilo** (`data-style`) é um produto dentro dela. Hoje são três combinações:
+
+<ScrollTable label="Combinações de marca e estilo">
+  <table>
+    <thead>
+      <tr>
+        <th>Produto</th>
+        <th>
+          <code>&lt;html&gt;</code>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Brainz Group, estilo padrão</td>
+        <td>
+          <code>{'<html lang="pt-BR">'}</code> (nada a gravar)
+        </td>
+      </tr>
+      <tr>
+        <td>SyncFlow S1 (estilo da Brainz Group)</td>
+        <td>
+          <code>{'<html lang="pt-BR" data-style="syncflow-s1">'}</code>
+        </td>
+      </tr>
+      <tr>
+        <td>SESI</td>
+        <td>
+          <code>{'<html lang="pt-BR" data-brand="sesi">'}</code>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</ScrollTable>
+
+Escolha a forma pelo jeito que o app decide a aparência:
+
+1. **Um produto com aparência fixa** (o caso comum: o app do SyncFlow, o app do SESI). Grave os atributos no `index.html`, como na tabela. Não precisa de código, e a página já abre com as cores certas, sem piscar.
+2. **Um app em que a pessoa escolhe** (uma demo, um painel de vários produtos). Aplique a escolha salva antes de o React montar, com um script curto no `<head>` do `index.html`, e troque em tempo de execução com o `setBrand` e o `setStyle`:
+
+<Source
+  language="html"
+  dark
+  code={`<head>
+  <!-- Antes do CSS e do main.tsx: aplica a última escolha sem piscar -->
+  <script>
+    try {
+      const root = document.documentElement
+      const brand = localStorage.getItem("brand")
+      const style = localStorage.getItem("style")
+      if (brand) root.dataset.brand = brand
+      if (style) root.dataset.style = style
+    } catch {}
+  </script>
+</head>`}
+/>
+
+<Source
+  language="tsx"
+  dark
+  code={`import { brandList } from "@brainz-group/ui/brand/brands"
+import { setBrand, setStyle, useBrand } from "@brainz-group/ui/brand/use-brand"
+
+function save() {
+  const { brand, style } = document.documentElement.dataset
+  try {
+    localStorage.setItem("brand", brand ?? "brainz")
+    if (style) localStorage.setItem("style", style)
+    else localStorage.removeItem("style")
+  } catch {}
+}
+
+export function AppearancePicker() {
+  const active = useBrand() // marca, estilo e o logo que vale agora
+
+  return (
+    <div>
+      {brandList.map((brand) => (
+        <button
+          key={brand.id}
+          type="button"
+          aria-pressed={active.id === brand.id}
+          onClick={() => {
+            setBrand(brand.id) // volta ao estilo padrão se a marca não tiver o atual
+            save()
+          }}
+        >
+          Usar a marca {brand.name}
+        </button>
+      ))}
+      {/* Só os estilos da marca ativa: o SyncFlow S1 aparece só na Brainz Group */}
+      {active.brand.styles.length > 1
+        ? active.brand.styles.map((style) => (
+            <button
+              key={style.id}
+              type="button"
+              aria-pressed={active.style.id === style.id}
+              onClick={() => {
+                setStyle(style.id)
+                save()
+              }}
+            >
+              Usar o estilo {style.label}
+            </button>
+          ))
+        : null}
+    </div>
+  )
+}`}
+/>
+
+Se a política de segurança do app (CSP) bloquear scripts em linha, grave os atributos pelo servidor, como no caso 3.
+
+3. **Um app que atende vários clientes pelo servidor**. O servidor escreve os atributos do cliente no `<html>` da resposta, do mesmo jeito que o `index.html` do caso 1. O React só lê o resultado pelo `useBrand()`.
+
+Regras que valem nos três casos:
+
+- **Os atributos ficam no `<html>`.** Num elemento interno eles não fazem nada, porque os papéis são resolvidos no `:root`.
+- **O estilo pertence a uma marca.** O `data-style="syncflow-s1"` só vale na Brainz Group (com `data-brand="brainz"` ou sem o `data-brand`). No SESI ele é ignorado, e o `useBrand()` devolve o SESI. Por isso um seletor mostra só os estilos da marca ativa (`useBrand().brand.styles`), e a troca de marca passa pelo `setBrand`, que tira o estilo quando a marca nova não o tem.
+- **Logo e nome saem do `useBrand()`.** No estilo SyncFlow S1 ele devolve o logo, o símbolo e o nome do SyncFlow; os blocos (Dashboard, Login, Cadastro) já usam isso quando você não passa a prop `brand`.
+- **O modo é independente.** A classe `dark`, posta pelo `ThemeProvider`, combina com qualquer marca e estilo. O SESI não tem modo escuro.
+- **Quem vem da 0.1.0:** na 0.1.0 do pacote npm, o SyncFlow S1 é a marca `data-brand="syncflow-s1"`, e o `data-style` e o `setStyle` não existem. Eles chegam na versão seguinte à 0.1.0: ao atualizar o pacote, troque `data-brand="syncflow-s1"` por `data-style="syncflow-s1"` (e `setBrand("syncflow-s1")` por `setStyle("syncflow-s1")`). Enquanto o app instalar a 0.1.0, mantenha o `data-brand`.
+
+Para conferir, abra o console do navegador no app: `document.documentElement.dataset` mostra a marca e o estilo gravados, e `getComputedStyle(document.documentElement).getPropertyValue("--primary")` mostra a cor da ação primária que está valendo.
+
+**O modo** é a classe `dark` no `<html>`. O `ThemeProvider` copiado no passo 2 põe a classe sozinho, seguindo o sistema operacional. Os detalhes de cada um estão em [Modo escuro](#modo-escuro) e [Marca e estilo](#marca-e-estilo); a página [Temas](?path=/docs/temas--docs) mostra os tokens de cada marca e como adicionar uma nova.
 
 ## 7. Registrar o app no workspace
 
@@ -492,17 +620,18 @@ setTheme("dark") // "light", "dark" ou "system"`}
 
 Sem o `ThemeProvider`, basta pôr e tirar a classe: `document.documentElement.classList.toggle("dark")`.
 
-## Marca
+## Marca e estilo
 
-A marca ativa é o atributo `data-brand` no `<html>`: `brainz` (a Brainz Group, padrão também sem o atributo), `sesi` (tokens e logo oficiais do SI Design System) ou `syncflow-s1` (o tema do SyncFlow no módulo S1). As cores e a fonte trocam pelo CSS; os blocos leem o logo pelo `useBrand()`.
+A marca ativa é o atributo `data-brand` no `<html>`: `brainz` (a Brainz Group, padrão também sem o atributo) ou `sesi` (tokens e logo oficiais do SI Design System). Dentro da marca, o atributo `data-style` escolhe um estilo de produto: hoje só a Brainz Group tem um, o `syncflow-s1` (o SyncFlow no módulo S1). Sem o atributo, ou com um estilo que a marca não tem, vale o estilo padrão da marca. As cores e a fonte trocam pelo CSS; os blocos leem o logo pelo `useBrand()`.
 
 <Source
   language="tsx"
   dark
-  code={`import { setBrand, useBrand } from "@brainz-group/ui/brand/use-brand"
+  code={`import { setBrand, setStyle, useBrand } from "@brainz-group/ui/brand/use-brand"
 
-const brand = useBrand() // { id, name, description, illustrative, Logo, Mark, headerLogo }
+const brand = useBrand() // { id, name, brand, style, Logo, Mark, headerLogo… }
 setBrand("sesi")         // grava data-brand="sesi" no <html>
+setStyle("syncflow-s1")  // grava data-style="syncflow-s1" (só vale na Brainz Group)
 
 <brand.Logo className="h-8 w-auto" title={brand.name} />`}
 />
@@ -511,7 +640,7 @@ Um projeto de uma marca só pode fixar o atributo direto no HTML: `<html lang="p
 
 ## CLI do shadcn
 
-O `components.json` copiado é o mesmo do `apps/web`: estilo `base-rhea`, Base UI, lucide, RTL ligado, o CSS em `../../packages/ui/src/styles/globals.css` e o alias `ui` em `@brainz-group/ui/components`. Com ele, o CLI e os editores sabem onde ficam os componentes do monorepo.
+O `components.json` copiado é o mesmo do `apps/web`: estilo `base-luma`, Base UI, lucide, RTL ligado, o CSS em `../../packages/ui/src/styles/globals.css` e o alias `ui` em `@brainz-group/ui/components`. Com ele, o CLI e os editores sabem onde ficam os componentes do monorepo.
 
 - **Componentes novos entram no pacote.** Rode `npx.cmd shadcn add <nome>` dentro de `packages/ui`, onde fica o CLI na versão fixa. Assim o componente fica disponível para todos os apps.
 - **O `shadcn add` sobrescreve.** Ele escreve por cima dos componentes já ajustados (cores, foco, textos em português) e dos blocos. Revise o diff e reaplique as decisões registradas no comentário do topo de cada arquivo.
@@ -573,7 +702,7 @@ createRoot(document.getElementById("root")!).render(
 )`}
 />
 
-A marca e o modo ficam no `<html>`, como no monorepo ([passo 6](#6-escolher-a-marca-e-o-modo)): `data-brand="sesi"` ou `data-brand="syncflow-s1"` (sem o atributo, vale a Brainz Group) e a classe `dark` para o modo escuro. Os caminhos de import são os da tabela [Como importar](#como-importar).
+A marca e o modo ficam no `<html>`, como no monorepo ([passo 6](#6-escolher-a-marca-o-estilo-e-o-modo)): `data-brand="sesi"` (sem o atributo, vale a Brainz Group), `data-style="syncflow-s1"` para o estilo SyncFlow S1 da Brainz Group e a classe `dark` para o modo escuro. O `data-style` vale a partir da versão seguinte à 0.1.0; na 0.1.0, o SyncFlow S1 ainda é `data-brand="syncflow-s1"`. Os caminhos de import são os da tabela [Como importar](#como-importar).
 
 ### Atualizar
 

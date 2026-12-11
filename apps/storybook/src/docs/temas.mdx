@@ -25,19 +25,19 @@ import {
 
 # Temas
 
-As cores, a fonte, o raio e o logo vêm de uma **marca**. Os componentes são os mesmos em todas: trocar de marca não muda nenhum componente.
+As cores, a fonte, o raio e o logo vêm de uma **marca**: a Brainz Group ou o SESI. Dentro de uma marca, um **estilo de produto** troca o visual para um produto dela: a Brainz Group tem o estilo padrão e o do **SyncFlow S1**, um produto da marca; o SESI tem só o padrão. Os componentes são os mesmos em todas: trocar de marca ou de estilo não muda nenhum componente. (Este "estilo" é o da marca, no atributo `data-style`; não confunda com o estilo `luma` do shadcn, que dá as medidas dos componentes.)
 
-Esta página lê o tema ao vivo. Troque **Marca** e **Modo** na barra de ferramentas do Storybook e acompanhe as amostras, as tabelas e as pré-visualizações.
+Esta página lê o tema ao vivo. Troque **Marca**, **Estilo** e **Modo** na barra de ferramentas do Storybook e acompanhe as amostras, as tabelas e as pré-visualizações. O menu **Estilo** só aparece com a Brainz Group.
 
 <ActiveTheme />
 
-## Marcas instaladas
+## Marcas e estilos instalados
 
-<ScrollTable label="Marcas instaladas">
+<ScrollTable label="Marcas e estilos instalados">
   <table>
     <thead>
       <tr>
-        <th>Marca</th>
+        <th>Marca e estilo</th>
         <th>Cor da interface</th>
         <th>Neutros</th>
         <th>Fundo da página</th>
@@ -47,28 +47,28 @@ Esta página lê o tema ao vivo. Troque **Marca** e **Modo** na barra de ferrame
     </thead>
     <tbody>
       <tr>
-        <td><strong>Brainz Group</strong><br /><code>brainz</code> (padrão)</td>
+        <td><strong>Brainz Group</strong>, estilo padrão<br /><code>data-brand="brainz"</code> (padrão)</td>
         <td>azul, 500 = <code>#4787F0</code></td>
         <td>mist, do shadcn</td>
-        <td>branco</td>
-        <td>~13px</td>
+        <td>azul bem claro <code>#F5FAFF</code>, barra lateral branca</td>
+        <td>pílula (~36px no Card)</td>
         <td>sim</td>
       </tr>
       <tr>
-        <td><strong>SESI</strong><br /><code>sesi</code></td>
+        <td><strong>Brainz Group</strong>, estilo <strong>SyncFlow S1</strong><br /><code>data-style="syncflow-s1"</code></td>
+        <td>verde S1, 500 = <code>#BFE98D</code></td>
+        <td>olive, do shadcn</td>
+        <td><code>#F4F4F0</code></td>
+        <td>pílula, como o padrão</td>
+        <td>sim</td>
+      </tr>
+      <tr>
+        <td><strong>SESI</strong><br /><code>data-brand="sesi"</code></td>
         <td>verde, 500 = <code>#52AE32</code></td>
         <td>Neutral, do SI DS</td>
         <td><code>#F9FFF9</code></td>
         <td>4px</td>
         <td>não</td>
-      </tr>
-      <tr>
-        <td><strong>SyncFlow S1</strong><br /><code>syncflow-s1</code></td>
-        <td>verde S1, 500 = <code>#BFE98D</code></td>
-        <td>olive, do shadcn</td>
-        <td><code>#F4F4F0</code></td>
-        <td>~25px, quase pílula</td>
-        <td>sim</td>
       </tr>
     </tbody>
   </table>
@@ -76,17 +76,17 @@ Esta página lê o tema ao vivo. Troque **Marca** e **Modo** na barra de ferrame
 
 - **Brainz Group:** a marca padrão. A Primária vem da paleta oficial (`brand/paleta-primaria.png`). Os neutros, o vermelho de erro, a fonte e o modo escuro ainda são **PROVISÓRIOS**.
 - **SESI:** tokens e logo oficiais do **SI Design System**, a biblioteca do Sistema Indústria. O SI DS **não tem modo escuro**, então o SESI é só claro.
-- **SyncFlow S1:** o tema do produto SyncFlow no módulo S1, sobre os neutros olive do preset shadcn `b6tOz1yMq`, nos dois modos.
+- **SyncFlow S1:** um estilo da Brainz Group, para o produto SyncFlow no módulo S1, sobre os neutros olive do preset shadcn `b6tOz1yMq`, nos dois modos. Traz o logo e o nome do SyncFlow. Não existe no SESI: lá, `data-style="syncflow-s1"` não muda nada.
 
-Cada marca tem **uma cor só** na interface. As outras cores que aparecem nos logos (o `#305BA3` da Brainz Group, o azul `#164194` do SESI, o ciano e o azul do SyncFlow) ficam só no logo; nenhum token as usa.
+Cada marca e cada estilo têm **uma cor só** na interface. As outras cores que aparecem nos logos (o `#305BA3` da Brainz Group, o azul `#164194` do SESI, o ciano e o azul do SyncFlow) ficam só no logo; nenhum token as usa.
 
 ### Escalas
 
-A escala de cada marca. A marca ativa na barra de ferramentas fica aberta; as outras abrem e fecham pelo cabeçalho.
+A escala de cada marca e estilo. O ativo na barra de ferramentas fica aberto; os outros abrem e fecham pelo cabeçalho.
 
 <BrandScales />
 
-A escala da marca ativa, lida agora do CSS, com o contraste de cada passo no branco e na mist 950 (os dois fundos de página):
+A escala da marca (ou do estilo) ativa, lida agora do CSS, com o contraste de cada passo no branco e na mist 950 (os dois fundos de página):
 
 <LiveScale />
 
@@ -140,17 +140,17 @@ Superfícies, texto, bordas e estados. Na Brainz Group, os neutros são os do te
 
 Alguns papéis são da Big Brain, e não do shadcn, e existem para uma marca poder tingir uma parte da tela sem mexer nos componentes:
 
-- `--page`: o fundo da página. Na Brainz Group é o próprio `--background`; cards, diálogos e controles continuam no `--background` em qualquer marca.
+- `--page`: o fundo da página. Na Brainz Group é um tom claro do azul da marca (`#F5FAFF`), com a barra lateral branca e o item ativo na Primária 100, a mesma lógica do SyncFlow S1. Cards, diálogos e controles continuam no `--background` em qualquer marca.
 - `--field` e `--field-border`: o fundo e a borda dos campos. Na Brainz Group o campo é preenchido e a borda é transparente.
-- `--rail`: a trilha das Tabs e o osso do Skeleton. Na Brainz Group é a própria `--muted`.
+- `--rail`: a trilha das Tabs e o osso do Skeleton. Na Brainz Group tem o tom do campo, porque a `--muted` sumiria na página tingida.
 
 O `--success`, a variação favorável do KPI, também é da Big Brain. Ele é igual em todas as marcas, como o vermelho de erro.
 
-## O que cada marca sobrescreve
+## O que cada marca e estilo sobrescreve
 
-Uma marca troca só o **visual**: cores, raio e fonte. Nunca troca a estrutura: tamanhos, espaçamentos, markup e comportamento ficam iguais.
+Uma marca ou um estilo troca só o **visual**: cores, raio e fonte. Nunca troca a estrutura: tamanhos, espaçamentos, markup e comportamento ficam iguais.
 
-A troca acontece num bloco da marca no `globals.css`, que redeclara alguns papéis. Os papéis que a marca não redeclara ficam com o valor da Brainz Group.
+A troca acontece num bloco no `globals.css`, que redeclara alguns papéis. Os papéis que o bloco não redeclara ficam com o valor da Brainz Group.
 
 ### SESI
 
@@ -167,22 +167,29 @@ O SESI sobrescreve os papéis abaixo, **só no claro**: o SI Design System não 
 
 <RoleMapTable rows={sesiRoleOverrides} modes="light" caption="Papéis que o SESI sobrescreve (só claro)" />
 
-### SyncFlow S1
+### SyncFlow S1 (estilo da Brainz Group)
 
-O SyncFlow S1 sobrescreve **todos** os papéis, nos dois modos: os neutros viram olive, e a ação, o foco e os gráficos viram o verde S1. A escala S1 é clara, então a ação primária usa a 900 com branco no claro e a 500 com texto grafite no escuro, como no SyncFlow. Os ajustes de contraste em relação ao SyncFlow estão marcados com "A11Y".
+O estilo SyncFlow S1 sobrescreve **todos** os papéis, nos dois modos: os neutros viram olive, e a ação, o foco e os gráficos viram o verde S1. A escala S1 é clara, então a ação primária usa a 900 com branco no claro e a 500 com texto grafite no escuro, como no SyncFlow. Os ajustes de contraste em relação ao SyncFlow estão marcados com "A11Y".
 
 <Source
   language="css"
   dark
-  code={`/* claro */
-:root[data-brand="syncflow-s1"]:not(.dark) {
+  code={`/* Só na Brainz Group: com data-brand="brainz" ou sem data-brand.
+   Mais específico que os blocos da marca, então ganha deles. */
+:root:is(:not([data-brand]), [data-brand="brainz"])[data-style="syncflow-s1"] {
+  --bb-primary-500: #bfe98d;
+  /* … primitivas */
+}
+
+/* claro */
+:root:is(:not([data-brand]), [data-brand="brainz"])[data-style="syncflow-s1"]:not(.dark) {
   --primary: var(--bb-primary-900);
   /* … */
 }
 
 /* escuro: os dois seletores, porque um .dark interno redeclara os papéis */
-:root[data-brand="syncflow-s1"].dark,
-:root[data-brand="syncflow-s1"] .dark {
+:root:is(:not([data-brand]), [data-brand="brainz"])[data-style="syncflow-s1"].dark,
+:root:is(:not([data-brand]), [data-brand="brainz"])[data-style="syncflow-s1"] .dark {
   --primary: var(--bb-primary-500);
   /* … */
 }`}
@@ -198,11 +205,11 @@ Cada superfície tem um par `<papel>` + `<papel>-foreground`, para o texto e os 
 
 O axe dos testes só mede texto. Os números de anel, borda e gráfico precisam ser conferidos à mão (ou nesta tabela) sempre que um valor mudar.
 
-## Troca de marca
+## Troca de marca e de estilo
 
-A marca ativa é o atributo `data-brand` no `<html>`. Sem o atributo, ou com um valor desconhecido, vale a Brainz Group.
+A marca ativa é o atributo `data-brand` no `<html>`. Sem o atributo, ou com um valor desconhecido, vale a Brainz Group. O estilo é o atributo `data-style`, também no `<html>`: sem ele, ou com um estilo que a marca não tem, vale o estilo padrão da marca.
 
-O atributo **precisa estar no `<html>`**: o seletor de cada marca é `:root[data-brand="<id>"]`, que só casa com o elemento raiz, e os papéis são declarados no `:root` e resolvem as primitivas ali. Um `data-brand` num elemento interno não muda nada.
+Os atributos **precisam estar no `<html>`**: o seletor de cada marca é `:root[data-brand="<id>"]`, que só casa com o elemento raiz, e os papéis são declarados no `:root` e resolvem as primitivas ali. Um `data-brand` ou `data-style` num elemento interno não muda nada.
 
 Num projeto de uma marca só, grave o atributo no `index.html`. Assim a página já abre com a marca certa, sem piscar:
 
@@ -215,60 +222,73 @@ Num projeto de uma marca só, grave o atributo no `index.html`. Assim a página 
 </html>`}
 />
 
-Para trocar em tempo de execução (um seletor de marca, por exemplo), use o `setBrand`. As cores e a fonte trocam sozinhas pelo CSS. O que o CSS não carrega, como o logo, sai do registro pelo `useBrand`, que acompanha o atributo:
+Para trocar em tempo de execução (um seletor de marca, por exemplo), use o `setBrand` e o `setStyle`. As cores e a fonte trocam sozinhas pelo CSS. O que o CSS não carrega, como o logo, sai do registro pelo `useBrand`, que acompanha os dois atributos. O `setBrand` volta ao estilo padrão quando a marca nova não tem o estilo ativo:
 
 <Source
   language="tsx"
   dark
   code={`import { brandList } from "@brainz-group/ui/brand/brands"
-import { setBrand, useBrand } from "@brainz-group/ui/brand/use-brand"
+import { setBrand, setStyle, useBrand } from "@brainz-group/ui/brand/use-brand"
 
 export function BrandSwitcher() {
-  const brand = useBrand()
+  const active = useBrand() // marca, estilo e o logo que vale
 
   return (
     <div>
-      <brand.Logo title={brand.name} className="h-6 w-auto" />
+      <active.Logo title={active.name} className="h-6 w-auto" />
       {brandList.map((item) => (
         <button
           key={item.id}
           type="button"
-          aria-pressed={brand.id === item.id}
+          aria-pressed={active.id === item.id}
           onClick={() => setBrand(item.id)}
         >
           Usar a marca {item.name}
         </button>
       ))}
+      {/* Os estilos só da marca ativa: o SyncFlow S1 só na Brainz Group */}
+      {active.brand.styles.length > 1
+        ? active.brand.styles.map((style) => (
+            <button
+              key={style.id}
+              type="button"
+              aria-pressed={active.style.id === style.id}
+              onClick={() => setStyle(style.id)}
+            >
+              Usar o estilo {style.label}
+            </button>
+          ))
+        : null}
     </div>
   )
 }`}
 />
 
-A marca e o modo são independentes e se combinam: o modo escuro é a classe `.dark` no `<html>` (a mesma do `ThemeProvider` de `apps/web` e da variante `dark:`), nas marcas que têm modo escuro (a Brainz Group e o SyncFlow S1).
+A marca, o estilo e o modo são independentes e se combinam: o modo escuro é a classe `.dark` no `<html>` (a mesma do `ThemeProvider` de `apps/web` e da variante `dark:`), onde há modo escuro (a Brainz Group, nos dois estilos).
 
 <Source language="html" dark code={`<html lang="pt-BR" class="dark" data-brand="brainz">`} />
 
 ### No SyncFlow
 
-Um app do SyncFlow escolhe o tema com `data-brand="syncflow-s1"` no `<html>`, importando o `globals.css` da biblioteca, como qualquer outra marca. O modo escuro continua independente: a classe `.dark` no `<html>`, a mesma que o SyncFlow já usa. O atributo `data-module` do SyncFlow não é lido pela biblioteca; quem adota o tema passa a gravar o `data-brand` (a adoção no app fica fora desta biblioteca).
+Um app do SyncFlow escolhe o estilo com `data-style="syncflow-s1"` no `<html>` (a marca é a Brainz Group, a padrão, então o `data-brand` pode ficar de fora), importando o `globals.css` da biblioteca. O modo escuro continua independente: a classe `.dark` no `<html>`, a mesma que o SyncFlow já usa. O atributo `data-module` do SyncFlow não é lido pela biblioteca; quem adota o estilo passa a gravar o `data-style` (a adoção no app fica fora desta biblioteca). Até a versão 0.1.0 do pacote, o SyncFlow S1 era uma marca (`data-brand="syncflow-s1"`). O `data-style` e o `setStyle` chegam na versão seguinte à 0.1.0: um app que ainda instala a 0.1.0 continua com `data-brand="syncflow-s1"` até atualizar o pacote.
 
 <Source
   language="html"
   dark
   code={`<!-- claro -->
-<html lang="pt-BR" data-brand="syncflow-s1">
+<html lang="pt-BR" data-style="syncflow-s1">
 
 <!-- escuro -->
-<html lang="pt-BR" class="dark" data-brand="syncflow-s1">`}
+<html lang="pt-BR" class="dark" data-style="syncflow-s1">`}
 />
 
 <Source
   language="tsx"
   dark
   code={`import "@brainz-group/ui/globals.css"
-import { setBrand } from "@brainz-group/ui/brand/use-brand"
+import { setStyle } from "@brainz-group/ui/brand/use-brand"
 
-setBrand("syncflow-s1") // grava data-brand="syncflow-s1" no <html>
+setStyle("syncflow-s1") // grava data-style="syncflow-s1" no <html>
 document.documentElement.classList.toggle("dark", prefereEscuro)`}
 />
 
@@ -302,7 +322,7 @@ No `globals.css`, um bloco `:root[data-brand="<id>"]` com a escala Primária de 
   );
   --bb-ink: #262626;
   --bb-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.1389rem; /* 4px nos controles */
+  --radius: 0.104rem; /* ~4px nos controles */
 }`}
 />
 
@@ -381,21 +401,25 @@ Os papéis apontam para passos fixos da escala, então a escala da marca nova pr
   </table>
 </ScrollTable>
 
-Se um passo não cumprir e a escala for sua, ajuste a claridade dele. Se a escala for oficial e não puder mudar, como a do SESI e a do SyncFlow S1, sobrescreva o papel no bloco da marca, apontando para um passo que cumpra a regra (veja **O que cada marca sobrescreve**). Nunca troque o passo no `:root`, porque isso mudaria todas as marcas.
+Se um passo não cumprir e a escala for sua, ajuste a claridade dele. Se a escala for oficial e não puder mudar, como a do SESI e a do estilo SyncFlow S1, sobrescreva o papel no bloco da marca, apontando para um passo que cumpra a regra (veja **O que cada marca e estilo sobrescreve**). Nunca troque o passo no `:root`, porque isso mudaria todas as marcas.
 
 Com a marca ativa na barra de ferramentas, as amostras de **Escalas** e a tabela de **Contraste ao vivo** medem os números na hora. Depois, rode a suíte de acessibilidade na marca: `npm.cmd run test:sesi` (dentro de `apps/storybook`) roda todas as stories com o axe e `data-brand="sesi"`.
 
 ### 3. Registre a marca
 
-Em `packages/ui/src/brand/brands.tsx`, acrescente o id ao tipo `BrandId` e uma entrada ao registro, com o nome, o logo, o símbolo e a marcação `illustrative`. Faça um componente com o SVG oficial, como o `brainz-logo.tsx` e o `sesi-logo.tsx`. Enquanto o logo oficial não chega, use o genérico de `example-logo.tsx` (`createExampleLogo` e `createExampleMark`) e marque a marca como ilustrativa.
+Em `packages/ui/src/brand/brands.tsx`, acrescente o id ao tipo `BrandId` (e ao `AppearanceId`, a chave das tabelas da documentação) e uma entrada ao registro, com o nome, o logo, o símbolo, a marcação `illustrative` e a lista `styles`, que começa pelo estilo padrão. Faça um componente com o SVG oficial, como o `brainz-logo.tsx` e o `sesi-logo.tsx`. Enquanto o logo oficial não chega, use o genérico de `example-logo.tsx` (`createExampleLogo` e `createExampleMark`) e marque a marca como ilustrativa.
 
 <Source
   language="tsx"
   dark
-  code={`export type BrandId = "brainz" | "sesi" | "syncflow-s1"
+  code={`export type BrandId = "brainz" | "sesi"
 
 export const brands: Record<BrandId, BrandDefinition> = {
-  brainz: { /* … */ },
+  brainz: {
+    /* … */
+    // O padrão e o estilo do produto SyncFlow S1, com o logo dele
+    styles: [defaultStyle, { id: "syncflow-s1", label: "SyncFlow S1", /* … */ }],
+  },
   sesi: {
     id: "sesi",
     name: "SESI",
@@ -406,18 +430,20 @@ export const brands: Record<BrandId, BrandDefinition> = {
     Mark: SesiMark,
     // "mark": símbolo + nome em texto; "logo": o logo completo
     headerLogo: "logo",
+    styles: [defaultStyle], // só o estilo padrão
   },
-  "syncflow-s1": { /* … */ },
 }`}
 />
 
 ### 4. Ative a marca
 
-Grave `data-brand="<id>"` no `<html>` (no `index.html` ou com `setBrand`, veja **Troca de marca**). Componentes, gráficos e blocos passam a usar as cores, a fonte e o logo da marca.
+Grave `data-brand="<id>"` no `<html>` (no `index.html` ou com `setBrand`, veja **Troca de marca e de estilo**). Componentes, gráficos e blocos passam a usar as cores, a fonte e o logo da marca.
+
+Um **estilo de produto** dentro de uma marca segue o mesmo caminho: um bloco no `globals.css` com `[data-style="<id>"]`, restrito à marca (como o do SyncFlow S1), e uma entrada em `styles` da marca, com o nome e, se o produto tiver, o logo e o símbolo.
 
 ### Pré-visualização
 
-Componentes de verdade, das próprias páginas de cada um. Troque **Marca** e **Modo** na barra de ferramentas: o botão, o badge, o campo, o interruptor, o gráfico e o cartão mudam juntos, sem nenhuma prop nova.
+Componentes de verdade, das próprias páginas de cada um. Troque **Marca**, **Estilo** e **Modo** na barra de ferramentas: o botão, o badge, o campo, o interruptor, o gráfico e o cartão mudam juntos, sem nenhuma prop nova.
 
 <Canvas of={ButtonStories.Padrao} />
 
@@ -435,7 +461,7 @@ Componentes de verdade, das próprias páginas de cada um. Troque **Marca** e **
 
 ## Logos e imagens
 
-O logo não é uma cor, então o CSS não o troca: ele sai do registro de marcas. `useBrand()` devolve a marca ativa, com `Logo` (o logo completo) e `Mark` (o símbolo, para espaços pequenos). Os dois são componentes SVG que aceitam as props de `<svg>` e um `title` opcional:
+O logo não é uma cor, então o CSS não o troca: ele sai do registro de marcas. `useBrand()` devolve a marca ativa (ou o estilo ativo, quando ele traz o próprio logo, como o SyncFlow S1), com `Logo` (o logo completo) e `Mark` (o símbolo, para espaços pequenos). Os dois são componentes SVG que aceitam as props de `<svg>` e um `title` opcional:
 
 - sem `title`, o logo é decorativo (`aria-hidden`), para quando o nome da marca já aparece em texto ao lado;
 - com `title`, ele vira uma imagem com nome (`role="img"`).
@@ -444,7 +470,7 @@ O logo não é uma cor, então o CSS não o troca: ele sai do registro de marcas
 
 - **Brainz Group** (`BrainzLogo` e `BrainzMark`, em `packages/ui/src/brand/brainz-logo.tsx`): gerados do SVG oficial. A tinta ("BRAINZ") usa `currentColor` e segue a cor do texto em volta, por isso continua legível no escuro; "GROUP" usa a Primária 500. O símbolo tem duas formas, como no ícone oficial (`brand/brainz-group-icon.svg`): uma com o gradiente SVG da Primária 500 a `#305BA3` (as mesmas cores do `--bb-gradient`) e uma contornada na Primária 500. O `BrainzMark` e o favicon são gerados desse ícone.
 - **SESI** (`SesiLogo` e `SesiMark`, em `packages/ui/src/brand/sesi-logo.tsx`): gerados dos componentes oficiais do SI Design System (página Marca do Figma; os arquivos estão em `brand/sesi-logo.svg` e `brand/sesi-simbolo.svg`), com as cores do arquivo: "SESI" em `#164194`, o ponto do "I" na Pure `#52AE32` e a assinatura "Serviço Social da Indústria" em `#575756`. O símbolo é o favicon oficial, o "SI" num quadrado branco de cantos arredondados. As cores do logo são hex fixos, não tokens: o logo fica certo mesmo dentro de outra marca.
-- **SyncFlow S1** (`SyncflowLogo` e `SyncflowS1Mark`, em `packages/ui/src/brand/syncflow-logo.tsx`): gerados dos SVGs oficiais do SyncFlow (`brand/syncflow-logo.svg`, o logo horizontal, e `brand/syncflow-s1-simbolo.svg`, o símbolo do módulo S1). "SyncFlow" e a forma em tinta do símbolo usam `currentColor` (no arquivo, grafite `#373636` no colorido e `#E8EFE9` no negativo), então continuam legíveis no escuro. O símbolo do logo tem o gradiente da marca SyncFlow (verde do S1, ciano do S3 e azul do S5), que existe só no logo; o símbolo do S1 vai do S1 500 ao S1 900. O cabeçalho dos blocos usa `"mark"`: o símbolo do S1 com o nome em texto.
+- **SyncFlow S1**, estilo da Brainz Group (`SyncflowLogo` e `SyncflowS1Mark`, em `packages/ui/src/brand/syncflow-logo.tsx`): gerados dos SVGs oficiais do SyncFlow (`brand/syncflow-logo.svg`, o logo horizontal, e `brand/syncflow-s1-simbolo.svg`, o símbolo do módulo S1). "SyncFlow" e a forma em tinta do símbolo usam `currentColor` (no arquivo, grafite `#373636` no colorido e `#E8EFE9` no negativo), então continuam legíveis no escuro. O símbolo do logo tem o gradiente da marca SyncFlow (verde do S1, ciano do S3 e azul do S5), que existe só no logo; o símbolo do S1 vai do S1 500 ao S1 900. O cabeçalho dos blocos usa `"mark"`: o símbolo do S1 com o nome em texto.
 
 Os blocos de aplicação (Dashboard, Login e Cadastro) usam o mesmo caminho: sem a prop `brand`, mostram a marca ativa pelo `useBrand()`, do jeito que o registro pede em `headerLogo`: `"mark"` é o símbolo com o nome em texto (Brainz Group e SyncFlow S1) e `"logo"` é o logo completo, que já traz o nome (SESI; o nome continua para o leitor de tela em `sr-only`, e a barra recolhida do Dashboard volta ao símbolo); com ela, usam o nome e o logo que você passar. Imagens, como a capa do layout de autenticação, entram por props (`src` e `alt`, com `alt=""` quando a imagem é só decorativa), nunca embutidas no bloco. A seção Blocks documenta as props de cada um.
 
@@ -456,7 +482,7 @@ O modo escuro é a classe `.dark` num ancestral, normalmente o `<html>`. O bloco
 - o anel de foco passa da 600 para a 400, e o link da 600 para a 300, para manter o contraste no fundo escuro;
 - no escuro, o anel tem só 2,0:1 contra o botão primário, por isso o anel se afasta 2px pela cor do fundo (`ring-offset-2 ring-offset-background`).
 
-O modo escuro da Brainz Group ainda é **PROVISÓRIO**. O do SyncFlow S1 está na tabela da marca. O SESI não tem modo escuro.
+O modo escuro da Brainz Group ainda é **PROVISÓRIO**. O do estilo SyncFlow S1 está na tabela dele. O SESI não tem modo escuro.
 
 ## Gráficos
 
@@ -465,7 +491,7 @@ As cores de gráfico também são papéis: `--chart-1` a `--chart-5`, com uma fa
 - claro: Primária 500 a 900 (3,5 a 10,9:1 no branco);
 - escuro: Primária 200 a 600 (13,3 a 3,8:1 na mist 950).
 
-O SESI e o SyncFlow S1 trocam a faixa no bloco deles (veja as tabelas de cada marca). Um gráfico usa as séries pela configuração do `ChartContainer` (`color: "var(--chart-1)"`) e troca de marca e de modo sozinho. As cores de gráfico ainda são **PROVISÓRIAS**. Veja o [Chart](?path=/docs/componentes-chart--docs) para montar gráficos acessíveis (tabela de dados, legenda e tooltip).
+O SESI e o estilo SyncFlow S1 trocam a faixa no bloco deles (veja as tabelas de cada um). Um gráfico usa as séries pela configuração do `ChartContainer` (`color: "var(--chart-1)"`) e troca de marca e de modo sozinho. As cores de gráfico ainda são **PROVISÓRIAS**. Veja o [Chart](?path=/docs/componentes-chart--docs) para montar gráficos acessíveis (tabela de dados, legenda e tooltip).
 
 ## Veja também
 

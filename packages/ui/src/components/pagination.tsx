@@ -100,7 +100,7 @@ function PaginationPrevious({
     <PaginationLink
       aria-label="Ir para a página anterior"
       size="default"
-      className={cn("ps-1.5!", className)}
+      className={cn("ps-2!", className)}
       {...props}
     >
       <ChevronLeftIcon
@@ -122,7 +122,7 @@ function PaginationNext({
     <PaginationLink
       aria-label="Ir para a próxima página"
       size="default"
-      className={cn("pe-1.5!", className)}
+      className={cn("pe-2!", className)}
       {...props}
     >
       <span className="hidden sm:block">{text}</span>
@@ -143,7 +143,7 @@ function PaginationEllipsis({
     <span
       data-slot="pagination-ellipsis"
       className={cn(
-        "flex size-8 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
+        "flex size-9 items-center justify-center [&_svg:not([class*='size-'])]:size-4",
         className
       )}
       {...props}

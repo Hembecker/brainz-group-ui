@@ -17,12 +17,13 @@ import {
   CollapsibleTrigger,
 } from "@brainz-group/ui/components/collapsible"
 import {
-  brandList,
-  brands,
+  appearanceList,
+  appearances,
   defaultBrandId,
-  type BrandId,
+  defaultStyleId,
+  type AppearanceId,
 } from "@brainz-group/ui/brand/brands"
-import { useBrand, useBrandId } from "@brainz-group/ui/brand/use-brand"
+import { useAppearanceId, useBrand } from "@brainz-group/ui/brand/use-brand"
 import { cn } from "@brainz-group/ui/lib/utils"
 
 import { brandPrimitives, scaleSteps } from "./theme-data"
@@ -52,7 +53,10 @@ export function DocsSurface({
   )
 }
 
-/** Marca e modo ativos, com o logo da marca. Atualiza com a barra de ferramentas. */
+/**
+ * Marca, estilo e modo ativos, com o logo (o do estilo, se ele tiver um).
+ * Atualiza com a barra de ferramentas.
+ */
 export function ActiveTheme() {
   const brand = useBrand()
   const { mode } = parseThemeKey(useThemeKey())
@@ -65,7 +69,12 @@ export function ActiveTheme() {
         aria-live="polite"
       >
         <span>
-          Marca ativa: <strong className="font-semibold">{brand.name}</strong>
+          Marca ativa:{" "}
+          <strong className="font-semibold">{brand.brand.name}</strong>
+        </span>
+        <span aria-hidden="true">·</span>
+        <span>
+          Estilo <strong className="font-semibold">{brand.style.label}</strong>
         </span>
         <span aria-hidden="true">·</span>
         <span>Modo {mode === "dark" ? "escuro" : "claro"}</span>
@@ -80,9 +89,12 @@ export function ActiveTheme() {
       ) : null}
       <p className="w-full text-sm text-muted-foreground">
         Troque a marca em{" "}
-        <strong className="font-medium text-foreground">Marca</strong> e o modo
+        <strong className="font-medium text-foreground">Marca</strong>, o estilo
+        do produto em{" "}
+        <strong className="font-medium text-foreground">Estilo</strong> e o modo
         em <strong className="font-medium text-foreground">Modo</strong>, na
-        barra de ferramentas do Storybook: tudo nesta página acompanha.
+        barra de ferramentas do Storybook: tudo nesta página acompanha. O
+        SyncFlow S1 é um estilo da Brainz Group; no SESI, ele não muda nada.
       </p>
     </DocsSurface>
   )
@@ -105,7 +117,9 @@ function ratioText(color: Rgba | null, against: Rgba | null) {
 export function LiveScale() {
   const { key, values } = useResolvedTokens(primaryNames)
   const { brand } = parseThemeKey(key)
-  const brandId: BrandId = brand in brands ? (brand as BrandId) : "brainz"
+  const brandId: AppearanceId = Object.hasOwn(appearances, brand)
+    ? (brand as AppearanceId)
+    : "brainz"
   const primitives = brandPrimitives[brandId]
   const expected = primitives.primary
   const references = React.useMemo(
@@ -121,7 +135,7 @@ export function LiveScale() {
   return (
     <DocsSurface>
       <p className="mb-3 text-sm font-medium">
-        Primária · {brands[brandId].name}
+        Primária · {appearances[brandId].name}
       </p>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-3">
         {scaleSteps.map((step) => {
@@ -179,7 +193,7 @@ export function GradientSwatch() {
   )
 }
 
-function PrimaryRow({ id }: { id: BrandId }) {
+function PrimaryRow({ id }: { id: AppearanceId }) {
   const { primary: values, primaryBase: base } = brandPrimitives[id]
   return (
     <ul
@@ -217,17 +231,17 @@ function fontName(stack: string) {
 }
 
 /**
- * Todas as marcas instaladas, uma por linha, com os hex copiados do
- * globals.css (uma marca inativa não pode ser lida do CSS, porque os papéis
- * resolvem no :root). A marca ativa fica aberta e em destaque; as outras
- * ficam recolhidas. Trocar a marca na barra abre a nova e recolhe as demais,
- * e cada uma abre e fecha à mão pelo cabeçalho.
+ * Todas as marcas e estilos instalados, um por linha, com os hex copiados do
+ * globals.css (uma aparência inativa não pode ser lida do CSS, porque os
+ * papéis resolvem no :root). A ativa fica aberta e em destaque; as outras
+ * ficam recolhidas. Trocar a marca ou o estilo na barra abre a nova e recolhe
+ * as demais, e cada uma abre e fecha à mão pelo cabeçalho.
  */
 export function BrandScales() {
-  const activeId = useBrandId()
-  const [open, setOpen] = React.useState<Partial<Record<BrandId, boolean>>>(
-    () => ({ [activeId]: true })
-  )
+  const activeId = useAppearanceId()
+  const [open, setOpen] = React.useState<
+    Partial<Record<AppearanceId, boolean>>
+  >(() => ({ [activeId]: true }))
   // A troca de marca na barra abre a nova e recolhe as outras. Ajuste de
   // estado durante o render, como pede o React, em vez de um efeito.
   const [openedFor, setOpenedFor] = React.useState(activeId)
@@ -238,20 +252,21 @@ export function BrandScales() {
 
   return (
     <div className="sb-unstyled my-6 grid gap-3 font-sans">
-      {brandList.map((brand) => {
-        const primitives = brandPrimitives[brand.id]
-        const active = brand.id === activeId
-        const isOpen = open[brand.id] ?? false
+      {appearanceList.map((brand) => {
+        const primitives = brandPrimitives[brand.key]
+        const active = brand.key === activeId
+        const isOpen = open[brand.key] ?? false
+        const isStyle = brand.style.id !== defaultStyleId
         return (
           <Collapsible
-            key={brand.id}
+            key={brand.key}
             open={isOpen}
             onOpenChange={(next) =>
-              setOpen((current) => ({ ...current, [brand.id]: next }))
+              setOpen((current) => ({ ...current, [brand.key]: next }))
             }
             render={
               <section
-                aria-labelledby={`marca-${brand.id}`}
+                aria-labelledby={`marca-${brand.key}`}
                 className={cn(
                   "rounded-2xl border bg-background text-foreground",
                   active ? "border-primary shadow-sm" : "border-border"
@@ -259,7 +274,7 @@ export function BrandScales() {
               />
             }
           >
-            <h3 id={`marca-${brand.id}`} className="text-base">
+            <h3 id={`marca-${brand.key}`} className="text-base">
               <CollapsibleTrigger className="group/trigger flex w-full cursor-pointer flex-wrap items-center gap-x-3 gap-y-2 rounded-2xl p-4 text-start outline-none focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background">
                 <ChevronRightIcon
                   aria-hidden="true"
@@ -267,10 +282,12 @@ export function BrandScales() {
                 />
                 <span className="font-semibold">{brand.name}</span>
                 <span className="text-xs text-muted-foreground">
-                  {brand.id}
+                  {isStyle
+                    ? `estilo da ${brand.brand.name} · ${brand.style.id}`
+                    : brand.id}
                 </span>
                 {active ? <Badge>Ativa</Badge> : null}
-                {brand.id === defaultBrandId ? (
+                {brand.id === defaultBrandId && !isStyle ? (
                   <Badge variant="secondary">Padrão</Badge>
                 ) : null}
                 {brand.illustrative ? (
@@ -294,7 +311,7 @@ export function BrandScales() {
               <p className="text-sm text-muted-foreground">
                 {primitives.source}
               </p>
-              <PrimaryRow id={brand.id} />
+              <PrimaryRow id={brand.key} />
               <dl className="flex flex-wrap gap-x-6 gap-y-1 text-sm">
                 <div className="flex items-center gap-2">
                   <dt className="text-muted-foreground">Tinta do logo</dt>

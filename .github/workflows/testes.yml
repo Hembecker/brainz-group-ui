@@ -1,8 +1,8 @@
 # Testes da biblioteca a cada push na master e a cada pull request.
 #
 # Roda o mesmo que se roda à mão antes de commitar (CLAUDE.md, "Verificado"):
-# typecheck, lint, as stories com axe no claro, no escuro, em RTL e com as marcas
-# SESI e SyncFlow S1 (claro e escuro), o build do app de exemplo e do Storybook estático
+# typecheck, lint, as stories com axe no claro, no escuro, em RTL, com a marca
+# SESI e com o estilo SyncFlow S1 da Brainz Group (claro e escuro), o build do app de exemplo e do Storybook estático
 # e o pacote npm (montado e empacotado, sem publicar; publicar-pacote.yml publica).
 #
 # - As actions ficam fixas pelo SHA do commit (a tag está no comentário), como
@@ -70,7 +70,7 @@ jobs:
       - name: Stories com axe na marca SESI (claro e escuro)
         run: npm run test:sesi -w @workspace/storybook
 
-      - name: Stories com axe na marca SyncFlow S1 (claro e escuro)
+      - name: Stories com axe no estilo SyncFlow S1 da Brainz Group (claro e escuro)
         run: npm run test:syncflow-s1 -w @workspace/storybook
 
       - name: Build (app de exemplo e Storybook estático)

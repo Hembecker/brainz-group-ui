@@ -100,7 +100,7 @@ Use `size="sm"` para deixar o card menor. O tamanho pequeno usa um espaçamento 
 
 ## Espaçamento
 
-Além da prop `size`, a variável CSS `--card-spacing` controla o espaço entre as partes e o recuo delas. O padrão é 20px, e no `sm` é 16px. Para mudar, use uma classe com propriedade arbitrária, como `[--card-spacing:--spacing(8)]` (32px). No exemplo, o `ToggleGroup` escolhe entre 16, 20, 24 e 32px.
+Além da prop `size`, a variável CSS `--card-spacing` controla o espaço entre as partes e o recuo delas. O padrão é 24px, e no `sm` é 16px. Para mudar, use uma classe com propriedade arbitrária, como `[--card-spacing:--spacing(8)]` (32px). No exemplo, o `ToggleGroup` escolhe entre 16, 20, 24 e 32px.
 
 <Canvas of={CardStories.Espacamento} />
 
@@ -115,6 +115,14 @@ Use margens negativas com `-mx-(--card-spacing)` para o conteúdo ir de uma bord
 Coloque uma imagem antes do `CardHeader` para criar um card com imagem. Os cantos de cima da imagem acompanham o raio do card. O `Badge` fica na `CardAction`, que vem antes do título.
 
 <Canvas of={CardStories.Imagem} />
+
+## Tabela
+
+Seção da Big Brain (não existe na página do shadcn). Quando o único conteúdo do `CardContent` é uma tabela (direto ou dentro de um só elemento, como uma região rolável), o `CardContent` perde o recuo lateral e a tabela ocupa a largura do card: as linhas, as bordas e o hover encostam nas laterais. A primeira e a última coluna ganham o recuo do card (`--card-spacing`), então o texto alinha com o título. Vale para todas as marcas. Se a tabela dividir o `CardContent` com outro conteúdo, como um gráfico, nada muda.
+
+Numa região rolável que vai de borda a borda, use o anel interno (`focus-visible:ring-inset`): o card corta o que passa da borda.
+
+<Canvas of={CardStories.Tabela} />
 
 ## RTL
 
@@ -162,7 +170,7 @@ Fica no canto do fim do cabeçalho (à direita em LTR, à esquerda em RTL). Serv
 
 ### CardContent
 
-O corpo principal do card.
+O corpo principal do card. Com uma tabela como único conteúdo, perde o recuo lateral (veja Tabela).
 
 ### CardFooter
 

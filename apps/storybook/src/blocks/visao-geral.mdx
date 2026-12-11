@@ -167,7 +167,7 @@ Os blocos não criam controles sem função: um link só aparece quando a prop d
 
 ## Tema e marca
 
-Os blocos usam **só os papéis semânticos** do tema, pelas classes do Tailwind: `bg-sidebar`, `text-sidebar-foreground`, `bg-primary`, `bg-secondary`, `text-muted-foreground`, `ring-ring`, `text-link`… Nunca usam hex nem a paleta `--bb-*`. Por isso eles seguem sozinhos o modo escuro (a classe `dark`) e a marca ativa (o atributo `data-brand` no `<html>`).
+Os blocos usam **só os papéis semânticos** do tema, pelas classes do Tailwind: `bg-sidebar`, `text-sidebar-foreground`, `bg-primary`, `bg-secondary`, `text-muted-foreground`, `ring-ring`, `text-link`… Nunca usam hex nem a paleta `--bb-*`. Por isso eles seguem sozinhos o modo escuro (a classe `dark`) e a marca e o estilo ativos (os atributos `data-brand` e `data-style` no `<html>`).
 
 O que o CSS não troca, como o logo, vem do registro de marcas: sem a prop `brand`, os blocos leem a marca ativa com o `useBrand()` e mostram o `Mark` e o nome dela. Uma marca marcada como ilustrativa (cores, fonte ou logo fora do material oficial; nenhuma das instaladas hoje) ganha o subtítulo "Marca ilustrativa" no Dashboard. Troque **Marca** e **Modo** na barra de ferramentas para ver as prévias desta página mudarem. A página [Temas](?path=/docs/temas--docs) mostra os papéis e como adicionar uma marca.
 

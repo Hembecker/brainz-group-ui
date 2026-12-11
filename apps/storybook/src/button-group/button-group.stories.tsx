@@ -596,7 +596,11 @@ export const Selecao: Story = {
           <SelectTrigger aria-label="Moeda" className="font-mono">
             <SelectValue />
           </SelectTrigger>
-          <SelectContent alignItemWithTrigger={false} align="start">
+          <SelectContent
+            alignItemWithTrigger={false}
+            align="start"
+            className="min-w-48"
+          >
             <SelectGroup>
               <SelectItem value="$">
                 $ <span className="text-muted-foreground">Dólar americano</span>

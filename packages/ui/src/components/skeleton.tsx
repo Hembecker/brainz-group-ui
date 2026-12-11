@@ -5,7 +5,7 @@ import { cn } from "cn"
  * https://ui.shadcn.com/docs/components/base/skeleton
  * As cores e o raio são os da Big Brain.
  * - Um <div> vazio com `animate-pulse`, o papel `rail` e o raio `rounded-2xl`
- *   (escala rhea); o tamanho e o formato vêm da `className` (`h-4 w-40`,
+ *   (como o shadcn); o tamanho e o formato vêm da `className` (`h-4 w-40`,
  *   `size-10 rounded-full`). Expõe `data-slot="skeleton"`.
  * - Sem cor com opacidade. O bloco é só um espaço reservado, sem texto:
  *   não precisa de contraste de texto, e um <div> vazio não é anunciado.

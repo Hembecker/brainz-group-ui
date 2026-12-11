@@ -3,8 +3,11 @@ import { MoonIcon, PaletteIcon } from "lucide-react"
 
 import { authLinkClassName } from "@brainz-group/ui/blocks/auth-layout"
 import { DashboardLayout } from "@brainz-group/ui/blocks/dashboard"
-import { brandList } from "@brainz-group/ui/brand/brands"
-import { setBrand, useBrandId } from "@brainz-group/ui/brand/use-brand"
+import { appearanceList } from "@brainz-group/ui/brand/brands"
+import {
+  setAppearance,
+  useAppearanceId,
+} from "@brainz-group/ui/brand/use-brand"
 import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
@@ -42,10 +45,11 @@ function CloseMobileSidebarOnNavigate({ path }: { path: string }) {
 /* Modo escuro e marca, para ver os blocos seguirem o tema. */
 function DemoControls() {
   const { setTheme } = useTheme()
-  const brandId = useBrandId()
-  // Cycles through every registered brand (Brainz Group, SESI, SyncFlow S1).
-  const current = brandList.findIndex((brand) => brand.id === brandId)
-  const nextBrand = brandList[(current + 1) % brandList.length]
+  const appearanceId = useAppearanceId()
+  // Percorre cada marca em cada estilo: Brainz Group, Brainz Group no estilo
+  // SyncFlow S1 e SESI.
+  const current = appearanceList.findIndex((item) => item.key === appearanceId)
+  const next = appearanceList[(current + 1) % appearanceList.length]
 
   return (
     <div className="flex flex-wrap items-center gap-2">
@@ -66,10 +70,12 @@ function DemoControls() {
       <Button
         variant="outline"
         size="sm"
-        onClick={() => setBrand(nextBrand.id)}
+        onClick={() => setAppearance(next.key)}
       >
         <PaletteIcon aria-hidden="true" data-icon="inline-start" />
-        Usar a marca {nextBrand.name}
+        {next.style.id === "default"
+          ? `Usar a marca ${next.brand.name}`
+          : `Usar o estilo ${next.style.label} (${next.brand.name})`}
       </Button>
     </div>
   )

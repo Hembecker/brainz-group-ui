@@ -7,7 +7,7 @@
  * As amostras ao vivo (LiveScale) comparam a marca ativa com esta tabela e
  * avisam quando um valor daqui ficou desatualizado.
  */
-import type { BrandId } from "@brainz-group/ui/brand/brands"
+import type { AppearanceId } from "@brainz-group/ui/brand/brands"
 
 export const scaleSteps = [
   "100",
@@ -34,7 +34,8 @@ export interface BrandPrimitives {
   source: string
 }
 
-export const brandPrimitives: Record<BrandId, BrandPrimitives> = {
+/** Por aparência: a marca no estilo padrão, ou o estilo (SyncFlow S1). */
+export const brandPrimitives: Record<AppearanceId, BrandPrimitives> = {
   brainz: {
     primary: {
       "100": "#dfeafd",
@@ -251,6 +252,13 @@ export const sesiRoleOverrides: RoleMapping[] = [
   },
   {
     group: "Neutros, página e campo",
+    token: ["--sidebar", "--rail"],
+    light: "mist 50 / = --muted",
+    usage:
+      "A barra lateral e a trilha das Tabs ficam neutras: a barra branca e a trilha no tom do campo da Brainz Group acompanham a página tingida dela, que o SESI não usa.",
+  },
+  {
+    group: "Neutros, página e campo",
     token: ["--border", "--sidebar-border"],
     light: "Neutral 300 (#DFDFDF)",
     usage: "Bordas decorativas, como no SI DS (1,33:1).",
@@ -278,8 +286,9 @@ export const sesiRoleOverrides: RoleMapping[] = [
   {
     group: "Forma",
     token: "--radius",
-    light: "0.1389rem",
-    usage: "4px nos campos e nos botões; o Card fica com ~5,8px.",
+    light: "0.104rem",
+    usage:
+      "~4px nos campos (3,7px) e nos botões (4,3px), com os cantos do luma; o Card fica com ~4,3px.",
   },
 ]
 
@@ -430,7 +439,8 @@ export const syncflowRoleOverrides: RoleMapping[] = [
     token: "--radius",
     light: "0.875rem",
     dark: "0.875rem",
-    usage: "~25px nos controles de 32px (quase pílula) e 24px no Card.",
+    usage:
+      "O raio large do luma, o mesmo da Brainz Group: pílula nos controles e ~36px no Card.",
   },
 ]
 
@@ -449,17 +459,17 @@ export const neutralRoleMap: RoleMapping[] = [
   },
   {
     token: "--page",
-    light: "= --background",
+    light: "oklch(0.984 0.012 258) (#F5FAFF)",
     dark: "= --background",
     usage:
-      "Fundo da página (body, área principal do Dashboard, Login e Cadastro). Na Brainz Group é o próprio fundo; uma marca de fundo tingido troca só este valor, e os controles e os cards continuam no --background.",
+      "Fundo da página (body, área principal do Dashboard, Login e Cadastro), tingido na matiz do azul da marca. Os controles e os cards continuam brancos (--background), e o card se separa pela sombra e pelo contorno. Clara o bastante para o vermelho de erro (4,54:1) e o verde de sucesso (4,78:1) passarem nela.",
   },
   {
     token: "--rail",
-    light: "= --muted",
+    light: "mist 200 (o tom do campo)",
     dark: "= --muted",
     usage:
-      "Trilha das Tabs, osso do Skeleton e blocos de exemplo do Dashboard. Na Brainz Group é a própria --muted; uma marca cuja página tem o tom da --muted (SyncFlow S1) troca só este valor.",
+      "Trilha das Tabs, osso do Skeleton e blocos de exemplo do Dashboard. No claro tem o tom do campo, porque a --muted sumiria na página tingida (1,06:1); 1,19:1 na página.",
   },
   {
     token: ["--card", "--popover"],
@@ -519,9 +529,16 @@ export const neutralRoleMap: RoleMapping[] = [
   },
   {
     token: "--sidebar",
-    light: "mist 50",
+    light: "branco",
     dark: "mist 900",
-    usage: "Fundo da barra lateral.",
+    usage: "Fundo da barra lateral, mais claro que a página no claro.",
+  },
+  {
+    token: ["--sidebar-accent", "--sidebar-accent-foreground"],
+    light: "Primária 100 / 800",
+    dark: "mist 800 / mist 50",
+    usage:
+      "Item ativo e hover da barra lateral. No claro fica no tom da marca: 7,7:1 de texto, e o anel tem 4,3:1 nele.",
   },
 ]
 
@@ -555,7 +572,7 @@ export const contrastPairs: ContrastPair[] = [
     against: "--page",
     label: "texto na página",
     min: 4.5,
-    notes: "igual ao fundo (19,7:1 / 19,0:1)",
+    notes: "18,8:1 / 19,0:1",
   },
   {
     token: "--muted-foreground",
@@ -625,7 +642,7 @@ export const contrastPairs: ContrastPair[] = [
     against: "--page",
     label: "anel de foco na página",
     min: 3,
-    notes: "igual ao fundo (5,2:1 / 7,6:1)",
+    notes: "4,9:1 / 7,6:1",
   },
   {
     token: "--ring",
@@ -639,7 +656,7 @@ export const contrastPairs: ContrastPair[] = [
     against: "--sidebar",
     label: "anel de foco na barra lateral",
     min: 3,
-    notes: "5,0:1 / 6,7:1",
+    notes: "5,2:1 / 6,7:1",
   },
   {
     token: "--input",

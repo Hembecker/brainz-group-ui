@@ -1,8 +1,8 @@
 # Big Brain UI
 
-Tokens e componentes React da Big Brain (marca Brainz Group), num monorepo shadcn/ui. O projeto é independente dos produtos: uma paleta de produto só entra como marca opcional (`data-brand`), a pedido, como o SyncFlow S1.
+Tokens e componentes React da Big Brain (marca Brainz Group), num monorepo shadcn/ui. O projeto é independente dos produtos: as marcas são a Brainz Group e o SESI (`data-brand`), e uma paleta de produto só entra como estilo opcional de uma marca (`data-style`), a pedido, como o SyncFlow S1 da Brainz Group.
 
-O preset de referência do shadcn é o `b1avsYW9Y` (estilo `rhea`, mist + blue, raio small, Inter, RTL e cursor pointer). As cores são as da Brainz Group: neutros do tema mist, em `oklch`, e as cores de marca pela escala Primária. Não rode `shadcn apply`: ele sobrescreve os componentes e os tokens (veja o `CLAUDE.md`).
+O preset de referência do shadcn é o `b7ClRmddY` (estilo `luma`, base mist, raio large, Inter, RTL e cursor pointer; o tema mist neutro do preset não foi adotado: a ação continua no azul da marca). As cores são as da Brainz Group: neutros do tema mist, em `oklch`, e as cores de marca pela escala Primária. Não rode `shadcn apply`: ele sobrescreve os componentes e os tokens (veja o `CLAUDE.md`).
 
 ## Começar
 
@@ -16,7 +16,7 @@ npm.cmd install
 npm.cmd run storybook
 ```
 
-O Storybook abre em http://localhost:6007. Na barra de ferramentas, o seletor **Marca** alterna entre Brainz Group, SESI e SyncFlow S1, o seletor **Modo** alterna entre claro e escuro, e o seletor **Direção** alterna entre LTR e RTL.
+O Storybook abre em http://localhost:6007. Na barra de ferramentas, o seletor **Marca** alterna entre Brainz Group e SESI, o seletor **Estilo** (só com a Brainz Group) alterna entre o padrão e o SyncFlow S1, o seletor **Modo** alterna entre claro e escuro, e o seletor **Direção** alterna entre LTR e RTL.
 
 Na raiz, os scripts rodam pelo Turbo em todos os workspaces:
 
@@ -30,7 +30,7 @@ Na raiz, os scripts rodam pelo Turbo em todos os workspaces:
 | `format`    | Prettier em todo o repositório (menos o MDX), com a ordenação de classes do Tailwind; escreve nos arquivos                                                     |
 | `test`      | Roda cada story como teste no Chromium (Vitest e Playwright), com o axe, três vezes: claro, escuro e RTL. Qualquer violação de acessibilidade reprova o teste. |
 
-As marcas SESI e SyncFlow S1 têm baterias à parte, fora do Turbo: `npm.cmd run test:sesi -w @workspace/storybook` e `npm.cmd run test:syncflow-s1 -w @workspace/storybook` rodam as mesmas stories com o axe, com a marca ativa.
+A marca SESI e o estilo SyncFlow S1 da Brainz Group têm baterias à parte, fora do Turbo: `npm.cmd run test:sesi -w @workspace/storybook` e `npm.cmd run test:syncflow-s1 -w @workspace/storybook` rodam as mesmas stories com o axe, com a marca ou o estilo ativo.
 
 Na primeira vez, o Playwright precisa do Chromium. Se ele faltar, rode `npx.cmd playwright install chromium` (ou `npx` fora do PowerShell).
 
@@ -114,7 +114,7 @@ import { Spinner } from "@brainz-group/ui/components/spinner"
 </ButtonGroup>
 ```
 
-A biblioteca tem os 63 componentes do registro do shadcn (estilo `base-rhea`), instalados com `shadcn add --all` e revisados um a um: cores dos tokens da Big Brain (sem opacidade, exceto o véu de fundo dos diálogos, o outline do Button no escuro e a linha removida do CodeBlock), anel de foco sólido, textos fixos em português, contrastes anotados no comentário do topo de cada arquivo e uma página Docs com uma story por seção da página do shadcn. Além deles, o KPI (`components/kpi`) é um componente da Big Brain, para todas as marcas.
+A biblioteca tem os 63 componentes do registro do shadcn (estilo `base-luma`), instalados com `shadcn add --all` e revisados um a um: cores dos tokens da Big Brain (sem opacidade, exceto o véu de fundo dos diálogos, o outline do Button no escuro e a linha removida do CodeBlock), anel de foco sólido, textos fixos em português, contrastes anotados no comentário do topo de cada arquivo e uma página Docs com uma story por seção da página do shadcn. Além deles, o KPI (`components/kpi`) é um componente da Big Brain, para todas as marcas.
 
 - **Formulários:** Button, ButtonGroup, Input, InputGroup, InputOTP, Textarea, Label, Field, Checkbox, RadioGroup, Switch, Slider, Select, NativeSelect, Combobox, Toggle, ToggleGroup, Calendar e Questionnaire.
 - **Sobreposições e menus:** Dialog, AlertDialog, Sheet, Drawer, Popover, HoverCard, Tooltip, DropdownMenu, ContextMenu, Menubar, Command, NavigationMenu e Toast.
@@ -124,7 +124,7 @@ A biblioteca tem os 63 componentes do registro do shadcn (estilo `base-rhea`), i
 
 Pontos que valem para todos:
 
-- **Escala:** controles com 32px (`h-8`) e cantos `rounded-2xl` (~13px), a escala do estilo rhea; o Button tem `xs` (24px), `sm` (28px), `default` (32px) e `lg` (36px).
+- **Escala:** controles com 36px (`h-9`) em pílula, a escala do estilo luma (preset `b7ClRmddY`); o Button tem `xs` (24px), `sm` (32px), `default` (36px) e `lg` (40px), e o Card tem ~36px de canto.
 - **Campos:** preenchidos, com o papel `field`; sem borda na Brainz Group, e com borda quando a marca define `--field-border` (o SESI define).
 - **Ícones:** um ícone ao lado do rótulo leva `data-icon="inline-start"` ou `"inline-end"`; ícones decorativos levam `aria-hidden="true"`.
 - **Links:** use `buttonVariants()` num `<a>` para um link com cara de botão.

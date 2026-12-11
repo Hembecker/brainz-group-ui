@@ -5,7 +5,7 @@
  */
 import * as React from "react"
 
-import { brands, type BrandId } from "@brainz-group/ui/brand/brands"
+import { appearances, type AppearanceId } from "@brainz-group/ui/brand/brands"
 import { cn } from "@brainz-group/ui/lib/utils"
 
 import { DocsSurface } from "./color-scale"
@@ -182,7 +182,9 @@ const pairNames = Array.from(
 export function LiveTokenTable() {
   const { key, values } = useResolvedTokens(pairNames)
   const { brand, mode } = parseThemeKey(key)
-  const brandName = brand in brands ? brands[brand as BrandId].name : brand
+  const brandName = Object.hasOwn(appearances, brand)
+    ? appearances[brand as AppearanceId].name
+    : brand
   const background = values["--background"]?.rgba ?? undefined
 
   return (

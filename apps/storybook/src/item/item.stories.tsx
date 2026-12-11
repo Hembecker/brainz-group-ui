@@ -514,7 +514,7 @@ export const Dropdown: Story = {
         Selecionar pessoa
         <ChevronDownIcon aria-hidden="true" />
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="w-56" align="end">
+      <DropdownMenuContent className="w-60" align="end">
         <DropdownMenuGroup>
           <DropdownMenuItem>
             <Item size="xs" className="w-full p-2">

@@ -11,7 +11,7 @@ Mostra um indicador: um rótulo, o valor, a variação contra um período anteri
 
 <Canvas of={KpiStories.Demo} />
 
-O KPI é um componente da Big Brain, feito para todas as marcas (Brainz Group, SESI e SyncFlow S1). Ele não existe no shadcn/ui, por isso segue a composição do [Card](?path=/docs/componentes-card--docs): partes pequenas, cada uma com `data-slot`, e o conteúdo escrito em JSX. As cores vêm só dos papéis do tema, então o mesmo código muda de marca pelo `data-brand` do `<html>`. Experimente o seletor **Marca** na barra de ferramentas.
+O KPI é um componente da Big Brain, feito para todas as marcas e estilos (Brainz Group, com o estilo SyncFlow S1, e SESI). Ele não existe no shadcn/ui, por isso segue a composição do [Card](?path=/docs/componentes-card--docs): partes pequenas, cada uma com `data-slot`, e o conteúdo escrito em JSX. As cores vêm só dos papéis do tema, então o mesmo código muda de marca pelo `data-brand` do `<html>`. Experimente o seletor **Marca** na barra de ferramentas.
 
 ## Instalação
 
@@ -109,7 +109,7 @@ Coloque um botão no `KpiAction`, no canto do fim do cabeçalho (à direita em L
 
 ## Grupo
 
-O `KpiGroup` é uma grade com 8px entre os cards. As colunas têm no mínimo 12rem (192px) e se ajustam à largura (`auto-fit`), então uma linha nunca fica com um buraco quando um KPI opcional some. Para um número fixo de colunas, troque pela `className` (`grid-cols-2 lg:grid-cols-4`).
+O `KpiGroup` é uma grade com 16px entre os cards. As colunas têm no mínimo 12rem (192px) e se ajustam à largura (`auto-fit`), então uma linha nunca fica com um buraco quando um KPI opcional some. Para um número fixo de colunas, troque pela `className` (`grid-cols-2 lg:grid-cols-4`).
 
 <Canvas of={KpiStories.Grupo} />
 

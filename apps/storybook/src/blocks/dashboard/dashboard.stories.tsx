@@ -24,11 +24,7 @@ import {
 } from "lucide-react"
 
 import { DashboardLayout } from "@brainz-group/ui/blocks/dashboard"
-import {
-  brands,
-  defaultBrandId,
-  type BrandId,
-} from "@brainz-group/ui/brand/brands"
+import { resolveAppearance } from "@brainz-group/ui/brand/brands"
 import { Button } from "@brainz-group/ui/components/button"
 import {
   Card,
@@ -127,14 +123,15 @@ function rotacao(elemento: HTMLElement) {
   return getComputedStyle(elemento.querySelector("svg") as SVGElement).rotate
 }
 
-// The name of the active brand (the Marca toolbar, or `--mode <brand>`),
-// read from the registry so every brand works.
+// The name shown for the active brand and style (the Marca and Estilo
+// toolbars, or `--mode <brand-or-style>`), read from the registry so every
+// brand and style works.
 function marcaAtiva() {
-  const id = document.documentElement.getAttribute("data-brand")
-  const brand =
-    id && Object.hasOwn(brands, id)
-      ? brands[id as BrandId]
-      : brands[defaultBrandId]
+  const root = document.documentElement
+  const brand = resolveAppearance(
+    root.getAttribute("data-brand"),
+    root.getAttribute("data-style")
+  )
   return new RegExp(brand.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
 }
 
@@ -615,7 +612,7 @@ export const ComConteudo: Story = {
             role="region"
             aria-labelledby="pedidos-recentes"
             tabIndex={0}
-            className="overflow-x-auto rounded-xl outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card **:data-[slot=table-container]:overflow-visible"
+            className="overflow-x-auto outline-hidden focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-inset **:data-[slot=table-container]:overflow-visible"
           >
             <Table>
               <TableCaption id="pedidos-recentes">

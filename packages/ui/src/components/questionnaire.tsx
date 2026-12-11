@@ -59,7 +59,7 @@ import { CheckIcon } from "lucide-react"
  * - Foco: o anel da opção e do campo é sólido, 3px, `ring`, afastado 2px pela
  *   cor do fundo. O item (`fieldset`, `tabIndex=-1`) recebe o foco por
  *   código ao navegar e não mostra anel: não é um ponto de Tab.
- * - Escala rhea: campo e botões em 32px (`h-8`) e `rounded-2xl`; em telas
+ * - Escala luma: campo e botões em 36px (`h-9`) e `rounded-3xl`; em telas
  *   pequenas, opções, campo e botões têm no mínimo 44px de altura.
  * - Paddings e margens lógicos (`ms-auto`, `text-start`): funciona em RTL.
  */
@@ -191,7 +191,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-3 rounded-2xl border border-input px-4 py-3 text-start text-sm transition-colors outline-none select-none hover:bg-accent has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring has-[>input:focus-visible]:ring-offset-2 has-[>input:focus-visible]:ring-offset-background data-invalid:border-destructive data-checked:border-primary data-checked:bg-accent dark:data-checked:bg-card dark:data-checked:hover:bg-card",
+        "group/questionnaire-choice relative flex min-h-11 cursor-pointer items-start gap-2.5 rounded-3xl border border-input px-4 py-3 text-start text-sm transition-colors outline-none select-none hover:bg-accent has-[>input:focus-visible]:border-ring has-[>input:focus-visible]:ring-3 has-[>input:focus-visible]:ring-ring has-[>input:focus-visible]:ring-offset-2 has-[>input:focus-visible]:ring-offset-background data-invalid:border-destructive data-checked:border-primary data-checked:bg-accent dark:data-checked:bg-card dark:data-checked:hover:bg-card",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -254,7 +254,7 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "h-8 min-h-11 w-full min-w-0 rounded-2xl border border-field-border bg-field px-2.5 py-1 text-base text-foreground transition-[color,box-shadow,background-color] duration-200 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive sm:min-h-0 md:text-sm",
+          "h-9 min-h-11 w-full min-w-0 rounded-3xl border border-field-border bg-field px-3 py-1 text-base text-foreground transition-[color,box-shadow,background-color] outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive sm:min-h-0 md:text-sm",
           "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
           className
         )}
@@ -293,7 +293,7 @@ function QuestionnaireActions({
     <div
       data-slot="questionnaire-actions"
       className={cn(
-        "grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:min-h-8",
+        "grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-2 sm:min-h-9",
         className
       )}
       {...props}

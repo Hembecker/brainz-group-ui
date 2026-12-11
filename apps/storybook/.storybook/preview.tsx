@@ -2,10 +2,13 @@ import * as React from "react"
 import type { Decorator, Preview } from "@storybook/react-vite"
 
 import {
+  appearanceList,
   brandList,
-  brands,
   defaultBrandId,
-  type BrandId,
+  defaultStyleId,
+  resolveAppearance,
+  type AppearanceId,
+  type StyleDefinition,
 } from "@brainz-group/ui/brand/brands"
 import { DirectionProvider } from "@brainz-group/ui/components/direction"
 
@@ -15,27 +18,47 @@ import { slimA11yReporter } from "./a11y-reporter"
 
 type Mode = "light" | "dark"
 type Direction = "ltr" | "rtl"
-type Brand = BrandId
-
-/** A registered brand id, or the default one (the toolbar only offers registered ids). */
-function toBrand(value: unknown): Brand {
-  return typeof value === "string" && Object.hasOwn(brands, value)
-    ? (value as Brand)
-    : defaultBrandId
-}
+/*
+ * Brand and style (user's request, 2026-12-11): the brands are Brainz Group
+ * and SESI; each has styles, and SyncFlow S1 is a style of Brainz Group. The
+ * toolbar menus are drawn by manager.ts (`menu` in each global type, not
+ * Storybook's `toolbar`), because Storybook's toolbar items are static: the
+ * Estilo menu only appears for a brand with more than one style (Brainz
+ * Group), and picking a brand without the current style resets it.
+ * `resolveAppearance` (the same rule as the CSS) still turns a style the
+ * brand does not have, from a URL for example, into the brand's default.
+ */
 
 /*
- * The brand of a test run comes from Vite's `--mode`: `<brand-id>` or
- * `<brand-id>-dark` (`sesi`, `sesi-dark`, `syncflow-s1`, `syncflow-s1-dark`).
- * Any other mode (`development`, `dark`, `rtl`…) uses the default brand.
+ * The appearance of a test run comes from Vite's `--mode`: an appearance key
+ * (the brand id in its default style, or the style id), alone or with
+ * `-dark`: `sesi`, `sesi-dark`, `syncflow-s1`, `syncflow-s1-dark`. Any
+ * other mode (`development`, `dark`, `rtl`…) uses the default brand and
+ * style.
  */
-function brandFromMode(mode: string): Brand {
-  return (
-    brandList.find(
-      (brand) => mode === brand.id || mode.startsWith(brand.id + "-")
-    )?.id ?? defaultBrandId
+function appearanceFromMode(mode: string) {
+  const found = appearanceList.find(
+    (appearance) =>
+      mode === appearance.key || mode.startsWith(appearance.key + "-")
   )
+  return {
+    brand: found?.id ?? defaultBrandId,
+    style: found?.style.id ?? defaultStyleId,
+  }
 }
+
+const modeAppearance = appearanceFromMode(import.meta.env.MODE)
+
+/** The Estilo items of each brand (Padrão first). */
+const stylesByBrand = Object.fromEntries(
+  brandList.map((brand) => [
+    brand.id,
+    brand.styles.map((style: StyleDefinition) => ({
+      value: style.id,
+      title: style.label,
+    })),
+  ])
+)
 
 /*
  * The docs are in Portuguese (WCAG 3.1.1). Set once, at module scope, so the
@@ -58,7 +81,7 @@ if (typeof document !== "undefined") document.documentElement.lang = "pt-BR"
  * and resolve the brand primitives there (see globals.css).
  */
 /*
- * Brands whose components always sit on white cards in their product
+ * Brands and styles whose components always sit on white cards in their product
  * (SyncFlow S1, user's request on 2026-12-02: the #F4F4F0 page is never the
  * surface of a chat bubble or a calendar there). Their component examples are
  * painted on the card colour instead of the page: the wrapper redeclares
@@ -68,19 +91,21 @@ if (typeof document !== "undefined") document.documentElement.lang = "pt-BR"
  * fullscreen stories (Sidebar) keep the real page colour, because they show
  * the page itself.
  */
-const cardSurfaceBrands = new Set<Brand>(["syncflow-s1"])
+const cardSurfaceAppearances = new Set<AppearanceId>(["syncflow-s1"])
 
 function Surface({
   mode,
   direction,
   brand,
+  style,
   fullscreen,
   cardSurface,
   children,
 }: {
   mode: Mode
   direction: Direction
-  brand: Brand
+  brand: string
+  style: string
   fullscreen: boolean
   cardSurface: boolean
   children: React.ReactNode
@@ -91,7 +116,9 @@ function Surface({
     root.setAttribute("dir", direction)
     root.setAttribute("lang", "pt-BR")
     root.setAttribute("data-brand", brand)
-  }, [mode, direction, brand])
+    if (style === defaultStyleId) root.removeAttribute("data-style")
+    else root.setAttribute("data-style", style)
+  }, [mode, direction, brand, style])
 
   return (
     <div
@@ -116,15 +143,19 @@ function Surface({
 }
 
 const withSurface: Decorator = (Story, context) => {
-  const brand = toBrand(context.globals.brand)
+  const appearance = resolveAppearance(
+    context.globals.brand,
+    context.globals.style
+  )
   return (
     <Surface
       mode={context.globals.mode === "dark" ? "dark" : "light"}
       direction={context.globals.direction === "rtl" ? "rtl" : "ltr"}
-      brand={brand}
+      brand={appearance.id}
+      style={appearance.style.id}
       fullscreen={context.parameters.layout === "fullscreen"}
       cardSurface={
-        cardSurfaceBrands.has(brand) &&
+        cardSurfaceAppearances.has(appearance.key) &&
         !context.title.startsWith("Blocks/") &&
         context.parameters.layout !== "fullscreen"
       }
@@ -165,39 +196,45 @@ const preview: Preview = {
   globalTypes: {
     brand: {
       description: "Marca (tema de cores, fonte e logo)",
-      toolbar: {
+      menu: {
         title: "Marca",
         icon: "paintbrush",
-        // One item per registered brand (Brainz Group, SESI, SyncFlow S1).
+        // One item per registered brand (Brainz Group, SESI).
         items: brandList.map((brand) => ({
           value: brand.id,
           title: brand.name,
         })),
-        dynamicTitle: true,
+      },
+    },
+    style: {
+      description: "Estilo de produto da marca",
+      menu: {
+        title: "Estilo",
+        icon: "component",
+        // Only the active brand's styles; the menu hides with just one.
+        itemsByBrand: stylesByBrand,
       },
     },
     mode: {
       description: "Modo de cor",
-      toolbar: {
+      menu: {
         title: "Modo",
         icon: "mirror",
         items: [
           { value: "light", title: "Claro", icon: "sun" },
           { value: "dark", title: "Escuro", icon: "moon" },
         ],
-        dynamicTitle: true,
       },
     },
     direction: {
       description: "Direção do texto",
-      toolbar: {
+      menu: {
         title: "Direção",
         icon: "transfer",
         items: [
           { value: "ltr", title: "LTR (esquerda para a direita)" },
           { value: "rtl", title: "RTL (direita para a esquerda)" },
         ],
-        dynamicTitle: true,
       },
     },
   },
@@ -205,13 +242,14 @@ const preview: Preview = {
   // times: light (`test:light`), then with Vite's `--mode dark` and
   // `--mode rtl` (`test:dark`, `test:rtl`), so axe also checks dark mode and
   // RTL. In `storybook dev` the mode is "development", so it opens in light/LTR.
-  // `--mode <brand>` and `--mode <brand>-dark` run the same suite under
-  // another brand (test:sesi, test:syncflow-s1), to check that every
-  // component keeps its contrast.
+  // `--mode <appearance>` and `--mode <appearance>-dark` run the same suite
+  // under another brand or style (test:sesi, test:syncflow-s1), to check that
+  // every component keeps its contrast.
   initialGlobals: {
     mode: import.meta.env.MODE.endsWith("dark") ? "dark" : "light",
     direction: import.meta.env.MODE === "rtl" ? "rtl" : "ltr",
-    brand: brandFromMode(import.meta.env.MODE),
+    brand: modeAppearance.brand,
+    style: modeAppearance.style,
   },
   decorators: [withSurface],
   parameters: {

@@ -60,7 +60,7 @@ function ProgressTrack({ className, ...props }: ProgressPrimitive.Track.Props) {
   return (
     <ProgressPrimitive.Track
       className={cn(
-        "relative flex h-2 w-full items-center overflow-hidden rounded-2xl border border-input bg-background",
+        "relative flex h-3 w-full items-center overflow-hidden rounded-4xl border border-input bg-background",
         className
       )}
       data-slot="progress-track"

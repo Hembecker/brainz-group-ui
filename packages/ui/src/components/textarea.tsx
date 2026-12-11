@@ -15,7 +15,7 @@ import { cn } from "cn"
  *   veja os tokens) e `#DFDFDF` no SESI claro (1,33:1 no branco do campo); no
  *   SESI escuro continua transparente.
  *   Placeholder em `muted-foreground` (5,9:1 e 6,1:1 sobre o `field` da Brainz).
- * - Escala do estilo rhea: `rounded-2xl` (~13px) e altura mínima de 64px
+ * - Escala do estilo luma: `rounded-2xl` (~25px na Brainz Group) e altura mínima de 64px
  *   (`min-h-16`). Cresce com o conteúdo (`field-sizing-content`) e não tem alça de
  *   redimensionar (`resize-none`). Paddings simétricos, então funciona em RTL.
  * - Anel de foco sólido, 3px, no `ring`, afastado 2px pela cor do fundo, como no
@@ -36,7 +36,7 @@ function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
     <textarea
       data-slot="textarea"
       className={cn(
-        "flex field-sizing-content min-h-16 w-full resize-none rounded-2xl border border-field-border bg-field px-2.5 py-2 text-base text-foreground transition-[color,box-shadow] duration-200 outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive md:text-sm",
+        "flex field-sizing-content min-h-16 w-full resize-none rounded-2xl border border-field-border bg-field px-3 py-3 text-base text-foreground transition-[color,box-shadow,background-color] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-destructive md:text-sm",
         className
       )}
       {...props}

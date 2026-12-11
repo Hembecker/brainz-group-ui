@@ -7,7 +7,8 @@
  * lugar do azul do Tailwind. Cada marca tem uma cor só. Os ajustes de
  * acessibilidade escolhidos pelo usuário estão marcados com "A11Y".
  * Desde 2026-11-15, a marca é trocável: veja a "Camada de marca" abaixo
- * (Brainz Group, SESI e, desde 2026-12-02, SyncFlow S1).
+ * (Brainz Group e SESI). Desde 2026-12-11, uma marca pode ter estilos: a
+ * Brainz Group tem o padrão e o do produto SyncFlow S1 (`data-style`).
  *
  * Convenção do shadcn (https://ui.shadcn.com/docs/theming): cada superfície
  * tem um par <papel> + <papel>-foreground (o texto e os ícones sobre ela).
@@ -110,6 +111,16 @@
  * resolvem as primitivas ali; um `data-brand` num elemento interno não muda
  * `--primary` no modo claro.
  *
+ * Estilo (2026-12-11, pedido do usuário): dentro de uma marca, o atributo
+ * `data-style` no <html> escolhe um estilo de produto. Sem atributo, vale o
+ * estilo padrão da marca. Hoje só a Brainz Group tem outro estilo, o do
+ * produto SyncFlow S1 (`data-style="syncflow-s1"`): os blocos dele valem com
+ * `data-brand="brainz"` ou sem `data-brand`, e não fazem nada no SESI. O
+ * seletor `:root:is(:not([data-brand]), [data-brand="brainz"])[data-style]`
+ * é mais específico que os blocos da Brainz Group, então o estilo ganha deles
+ * sem depender da ordem do arquivo. Até a 0.1.0 o S1 era uma marca
+ * (`data-brand="syncflow-s1"`), que deixou de existir.
+ *
  * Contrato da escala Primária de cada marca (confira ao trocar valores; a
  * página Temas da documentação explica como):
  *   - 600 com branco >= 4,5:1 (ação primária e link no claro);
@@ -128,11 +139,12 @@
  * própria Primária. O --bb-gradient de cada marca é decorativo e fica no bloco
  * dela.
  *
- * Marcas instaladas: `brainz` (padrão), `sesi` e `syncflow-s1` (desde
- * 2026-12-02). O SESI e o SyncFlow S1 têm escalas oficiais que não cumprem o
- * contrato por passo, então os blocos de papéis deles (no fim do arquivo)
- * sobrescrevem os papéis que falham. O SyncFlow S1 sobrescreve também os
- * neutros (Olive, no lugar da mist), nos dois modos.
+ * Marcas instaladas: `brainz` (padrão, com os estilos padrão e
+ * `syncflow-s1`) e `sesi` (só o padrão). O SESI e o estilo SyncFlow S1 têm
+ * escalas oficiais que não cumprem o contrato por passo, então os blocos de
+ * papéis deles (no fim do arquivo) sobrescrevem os papéis que falham. O
+ * SyncFlow S1 sobrescreve também os neutros (Olive, no lugar da mist), nos
+ * dois modos.
  */
 
 /* Brainz Group (padrão). Fonte: brand/paleta-primaria.png (Primária; a
@@ -183,8 +195,9 @@
  *   Brainz); fundo da página Background/SESI/500 (#F9FFF9) no token --page,
  *   para os controles continuarem brancos dentro de cards e diálogos.
  * - Fonte: Inter, a do SI DS. Raio: 4px nos campos e nos botões (decisão do
- *   usuário): 0.1389rem dá 4px no rounded-2xl dos controles (× 1,8); como o
- *   raio é um só, o Card fica com ~5,8px (× 2,6) e os popups acompanham. A
+ *   usuário). Desde o estilo luma (2026-12-11) os botões usam rounded-4xl
+ *   (× 2,6) e os campos rounded-3xl (× 2,2): 0.104rem dá 4,3px nos botões e
+ *   3,7px nos campos; o Card fica com ~4,3px e os popups acompanham. A
  *   largura da borda não muda.
  * Contraste dos passos (o bloco de papéis lista os pares usados): branco na
  * 700 6,17:1, na 800 8,46:1, na 900 10,52:1; 600 no branco 3,96:1; 400 na
@@ -209,7 +222,7 @@
   );
   --bb-ink: #262626; /* Neutral/Darkest */
   --bb-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.1389rem; /* 4px nos controles (campos e botões) */
+  --radius: 0.104rem; /* ~4px nos controles: botões (rounded-4xl, × 2,6) 4,3px e campos (rounded-3xl, × 2,2) 3,7px */
 }
 
 /* Papéis — modo claro. Neutros mist; cores da marca Brainz Group. */
@@ -249,17 +262,25 @@
      O foco (ring) e o inválido (destructive) continuam por cima. */
   --field-border: transparent;
   /* Fundo da página (body, área principal do Dashboard, páginas do
-     AuthLayout). Na Brainz Group é o próprio --background; uma marca com o
-     fundo tingido (SESI) troca só este valor. Os controles que usam
-     bg-background (Button outline, Switch, Tabs…) continuam no
-     --background, então não pegam a cor da página dentro de um card ou de um
-     diálogo. Redeclarado no .dark, porque var() resolve onde é declarado. */
-  --page: var(--background);
-  /* Trilha das Tabs e osso do Skeleton (2026-12-02). Na Brainz Group é a
-     própria --muted; uma marca com a página no mesmo tom da muted (SyncFlow S1)
-     troca só este valor, para a trilha não sumir na página. Redeclarado no
-     .dark, como o --page. */
-  --rail: var(--muted);
+     AuthLayout). Os controles que usam bg-background (Button outline, Switch,
+     Tabs…) continuam no --background, então não pegam a cor da página dentro
+     de um card ou de um diálogo. Redeclarado no .dark, porque var() resolve
+     onde é declarado.
+     Desde 2026-12-11 (pedido do usuário), a Brainz Group tem a página tingida,
+     com a lógica do SyncFlow S1 (página num tom, barra lateral mais clara,
+     cards e controles brancos, item ativo marcado), mas na matiz do azul da
+     marca (258, a da Primária). Mais clara que a do S1 de propósito: o
+     vermelho de erro (red 600) e o verde de sucesso, iguais em todas as
+     marcas, continuam passando nela. A11Y: texto 18,8:1; muted-foreground
+     7,0:1; link e anel (600) 4,9:1; red 600 4,54:1; success 4,78:1; borda de
+     controle (input) 4,4:1. O card branco tem 1,05:1 na página (a sombra e o
+     contorno separam). O SESI e o S1 redeclaram o --page. */
+  --page: oklch(0.984 0.012 258); /* #F5FAFF */
+  /* Trilha das Tabs, osso do Skeleton e blocos de exemplo do Dashboard
+     (2026-12-02). Desde 2026-12-11 é o tom do campo (mist 200), como no S1:
+     a muted (mist 100) tem 1,06:1 na página tingida e a trilha sumiria. 1,19:1
+     na página e 1,25:1 no branco. O SESI volta para a --muted no bloco dele. */
+  --rail: oklch(0.925 0.005 214.3); /* mist 200 */
   /* Anel na 600 (decisão do usuário em 2026-11-16): a 500 tinha só 2,81:1 no
      fundo do campo (mist 200). 5,2:1 no branco, 4,2:1 no campo, 4,7:1 na
      muted. É a mesma cor da ação primária: o Button afasta o anel 2px pela
@@ -271,13 +292,17 @@
   --chart-3: var(--bb-primary-700);
   --chart-4: var(--bb-primary-800);
   --chart-5: var(--bb-primary-900);
-  --radius: 0.45rem; /* 7,2px */
-  --sidebar: oklch(0.987 0.002 197.1); /* mist 50 */
+  --radius: 0.875rem; /* 14px, o raio large do preset b7ClRmddY: botões e campos em pílula, Card com ~36px */
+  /* Barra lateral (2026-12-11, com a página tingida): branca, mais clara que
+     a página, como a olive 50 do S1. O item ativo (e o hover) fica no tom da
+     marca: Primária 100 com texto 800 (7,7:1; o anel 600 tem 4,3:1 nele). O
+     item tem 1,21:1 na barra (o peso médio do texto ajuda), como o do S1. */
+  --sidebar: oklch(1 0 0); /* texto 19,0:1 */
   --sidebar-foreground: oklch(0.148 0.004 228.8); /* 19,0:1 */
   --sidebar-primary: var(--bb-primary-600);
   --sidebar-primary-foreground: oklch(1 0 0); /* 5,2:1 */
-  --sidebar-accent: oklch(0.963 0.002 197.1);
-  --sidebar-accent-foreground: oklch(0.218 0.008 223.9); /* 15,6:1 */
+  --sidebar-accent: var(--bb-primary-100);
+  --sidebar-accent-foreground: var(--bb-primary-800); /* 7,7:1 */
   --sidebar-border: oklch(0.925 0.005 214.3);
   --sidebar-ring: var(--bb-primary-600); /* 5,0:1 na sidebar */
 
@@ -385,6 +410,10 @@
  */
 :root[data-brand="sesi"]:not(.dark) {
   --page: #f9fff9; /* Background/SESI/500 */
+  /* A página tingida e a barra da Brainz Group (2026-12-11) não valem no
+     SESI: a trilha volta para a muted e a barra para a mist 50, como antes. */
+  --rail: var(--muted);
+  --sidebar: oklch(0.987 0.002 197.1); /* mist 50 */
   --foreground: #262626; /* Neutral/900: 14,9:1 na página; 15,1:1 no branco */
   --card-foreground: #262626;
   --popover-foreground: #262626;
@@ -454,9 +483,11 @@
 }
 
 /*
- * SyncFlow S1 — tema do produto SyncFlow, módulo S1 (pedido do usuário em
- * 2026-12-02). Camada opcional: só vale com `data-brand="syncflow-s1"` no
- * <html>; as outras marcas não mudam.
+ * SyncFlow S1 — estilo do produto SyncFlow, módulo S1, dentro da marca
+ * Brainz Group (pedido do usuário em 2026-12-02; marca própria até
+ * 2026-12-11, quando virou estilo). Camada opcional: só vale com
+ * `data-style="syncflow-s1"` no <html>, com `data-brand="brainz"` ou sem
+ * `data-brand`; o estilo padrão e o SESI não mudam.
  * Fontes:
  * - neutros: os Olive do preset shadcn `b6tOz1yMq` (estilo luma, base olive,
  *   raio 0.875rem), escritos direto em oklch, como os mist da Brainz Group;
@@ -503,7 +534,7 @@
  *   são color-mix com transparência, viraram hex fixos (a mistura já aplicada
  *   sobre o fundo), porque os componentes daqui não usam opacidade.
  */
-:root[data-brand="syncflow-s1"] {
+:root:is(:not([data-brand]), [data-brand="brainz"])[data-style="syncflow-s1"] {
   --bb-primary-100: #f6fcf0;
   --bb-primary-200: #ecf9de;
   --bb-primary-300: #dff5c8;
@@ -524,14 +555,17 @@
   );
   --bb-ink: #373636; /* grafite do SyncFlow (--sf-graphite) */
   --bb-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.875rem; /* o do preset luma: ~25px nos controles (× 1,8) */
+  --radius: 0.875rem; /* o do preset luma (o mesmo da Brainz desde o b7ClRmddY) */
 }
 
 /* SyncFlow S1 — papéis, claro. Todos os papéis neutros e de marca, para nada
    da mist nem do azul da Brainz Group vazar. O --field-border (transparente)
    e o --destructive-foreground seguem o :root; o --destructive e o hover dele
    sobem para o red 700/800 (A11Y, no fim do bloco). */
-:root[data-brand="syncflow-s1"]:not(.dark) {
+:root:is(
+    :not([data-brand]),
+    [data-brand="brainz"]
+  )[data-style="syncflow-s1"]:not(.dark) {
   /* Fundo da página do SyncFlow S1. Desde 2026-12-02 (à tarde) a página e a
      barra lateral trocaram de tom no SyncFlow: a página é o #F4F4F0, mais
      escuro, e a barra a olive 50. Cards e controles continuam brancos. */
@@ -608,8 +642,12 @@
    do SyncFlow. O input (branco a 40%, A11Y) e a borda da barra lateral
    (branco a 10%) seguem o .dark. O segundo seletor cobre um `.dark` num
    elemento interno. */
-:root[data-brand="syncflow-s1"].dark,
-:root[data-brand="syncflow-s1"] .dark {
+:root:is(
+    :not([data-brand]),
+    [data-brand="brainz"]
+  )[data-style="syncflow-s1"].dark,
+:root:is(:not([data-brand]), [data-brand="brainz"])[data-style="syncflow-s1"]
+  .dark {
   --background: #0c0c09; /* o fundo escuro do SyncFlow */
   --page: var(--background);
   --foreground: oklch(0.988 0.003 106.5); /* olive 50: 18,9:1 no fundo */

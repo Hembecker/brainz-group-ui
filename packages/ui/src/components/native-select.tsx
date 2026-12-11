@@ -18,7 +18,7 @@ import { ChevronDownIcon } from "lucide-react"
  *   borda `#DFDFDF` (1,33:1 no branco, escolha do usuário); no SESI escuro a borda continua
  *   transparente. A seta é `muted-foreground` (Brainz Group: 5,9:1 e 6,1:1 sobre
  *   o `field`; SESI claro: 5,9:1 no campo branco) e leva `aria-hidden="true"`.
- * - Escala do estilo rhea: `h-8` (32px, `sm` com `h-7`) e `rounded-2xl` (~13px).
+ * - Escala do estilo luma: `h-9` (36px, `sm` com `h-8`) e `rounded-3xl`.
  *   Paddings e posição da seta lógicos (`ps`/`pe`, `end`), então funciona em RTL.
  * - Anel de foco sólido, 3px, no `ring`, afastado 2px pela cor do fundo, como no
  *   Button. Nunca o `ring/30` do preset.
@@ -54,7 +54,7 @@ function NativeSelect({
       <select
         data-slot="native-select"
         data-size={size}
-        className="h-8 w-full min-w-0 appearance-none rounded-2xl border border-field-border bg-field py-1 ps-2.5 pe-8 text-sm text-foreground transition-[color,box-shadow] duration-200 outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive data-[size=sm]:h-7"
+        className="h-9 w-full min-w-0 appearance-none rounded-3xl border border-field-border bg-field py-1 ps-3 pe-8 text-sm text-foreground transition-[color,box-shadow,background-color] outline-none select-none selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:cursor-not-allowed aria-invalid:border-destructive aria-invalid:ring-destructive data-[size=sm]:h-8"
         {...props}
       />
       <ChevronDownIcon

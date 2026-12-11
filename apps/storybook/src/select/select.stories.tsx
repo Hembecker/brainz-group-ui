@@ -217,7 +217,7 @@ export const Rolagem: Story = {
     await abrirLista(canvasElement, "Fuso horário")
   },
   render: () => (
-    <Field className="w-full max-w-64">
+    <Field className="w-full max-w-80">
       <FieldLabel htmlFor="rolagem-fuso">Fuso horário</FieldLabel>
       <Select
         items={[

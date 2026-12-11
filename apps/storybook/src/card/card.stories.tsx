@@ -1,5 +1,6 @@
 import * as React from "react"
 import type { Meta, StoryObj } from "@storybook/react-vite"
+import { expect } from "storybook/test"
 import { ChevronRightIcon } from "lucide-react"
 
 import { Badge } from "@brainz-group/ui/components/badge"
@@ -19,6 +20,14 @@ import {
   FieldLabel,
 } from "@brainz-group/ui/components/field"
 import { Input } from "@brainz-group/ui/components/input"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@brainz-group/ui/components/table"
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -434,6 +443,72 @@ export const Imagem: Story = {
       <CardFooter>
         <Button className="w-full">Ver o evento</Button>
       </CardFooter>
+    </Card>
+  ),
+}
+
+export const Tabela: Story = {
+  name: "Tabela",
+  play: async ({ canvasElement }) => {
+    // The table runs edge to edge; the first and last columns keep the card
+    // spacing, so the text lines up with the title.
+    const card = canvasElement.querySelector("[data-slot=card]") as HTMLElement
+    const tabela = canvasElement.querySelector("table") as HTMLElement
+    const titulo = canvasElement.querySelector("h3") as HTMLElement
+    const primeira = canvasElement.querySelector(
+      "[data-slot=table-head]"
+    ) as HTMLElement
+    const caixa = card.getBoundingClientRect()
+    await expect(
+      Math.abs(tabela.getBoundingClientRect().width - caixa.width)
+    ).toBeLessThan(1)
+    const inicio = (el: HTMLElement) => {
+      const r = el.getBoundingClientRect()
+      return document.documentElement.dir === "rtl" || card.closest("[dir=rtl]")
+        ? caixa.right - r.right
+        : r.left - caixa.left
+    }
+    const coluna =
+      inicio(primeira) +
+      parseFloat(getComputedStyle(primeira).paddingInlineStart)
+    await expect(Math.abs(inicio(titulo) - coluna)).toBeLessThan(1)
+  },
+  render: () => (
+    <Card className="mx-auto w-full max-w-md">
+      <CardHeader>
+        <CardTitle>
+          <h3 id="tabela-titulo">Pedidos recentes</h3>
+        </CardTitle>
+        <CardDescription>Os três últimos pedidos da loja.</CardDescription>
+      </CardHeader>
+      <CardContent>
+        <Table aria-labelledby="tabela-titulo">
+          <TableHeader>
+            <TableRow>
+              <TableHead>Pedido</TableHead>
+              <TableHead>Cliente</TableHead>
+              <TableHead className="text-end">Valor</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow>
+              <TableCell className="font-medium">#1042</TableCell>
+              <TableCell>Ana Lima</TableCell>
+              <TableCell className="text-end">R$ 250,00</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="font-medium">#1041</TableCell>
+              <TableCell>Bruno Costa</TableCell>
+              <TableCell className="text-end">R$ 150,00</TableCell>
+            </TableRow>
+            <TableRow>
+              <TableCell className="font-medium">#1040</TableCell>
+              <TableCell>Carla Dias</TableCell>
+              <TableCell className="text-end">R$ 350,00</TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
+      </CardContent>
     </Card>
   ),
 }

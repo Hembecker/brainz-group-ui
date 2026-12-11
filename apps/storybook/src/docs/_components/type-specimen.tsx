@@ -4,7 +4,7 @@
  * As classes ficam escritas por inteiro nos dados, porque o Tailwind só gera
  * as classes que aparecem literalmente no código.
  */
-import { brands, type BrandId } from "@brainz-group/ui/brand/brands"
+import { appearances, type AppearanceId } from "@brainz-group/ui/brand/brands"
 import { FieldDescription } from "@brainz-group/ui/components/field"
 import { Input } from "@brainz-group/ui/components/input"
 import { Label } from "@brainz-group/ui/components/label"
@@ -22,7 +22,9 @@ const PANGRAM = "Jovem craque belga prediz falhas no xote."
 export function FontFamilyCard() {
   const { key, values } = useCssVariables(fontNames)
   const { brand } = parseThemeKey(key)
-  const definition = brand in brands ? brands[brand as BrandId] : brands.brainz
+  const definition = Object.hasOwn(appearances, brand)
+    ? appearances[brand as AppearanceId]
+    : appearances.brainz
   const stack = values["--bb-font-sans"] ?? ""
   return (
     // minmax(0, 1fr): the track may shrink below the min-content width of

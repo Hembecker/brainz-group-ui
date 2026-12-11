@@ -13,7 +13,8 @@
  *   lateral, no fim. Abaixo de `lg` a coluna lateral some e o formulário
  *   ocupa a tela toda, como no bloco.
  * - Marca no topo: por padrão, o símbolo (`Mark`) e o nome da marca ativa
- *   (`useBrand()`, que segue o `data-brand` do <html>), ou o logo completo
+ *   (`useBrand()`, que segue o `data-brand` e o `data-style` do <html>: o
+ *   SyncFlow S1 traz o próprio nome e símbolo), ou o logo completo
  *   quando o registro da marca pede (`headerLogo: "logo"`, o SESI), com o
  *   nome em `sr-only`. O símbolo é
  *   decorativo (`aria-hidden`), e o nome em texto é o que nomeia. Sem

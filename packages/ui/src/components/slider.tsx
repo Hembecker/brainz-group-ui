@@ -6,7 +6,7 @@ import { cn } from "cn"
  * https://ui.shadcn.com/docs/components/base/slider
  * As cores, o contraste e os tamanhos são os da Big Brain.
  * - Trilho e polegar com `rounded-full`: a forma não depende do raio da marca
- *   (com os 4px do SESI, o `rounded-2xl` do rhea deixava o polegar quadrado).
+ *   (com os 4px do SESI, o `rounded-2xl` do registro deixava o polegar quadrado).
  * - Construído sobre o Slider do Base UI. Cada polegar é um `<input
  *   type="range">` oculto dentro de um `div`, com setas, Home/End e
  *   PageUp/PageDown de graça.
@@ -86,7 +86,7 @@ function Slider({
       <SliderPrimitive.Control className="relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:min-h-40 data-vertical:w-auto data-vertical:flex-col">
         <SliderPrimitive.Track
           data-slot="slider-track"
-          className="relative grow overflow-hidden rounded-full bg-input select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
+          className="relative grow overflow-hidden rounded-full bg-input select-none data-horizontal:h-2 data-horizontal:w-full data-vertical:h-full data-vertical:w-2"
         >
           <SliderPrimitive.Indicator
             data-slot="slider-range"
@@ -105,7 +105,7 @@ function Slider({
                     `${formatado} (${i === 0 ? "início" : "fim"})`
                 : undefined)
             }
-            className="block size-4 shrink-0 rounded-full bg-white shadow-md ring-1 ring-input transition-[color,box-shadow] duration-200 select-none not-dark:bg-clip-padding hover:ring-2 hover:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background data-disabled:pointer-events-none"
+            className="block h-4 w-6 shrink-0 rounded-full bg-white shadow-md ring-1 ring-input transition-[color,box-shadow,background-color] select-none not-dark:bg-clip-padding hover:ring-2 hover:ring-primary has-focus-visible:ring-3 has-focus-visible:ring-ring has-focus-visible:ring-offset-2 has-focus-visible:ring-offset-background data-disabled:pointer-events-none data-vertical:h-6 data-vertical:w-4"
           />
         ))}
       </SliderPrimitive.Control>

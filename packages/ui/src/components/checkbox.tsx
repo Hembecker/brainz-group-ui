@@ -48,7 +48,7 @@ import { CheckIcon, MinusIcon } from "lucide-react"
  *   primária é a Pure 500 com marca escura: 6,17:1 sobre o `card`.
  * - A área de toque passa de 16px: o `after:` estende o alvo em 12px nas
  *   laterais e 8px em cima e embaixo.
- * - Escala do estilo rhea: `size-4` e `rounded-[5px]`. Os ícones da marca de
+ * - Escala do estilo luma: `size-4` e `rounded-[5px]`. Os ícones da marca de
  *   seleção e do traço são decorativos (`aria-hidden`).
  */
 function Checkbox({ className, ...props }: CheckboxPrimitive.Root.Props) {

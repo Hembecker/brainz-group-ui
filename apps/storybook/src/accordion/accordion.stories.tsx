@@ -19,7 +19,7 @@ import { DirectionProvider } from "@brainz-group/ui/components/direction"
 /*
  * One story per section of accordion.mdx, in the order of the shadcn/ui page.
  * The shadcn "Borders" example is adapted: this system's Accordion already
- * has the outer border and the dividers (rhea), so the section shows how to
+ * has the outer border and the dividers (luma), so the section shows how to
  * go the other way, with only the dividers.
  *
  * The Base UI Accordion keeps a closed panel out of the accessible tree, so

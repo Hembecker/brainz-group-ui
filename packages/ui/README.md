@@ -39,14 +39,23 @@ import { Button } from "@brainz-group/ui/components/button"
 O `globals.css` já traz o `@import "tailwindcss"`: não importe o Tailwind de
 novo.
 
-A marca e o modo ficam no `<html>`:
+A marca, o estilo e o modo ficam no `<html>`:
 
 ```html
-<html lang="pt-BR" data-brand="syncflow-s1" class="dark"></html>
+<html
+  lang="pt-BR"
+  data-brand="brainz"
+  data-style="syncflow-s1"
+  class="dark"
+></html>
 ```
 
-- **Marca:** `data-brand` aceita `brainz` (o padrão, também sem o atributo),
-  `sesi` e `syncflow-s1`.
+- **Marca:** `data-brand` aceita `brainz` (o padrão, também sem o atributo) e
+  `sesi`.
+- **Estilo:** `data-style` escolhe um estilo de produto da marca. A Brainz
+  Group tem o `syncflow-s1` (o SyncFlow no módulo S1); sem o atributo, vale o
+  estilo padrão. Até a 0.1.0, o SyncFlow S1 era a marca
+  `data-brand="syncflow-s1"`, que não existe mais.
 - **Modo escuro:** a classe `dark`.
 
 ## Caminhos de import

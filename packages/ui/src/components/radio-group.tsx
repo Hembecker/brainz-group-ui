@@ -38,9 +38,8 @@ import { cn } from "cn"
  *   claro e 3,6:1 no escuro; marcado (`primary`) tem 4,7:1 sobre a `accent`
  *   no claro e 3,4:1 sobre o `card` no escuro (Brainz). No SESI escuro a
  *   primária é a Pure 500 com ponto escuro: 6,17:1 sobre o `card`.
- * - Escala do estilo rhea: `size-4` e `rounded-full`, um círculo em qualquer
- *   marca (o `rounded-2xl` do rhea só era círculo com o raio grande da
- *   Brainz). O ponto usa `start-1/2` e `rtl:translate-x-1/2`, então fica centrado em RTL.
+ * - `size-4` e `rounded-full` (como o luma), um círculo em qualquer
+ *   marca (um `rounded-2xl` só seria círculo com o raio grande da Brainz). O ponto usa `start-1/2` e `rtl:translate-x-1/2`, então fica centrado em RTL.
  */
 function RadioGroup({ className, ...props }: RadioGroupPrimitive.Props) {
   return (

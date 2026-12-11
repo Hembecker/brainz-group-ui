@@ -1,8 +1,10 @@
 /*
  * Leitura ao vivo do tema, para as páginas Temas e Tipografia.
  *
- * O decorator do Storybook grava a marca (`data-brand`) e o modo (`.dark`) no
- * <html> quando a barra de ferramentas muda. Estes helpers observam o <html>
+ * O decorator do Storybook grava a marca (`data-brand`), o estilo
+ * (`data-style`) e o modo (`.dark`) no <html> quando a barra de ferramentas
+ * muda. A chave usa a aparência (a marca no estilo padrão, ou o estilo:
+ * "brainz", "sesi", "syncflow-s1"), pela mesma regra do CSS. Estes helpers observam o <html>
  * e releem as variáveis CSS depois de cada troca. Nada toca no DOM no topo
  * do módulo. As leituras (o snapshot do `useSyncExternalStore` e os `useMemo`
  * de `useResolvedTokens` e `useCssVariables`, que usam `getComputedStyle` e
@@ -12,7 +14,9 @@
  */
 import * as React from "react"
 
-const OBSERVED = ["data-brand", "class"]
+import { resolveAppearance } from "@brainz-group/ui/brand/brands"
+
+const OBSERVED = ["data-brand", "data-style", "class"]
 
 function subscribe(onChange: () => void) {
   const observer = new MutationObserver(onChange)
@@ -25,12 +29,18 @@ function subscribe(onChange: () => void) {
 
 function getSnapshot() {
   const root = document.documentElement
-  const brand = root.getAttribute("data-brand") ?? "brainz"
+  const brand = resolveAppearance(
+    root.getAttribute("data-brand"),
+    root.getAttribute("data-style")
+  ).key
   const mode = root.classList.contains("dark") ? "dark" : "light"
   return `${brand}|${mode}`
 }
 
-/** Chave primitiva "<marca>|<modo>", que muda a cada troca no <html>. */
+/**
+ * Chave primitiva "<aparência>|<modo>", que muda a cada troca no <html>. A
+ * aparência é a marca no estilo padrão ou o estilo (veja `AppearanceId`).
+ */
 export function useThemeKey(): string {
   return React.useSyncExternalStore(
     subscribe,

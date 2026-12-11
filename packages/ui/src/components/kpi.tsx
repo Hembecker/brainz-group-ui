@@ -20,7 +20,7 @@ import { cn } from "cn"
  *
  * Decisões:
  * - Só papéis do tema, sem cor com opacidade: superfície `card` com contorno
- *   `ring-border` e o raio do Card (`min(--radius-4xl, 24px)`); rótulo e
+ *   `ring-border`, o raio, o recuo de 24px e a sombra do Card (`rounded-4xl`, `p-6`, `shadow-md`); rótulo e
  *   contexto em `muted-foreground`; variação favorável em `success`,
  *   desfavorável em `destructive` (texto, no card: 5,0:1 e 4,8:1 no claro).
  * - Sem altura fixa nem corte de texto: o rótulo e o valor quebram linha, para
@@ -81,7 +81,7 @@ function Kpi({
           ariaLabelledBy ?? (ariaLabel || !hasLabel ? undefined : labelId)
         }
         className={cn(
-          "group/kpi flex min-w-0 flex-col gap-2 rounded-[min(var(--radius-4xl),24px)] bg-card p-4 text-start text-card-foreground shadow-sm ring-1 ring-border",
+          "group/kpi flex min-w-0 flex-col gap-3 rounded-4xl bg-card p-6 text-start text-card-foreground shadow-md ring-1 ring-border",
           className
         )}
         {...props}
@@ -356,7 +356,7 @@ function KpiGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="kpi-group"
       role={named ? "group" : undefined}
       className={cn(
-        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-2",
+        "grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-4",
         className
       )}
       {...props}
