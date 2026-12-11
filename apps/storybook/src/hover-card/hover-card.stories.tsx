@@ -35,17 +35,25 @@ async function abrirPorTeclado(
   texto: string
 ) {
   const link = await within(canvasElement).findByRole("link", { name: gatilho })
+  // Cards already on the page before the Tab (the previous trigger's card,
+  // still closing). Stories that open several cards with the same text must
+  // not take that one: right after the Tab it can be the only match (the new
+  // card opens after `delay`, the old one closes after `closeDelay` plus the
+  // exit animation), and asserting on it failed in CI when it unmounted
+  // ("element is not in the document"). So wait for a NEW card and for the
+  // old one to be gone.
+  const anteriores = new Set(screen.queryAllByText(texto))
   for (let i = 0; i < 10 && document.activeElement !== link; i++) {
     await userEvent.tab()
   }
   await expect(link).toHaveFocus()
-  // Stories that open several cards with the same text wait for the previous
-  // one to finish closing (closeDelay), so only one match is left.
   const conteudo = await waitFor(
     () => {
       const achados = screen.getAllByText(texto)
+      const novos = achados.filter((achado) => !anteriores.has(achado))
+      expect(novos).toHaveLength(1)
       expect(achados).toHaveLength(1)
-      return achados[0]
+      return novos[0]
     },
     { timeout: 3000 }
   )

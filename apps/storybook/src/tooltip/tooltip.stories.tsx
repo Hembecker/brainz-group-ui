@@ -41,11 +41,25 @@ async function abrirPorTeclado(
   const botao = await within(canvasElement).findByRole("button", {
     name: gatilho,
   })
+  // Tooltips already on the page before the Tab (the previous trigger's,
+  // still closing): stories with the same text must not take that one, which
+  // can be the only match right after the Tab and then unmount. Wait for a
+  // NEW tooltip (same race as the HoverCard helper).
+  const anteriores = new Set(screen.queryAllByText(texto))
   for (let i = 0; i < 10 && document.activeElement !== botao; i++) {
     await userEvent.tab()
   }
   await expect(botao).toHaveFocus()
-  const conteudo = await screen.findByText(texto)
+  const conteudo = await waitFor(
+    () => {
+      const novos = screen
+        .getAllByText(texto)
+        .filter((achado) => !anteriores.has(achado))
+      expect(novos).toHaveLength(1)
+      return novos[0]!
+    },
+    { timeout: 3000 }
+  )
   await Promise.allSettled(
     document
       .getAnimations()
