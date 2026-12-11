@@ -2,7 +2,7 @@
 
 Tokens e componentes React da Big Brain (marca Brainz Group), num monorepo shadcn/ui. O projeto é independente dos produtos: as marcas são a Brainz Group e o SESI (`data-brand`), e uma paleta de produto só entra como estilo opcional de uma marca (`data-style`), a pedido, como o SyncFlow S1 da Brainz Group.
 
-O preset de referência do shadcn é o `b7ClRmddY` (estilo `luma`, base mist, raio large, Inter, RTL e cursor pointer; o tema mist neutro do preset não foi adotado: a ação continua no azul da marca). As cores são as da Brainz Group: neutros do tema mist, em `oklch`, e as cores de marca pela escala Primária. Não rode `shadcn apply`: ele sobrescreve os componentes e os tokens (veja o `CLAUDE.md`).
+O preset de referência do shadcn é o `b7ClRmddY` (estilo `luma`, base mist, Inter, RTL e cursor pointer; o tema mist neutro do preset não foi adotado: a ação continua no azul da marca; o raio é o medium do shadcn, `0.625rem`, no lugar do large do preset). As cores são as da Brainz Group: neutros do tema mist, em `oklch`, e as cores de marca pela escala Primária. Não rode `shadcn apply`: ele sobrescreve os componentes e os tokens (veja o `CLAUDE.md`).
 
 ## Começar
 
@@ -124,7 +124,7 @@ A biblioteca tem os 63 componentes do registro do shadcn (estilo `base-luma`), i
 
 Pontos que valem para todos:
 
-- **Escala:** controles com 36px (`h-9`) em pílula, a escala do estilo luma (preset `b7ClRmddY`); o Button tem `xs` (24px), `sm` (32px), `default` (36px) e `lg` (40px), e o Card tem ~36px de canto.
+- **Escala:** controles com 36px (`h-9`) em pílula, a escala do estilo luma (preset `b7ClRmddY`); o Button tem `xs` (24px), `sm` (32px), `default` (36px) e `lg` (40px), e o Card tem 26px de canto (raio medium do shadcn, `0.625rem`, no lugar do large do preset).
 - **Campos:** preenchidos, com o papel `field`; sem borda na Brainz Group, e com borda quando a marca define `--field-border` (o SESI define).
 - **Ícones:** um ícone ao lado do rótulo leva `data-icon="inline-start"` ou `"inline-end"`; ícones decorativos levam `aria-hidden="true"`.
 - **Links:** use `buttonVariants()` num `<a>` para um link com cara de botão.

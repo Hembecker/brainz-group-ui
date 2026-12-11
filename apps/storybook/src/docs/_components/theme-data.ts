@@ -437,10 +437,10 @@ export const syncflowRoleOverrides: RoleMapping[] = [
   {
     group: "Forma",
     token: "--radius",
-    light: "0.875rem",
-    dark: "0.875rem",
+    light: "0.625rem",
+    dark: "0.625rem",
     usage:
-      "O raio large do luma, o mesmo da Brainz Group: pílula nos controles e ~36px no Card.",
+      "O raio medium (default) do shadcn, o mesmo da Brainz Group: pílula nos controles e 26px no Card.",
   },
 ]
 

@@ -105,7 +105,7 @@ export const brands: Record<BrandId, BrandDefinition> = {
         label: "SyncFlow S1",
         name: "SyncFlow S1",
         description:
-          "Estilo do produto SyncFlow, módulo S1, dentro da Brainz Group: uma cor só, o verde do S1 (500 = #BFE98D), sobre os neutros Olive do preset shadcn b6tOz1yMq, com os ajustes do SyncFlow S1 da Vitru (fundo da página, barra lateral e raio de 0.875rem). Logo e símbolo oficiais do SyncFlow (brand/syncflow-logo.svg e brand/syncflow-s1-simbolo.svg).",
+          "Estilo do produto SyncFlow, módulo S1, dentro da Brainz Group: uma cor só, o verde do S1 (500 = #BFE98D), sobre os neutros Olive do preset shadcn b6tOz1yMq, com os ajustes do SyncFlow S1 da Vitru (fundo da página, barra lateral e raio de 0.625rem, o mesmo da Brainz Group). Logo e símbolo oficiais do SyncFlow (brand/syncflow-logo.svg e brand/syncflow-s1-simbolo.svg).",
         illustrative: false,
         Logo: SyncflowLogo,
         Mark: SyncflowS1Mark,

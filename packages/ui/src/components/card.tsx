@@ -10,7 +10,7 @@ import { cn } from "cn"
  *   o Card expõe também `data-size`.
  * - `size="sm"` reduz o espaçamento. A variável `--card-spacing` controla o
  *   espaço entre as partes e o recuo delas (padrão 20px, sm 16px).
- * - Raio do luma: `rounded-4xl` (--radius × 2,6, ~36px na Brainz Group),
+ * - Raio do luma: `rounded-4xl` (--radius × 2,6, 26px na Brainz Group),
  *   recuo de 24px (16px no `sm`) e `shadow-md` (preset b7ClRmddY).
  * - Contorno `ring-border` e fundo `card`, em vez do `ring-foreground/5` do
  *   preset. O `border` vem do tema (mist 200 no claro, branco a 10% no

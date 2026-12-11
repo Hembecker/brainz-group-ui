@@ -298,7 +298,7 @@
   --chart-3: var(--bb-primary-700);
   --chart-4: var(--bb-primary-800);
   --chart-5: var(--bb-primary-900);
-  --radius: 0.875rem; /* 14px, o raio large do preset b7ClRmddY: botões e campos em pílula, Card com ~36px */
+  --radius: 0.625rem; /* 10px, o raio default (medium) do shadcn (pedido do usuário em 2026-12-11; era o large, 0.875rem, do b7ClRmddY): botões (26px) e campos (22px) continuam em pílula nos 36px, Card com 26px */
   /* Barra lateral (2026-12-11, com a página tingida): branca, mais clara que
      a página, como a olive 50 do S1. O item ativo (e o hover) fica no tom da
      marca: Primária 100 com texto 800 (7,7:1; o anel 600 tem 4,3:1 nele). O
@@ -563,7 +563,7 @@
   );
   --bb-ink: #373636; /* grafite do SyncFlow (--sf-graphite) */
   --bb-font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.875rem; /* o do preset luma (o mesmo da Brainz desde o b7ClRmddY) */
+  --radius: 0.625rem; /* o mesmo da Brainz Group: o default (medium) do shadcn, desde 2026-12-11 (era 0.875rem, o do preset luma) */
 }
 
 /* SyncFlow S1 — papéis, claro. Todos os papéis neutros e de marca, para nada
